@@ -1,0 +1,38 @@
+# Data & model artifacts (large / regenerable — keep out of git)
+data/inat_raw/
+data/crops/
+data/balipara_raw/
+data/feature_cache/
+data/splits/
+pipeline/models/*.joblib
+pipeline/models/*.npz
+outputs/runs/
+runs/
+
+# Keep small text results in git (comment out to ignore):
+# pipeline/models/*.json
+# pipeline/models/*.png
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+data/
+datasets/
+*.jpg
+*.jpeg
+*.png
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.zip
+.venv/
+__pycache__/
+.DS_Store
+.~lock*

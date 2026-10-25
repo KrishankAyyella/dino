@@ -1,0 +1,187 @@
+# Kaziranga mammal roster
+# =======================
+# Config-driven: every script reads this file, so adding a species is a
+# one-line change here + a re-run of 01_download_inaturalist.py.
+#
+# Fields
+#   key         -> folder / class name used everywhere in the pipeline
+#   scientific  -> resolves the iNaturalist taxon_id at runtime
+#   tier        -> 1 = core large mammals (the original, best-sampled set)
+#                  2 = meso-mammals (smaller, harder, fewer images)
+#                  3 = anthropogenic / livestock classes
+#   phase       -> day | night   (activity pattern in the field; NOT the kind
+#                  of training image used — we always train on daytime photos
+#                  and simulate IR separately with 07_augment_night.py)
+#
+# Filtering:
+#   --tier 1        just the core 14
+#   --tier 1,2      core + meso-mammals   (recommended)
+#   --tier all      everything incl. livestock
+
+species:
+
+  # ------------------------------------------------------------------
+  # TIER 1 — core large mammals (well sampled, mostly diurnal)
+  # ------------------------------------------------------------------
+  - key: tiger
+    scientific: "Panthera tigris"
+    tier: 1
+    phase: day
+  - key: rhino
+    scientific: "Rhinoceros unicornis"
+    tier: 1
+    phase: day
+  - key: elephant
+    scientific: "Elephas maximus"
+    tier: 1
+    phase: day
+  - key: leopard
+    scientific: "Panthera pardus"
+    tier: 1
+    phase: day
+  - key: wild_water_buffalo
+    scientific: "Bubalus arnee"
+    tier: 1
+    phase: day
+    notes: "Beware domestic Bubalus bubalis contamination on iNat."
+  - key: gaur
+    scientific: "Bos gaurus"
+    tier: 1
+    phase: day
+  - key: sambar
+    scientific: "Rusa unicolor"
+    tier: 1
+    phase: day
+  - key: swamp_deer
+    scientific: "Rucervus duvaucelii"
+    tier: 1
+    phase: day
+  - key: hog_deer
+    scientific: "Axis porcinus"
+    tier: 1
+    phase: day
+  - key: wild_boar
+    scientific: "Sus scrofa"
+    tier: 1
+    phase: day
+  - key: barking_deer
+    scientific: "Muntiacus muntjak"
+    tier: 1
+    phase: day
+  - key: rhesus_macaque
+    scientific: "Macaca mulatta"
+    tier: 1
+    phase: day
+  - key: sloth_bear
+    scientific: "Melursus ursinus"
+    tier: 1
+    phase: night
+  - key: golden_jackal
+    scientific: "Canis aureus"
+    tier: 1
+    phase: day
+
+  # ------------------------------------------------------------------
+  # TIER 2 — meso-mammals. Mostly nocturnal in the field, but iNaturalist
+  # has plenty of daytime photographs, so they can be learned now; night
+  # robustness comes from simulated IR (07) and, later, real field data.
+  # ------------------------------------------------------------------
+  - key: fishing_cat
+    scientific: "Prionailurus viverrinus"
+    tier: 2
+    phase: night
+    notes: "Wetland specialist — high conservation value in Kaziranga."
+  - key: jungle_cat
+    scientific: "Felis chaus"
+    tier: 2
+    phase: night
+  - key: leopard_cat
+    scientific: "Prionailurus bengalensis"
+    tier: 2
+    phase: night
+  - key: large_indian_civet
+    scientific: "Viverra zibetha"
+    tier: 2
+    phase: night
+  - key: small_indian_civet
+    scientific: "Viverricula indica"
+    tier: 2
+    phase: night
+  - key: asian_palm_civet
+    scientific: "Paradoxurus hermaphroditus"
+    tier: 2
+    phase: night
+  - key: indian_porcupine
+    scientific: "Hystrix indica"
+    tier: 2
+    phase: night
+  - key: small_indian_mongoose
+    scientific: "Urva auropunctata"
+    tier: 2
+    phase: day
+  - key: indian_gray_mongoose
+    scientific: "Urva edwardsii"
+    tier: 2
+    phase: day
+  - key: hog_badger
+    scientific: "Arctonyx collaris"
+    tier: 2
+    phase: night
+  - key: smooth_coated_otter
+    scientific: "Lutrogale perspicillata"
+    tier: 2
+    phase: day
+  - key: capped_langur
+    scientific: "Trachypithecus pileatus"
+    tier: 2
+    phase: day
+  - key: assamese_macaque
+    scientific: "Macaca assamensis"
+    tier: 2
+    phase: day
+  - key: asiatic_black_bear
+    scientific: "Ursus thibetanus"
+    tier: 2
+    phase: night
+  - key: indian_hare
+    scientific: "Lepus nigricollis"
+    tier: 2
+    phase: night
+  - key: yellow_throated_marten
+    scientific: "Martes flavigula"
+    tier: 2
+    phase: day
+  - key: binturong
+    scientific: "Arctictis binturong"
+    tier: 2
+    phase: night
+    notes: "Largely arboreal — expect few ground-trap captures."
+  - key: chinese_pangolin
+    scientific: "Manis pentadactyla"
+    tier: 2
+    phase: night
+    notes: "Rare + heavily trafficked. Data will be scarce; keep anyway."
+
+  # ------------------------------------------------------------------
+  # TIER 3 — anthropogenic classes. Camera traps in buffer zones capture
+  # these constantly, and Balipara's human–wildlife conflict work makes
+  # them directly relevant. MegaDetector supplies person/vehicle; these
+  # cover livestock, which it labels only as generic "animal".
+  # ------------------------------------------------------------------
+  - key: domestic_cattle
+    scientific: "Bos taurus"
+    tier: 3
+    phase: day
+    notes: "Very common in buffer zones; easily confused with gaur/buffalo."
+  - key: domestic_dog
+    scientific: "Canis lupus familiaris"
+    tier: 3
+    phase: day
+    notes: "Feral dogs are a recognised threat to ground-nesting fauna."
+  - key: domestic_goat
+    scientific: "Capra hircus"
+    tier: 3
+    phase: day
+
+# Non-animal classes (empty / human / vehicle) come from the detection stage
+# rather than from scraping — see 02_run_megadetector.py --keep-empty.

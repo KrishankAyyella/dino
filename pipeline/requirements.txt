@@ -1,0 +1,32 @@
+# Phase-1 pipeline dependencies.
+# Works on Mac M1 (CPU/MPS), Google Colab, and Kaggle.
+#
+#   pip install -r requirements.txt
+#
+# On Apple Silicon install torch/torchvision from the DEFAULT PyPI wheels —
+# they include MPS support. Do NOT use the CUDA index URLs from the old
+# requirements-mac.txt.
+
+torch>=2.2
+torchvision>=0.17
+numpy
+pillow
+requests
+scikit-learn>=1.3
+pandas
+matplotlib
+tqdm
+pyyaml
+joblib
+
+# --- web application (webapp/server.py) ---
+fastapi
+uvicorn[standard]
+python-multipart
+
+# --- detection stage (02, 05, 06, 09 and the web app) ---
+# Installs ultralytics/yolov5 as dependencies.
+#   pip install megadetector
+#
+# If it fails with "Could not import YOLOv5 functions", md_compat.py already
+# handles it (setuptools >= 81 removed pkg_resources). No action needed.

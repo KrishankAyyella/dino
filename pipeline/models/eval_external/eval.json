@@ -1,0 +1,14 @@
+{
+  "dataset": "lila_real",
+  "detect": true,
+  "n_images": 1562,
+  "accuracy": 0.8847631241997439,
+  "macro_f1": 0.5646425839198127,
+  "reference_f1": 0.951,
+  "domain_gap": 0.38635741608018725,
+  "out_of_vocab": {
+    "domestic_cattle": 120,
+    "domestic_goat": 120
+  },
+  "skipped_blank": 76
+}

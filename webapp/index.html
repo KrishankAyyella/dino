@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Kaziranga Mammal ID</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0f0d; --bg2:#0f1613; --card:rgba(255,255,255,.045);
+  --stroke:rgba(255,255,255,.09); --stroke2:rgba(255,255,255,.16);
+  --txt:#e9f0ec; --muted:#8fa398;
+  --accent:#3ddc84; --accent2:#7bf1a8; --amber:#f0b429; --danger:#ff6b6b;
+  --shadow:0 20px 60px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:
+    radial-gradient(1100px 620px at 82% -12%, rgba(61,220,132,.13), transparent 60%),
+    radial-gradient(900px 520px at 8% 8%, rgba(45,140,255,.08), transparent 55%),
+    linear-gradient(180deg,var(--bg),var(--bg2));
+  color:var(--txt); font-family:Inter,system-ui,sans-serif;
+  min-height:100vh; padding:34px 20px 70px; -webkit-font-smoothing:antialiased;
+}
+body::after{ /* subtle grain */
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+.wrap{max-width:1120px;margin:0 auto;position:relative;z-index:1}
+
+/* ---------- header ---------- */
+header{text-align:center;margin-bottom:30px}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  background:rgba(61,220,132,.1);border:1px solid rgba(61,220,132,.28);
+  color:var(--accent2);font-size:12px;font-weight:600;letter-spacing:.4px;margin-bottom:16px;
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+h1{font-size:clamp(30px,5vw,46px);font-weight:900;letter-spacing:-1.4px;line-height:1.05}
+h1 span{background:linear-gradient(120deg,var(--accent),#66e0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin-top:10px;font-size:15px}
+
+/* ---------- pipeline stepper ---------- */
+.steps{display:flex;align-items:center;justify-content:center;gap:6px;margin:26px 0 30px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:9px;padding:9px 16px;border-radius:12px;
+  background:var(--card);border:1px solid var(--stroke);font-size:13px;font-weight:600;color:var(--muted);
+  transition:.35s cubic-bezier(.4,0,.2,1)}
+.step .num{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
+  background:rgba(255,255,255,.07);font-size:11px;font-weight:700}
+.step.active{color:var(--txt);border-color:rgba(61,220,132,.45);background:rgba(61,220,132,.09);
+  box-shadow:0 0 24px rgba(61,220,132,.13)}
+.step.active .num{background:var(--accent);color:#04120a}
+.step.done{color:var(--accent2);border-color:rgba(61,220,132,.28)}
+.step.done .num{background:rgba(61,220,132,.22);color:var(--accent2)}
+.arrow{color:var(--stroke2);font-size:16px}
+
+/* ---------- layout ---------- */
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--stroke);border-radius:20px;padding:22px;
+  backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+.card h3{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);
+  font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+
+/* ---------- dropzone ---------- */
+.drop{border:2px dashed var(--stroke2);border-radius:16px;padding:46px 22px;text-align:center;
+  cursor:pointer;transition:.28s;position:relative;overflow:hidden}
+.drop:hover,.drop.over{border-color:var(--accent);background:rgba(61,220,132,.06);transform:translateY(-2px)}
+.drop svg{width:44px;height:44px;stroke:var(--accent);margin-bottom:12px;opacity:.9}
+.drop b{display:block;font-size:16px;margin-bottom:5px}
+.drop small{color:var(--muted)}
+#file{display:none}
+
+/* ---------- image stage ---------- */
+.stage{position:relative;border-radius:14px;overflow:hidden;background:#000;margin-bottom:12px}
+.stage img{width:100%;display:block}
+.boxlayer{position:absolute;inset:0;pointer-events:none}
+.bbox{position:absolute;border:2.5px solid var(--accent);border-radius:5px;
+  box-shadow:0 0 0 9999px rgba(0,0,0,.34), 0 0 22px rgba(61,220,132,.55);
+  animation:snap .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes snap{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
+.bbox span{position:absolute;top:-25px;left:-2px;background:var(--accent);color:#04120a;
+  font-size:11px;font-weight:800;padding:3px 8px;border-radius:5px;white-space:nowrap}
+.imglabel{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;
+  font-weight:700;margin-bottom:7px}
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ---------- result ---------- */
+.result{text-align:center;padding:26px 18px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(61,220,132,.15),rgba(45,140,255,.08));
+  border:1px solid rgba(61,220,132,.3);animation:rise .5s cubic-bezier(.34,1.4,.64,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.result .lab{font-size:11px;letter-spacing:2.4px;color:var(--accent2);font-weight:800}
+.result .name{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-1px;margin:8px 0 4px;text-transform:capitalize}
+.result .pct{font-size:26px;font-weight:800;color:var(--accent)}
+.result.warn{background:linear-gradient(135deg,rgba(240,180,41,.15),rgba(240,180,41,.05));border-color:rgba(240,180,41,.4)}
+.result.warn .lab,.result.warn .pct{color:var(--amber)}
+.result.empty{background:rgba(255,255,255,.05);border-color:var(--stroke2)}
+.result.empty .lab{color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.55;max-width:440px;
+  margin-left:auto;margin-right:auto}
+
+/* ---------- bars ---------- */
+.bars{margin-top:20px;display:flex;flex-direction:column;gap:11px}
+.bar .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.bar .nm{font-weight:600;text-transform:capitalize}
+.bar .vl{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:12px}
+.track{height:7px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));
+  width:0;transition:width .85s cubic-bezier(.2,.8,.2,1)}
+.bar:not(:first-child) .fill{background:linear-gradient(90deg,#3b6ef0,#66a8ff);opacity:.75}
+
+/* ---------- controls ---------- */
+.row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;
+  border-bottom:1px solid rgba(255,255,255,.055);font-size:13.5px}
+.row:last-child{border:0}
+.row label{color:var(--muted)}
+.sw{position:relative;width:42px;height:23px;background:rgba(255,255,255,.13);border-radius:99px;
+  cursor:pointer;transition:.25s}
+.sw.on{background:var(--accent)}
+.sw::after{content:"";position:absolute;top:2.5px;left:2.5px;width:18px;height:18px;border-radius:50%;
+  background:#fff;transition:.25s cubic-bezier(.34,1.5,.64,1)}
+.sw.on::after{transform:translateX(19px)}
+input[type=range]{-webkit-appearance:none;width:118px;height:4px;border-radius:99px;
+  background:rgba(255,255,255,.14);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;
+  background:var(--accent);cursor:pointer;box-shadow:0 0 10px rgba(61,220,132,.55)}
+.val{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent2);min-width:34px;text-align:right}
+
+/* ---------- misc ---------- */
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.chip{font-size:11px;padding:5px 10px;border-radius:7px;background:rgba(255,255,255,.06);
+  border:1px solid var(--stroke);color:var(--muted);font-family:'JetBrains Mono',monospace}
+.chip.ok{color:var(--accent2);border-color:rgba(61,220,132,.3);background:rgba(61,220,132,.08)}
+.chip.no{color:var(--amber);border-color:rgba(240,180,41,.3);background:rgba(240,180,41,.08)}
+.spin{width:34px;height:34px;border:3px solid rgba(255,255,255,.12);border-top-color:var(--accent);
+  border-radius:50%;animation:sp .8s linear infinite;margin:26px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hidden{display:none}
+.species{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.species span{font-size:11px;padding:4px 9px;border-radius:6px;background:rgba(255,255,255,.05);
+  border:1px solid var(--stroke);color:var(--muted);text-transform:capitalize}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="badge"><span class="dot"></span> DINOv2 · MegaDetector · 14 species</div>
+    <h1>Kaziranga <span>Mammal ID</span></h1>
+    <p class="sub">Automated camera-trap species recognition for Kaziranga National Park</p>
+  </header>
+
+  <div class="steps">
+    <div class="step" id="s1"><span class="num">1</span> Upload</div><span class="arrow">→</span>
+    <div class="step" id="s2"><span class="num">2</span> Detect</div><span class="arrow">→</span>
+    <div class="step" id="s3"><span class="num">3</span> Crop</div><span class="arrow">→</span>
+    <div class="step" id="s4"><span class="num">4</span> Classify</div>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT -->
+    <div class="card">
+      <h3>Input</h3>
+      <div class="drop" id="drop">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v13"/>
+        </svg>
+        <b>Drop a camera-trap image</b>
+        <small>or click to browse · JPG / PNG</small>
+      </div>
+      <input type="file" id="file" accept="image/*"/>
+
+      <div id="images" class="hidden" style="margin-top:16px">
+        <div class="twin">
+          <div>
+            <div class="imglabel">Detection</div>
+            <div class="stage"><img id="orig"/><div class="boxlayer" id="layer"></div></div>
+          </div>
+          <div id="cropwrap">
+            <div class="imglabel">Classifier input</div>
+            <div class="stage"><img id="cropimg"/></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="card">
+      <h3>Result</h3>
+      <div id="idle" style="text-align:center;padding:34px 10px;color:var(--muted);font-size:14px">
+        Upload an image to run the pipeline.
+      </div>
+      <div id="spin" class="spin hidden"></div>
+      <div id="out" class="hidden"></div>
+
+      <h3 style="margin-top:24px">Settings</h3>
+      <div class="row">
+        <label>MegaDetector</label>
+        <div class="sw on" id="swDet"></div>
+      </div>
+      <div class="row">
+        <label>Detection threshold</label>
+        <div style="display:flex;align-items:center;gap:10px">
+          <input type="range" id="rDet" min="5" max="90" value="20"/><span class="val" id="vDet">0.20</span>
+        </div>
+      </div>
+      <div class="row">
+        <label>Confidence gate</label>
+        <div style="display:flex;align-items:center;gap:10px">
+          <input type="range" id="rGate" min="0" max="95" value="55"/><span class="val" id="vGate">0.55</span>
+        </div>
+      </div>
+      <div class="meta" id="meta"></div>
+      <div class="species" id="species"></div>
+    </div>
+  </div>
+
+  <footer>
+    Frozen <b>DINOv2 ViT-S/14</b> + linear probe · macro-F1 <b>0.951</b> on held-out data<br/>
+    Built with the Balipara Foundation · Kaziranga National Park, Assam
+  </footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let health=null;
+
+function serverError(msg){
+  $('idle').innerHTML=
+    `<div style="text-align:left;padding:4px">
+       <div style="font-size:15px;font-weight:700;color:var(--amber);margin-bottom:10px">
+         ⚠ Backend not reachable</div>
+       <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin-bottom:12px">${msg}</p>
+       <div style="background:rgba(0,0,0,.35);border:1px solid var(--stroke);border-radius:10px;
+                   padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:11.5px;
+                   color:var(--accent2);line-height:1.9;overflow-x:auto">
+         cd webapp<br/>
+         source ../pipeline/.venv/bin/activate<br/>
+         pip install fastapi "uvicorn[standard]" python-multipart<br/>
+         python server.py
+       </div>
+       <p style="color:var(--muted);font-size:13px;margin-top:12px">
+         Then open <b style="color:var(--accent2)">http://127.0.0.1:8000</b></p>
+     </div>`;
+  $('meta').innerHTML=`<span class="chip no">offline</span>`;
+}
+
+// Opening index.html directly as a file can't reach the Python backend.
+if(location.protocol==='file:'){
+  serverError("This page was opened directly as a file, so it can't reach the "+
+    "model. The interface needs the Python server running — start it and open "+
+    "the address below instead.");
+} else {
+fetch('/api/health').then(r=>r.json()).then(h=>{
+  health=h;
+  $('meta').innerHTML=
+    `<span class="chip">${h.backbone}</span>`+
+    `<span class="chip">${h.device.toUpperCase()}</span>`+
+    `<span class="chip">${h.n_classes} species</span>`+
+    (h.detector?`<span class="chip ok">MegaDetector ready</span>`
+               :`<span class="chip no">detector off — pip install megadetector</span>`)+
+    (h.calibrated?`<span class="chip ok">calibrated</span>`:``)+
+    (h.openset?`<span class="chip ok">open-set</span>`:``);
+  $('species').innerHTML=h.classes.map(c=>`<span>${c.replace(/_/g,' ')}</span>`).join('');
+  if(!h.detector){$('swDet').classList.remove('on');}
+}).catch(()=>serverError(
+  "The page loaded but the server isn't responding. Make sure server.py is "+
+  "still running in your terminal."));
+}
+
+// settings
+$('swDet').onclick=()=>{ if(health&&!health.detector)return; $('swDet').classList.toggle('on'); };
+$('rDet').oninput=e=>$('vDet').textContent=(e.target.value/100).toFixed(2);
+$('rGate').oninput=e=>$('vGate').textContent=(e.target.value/100).toFixed(2);
+
+// dropzone
+const drop=$('drop'),file=$('file');
+drop.onclick=()=>file.click();
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');
+  if(e.dataTransfer.files[0])send(e.dataTransfer.files[0]);};
+file.onchange=e=>{if(e.target.files[0])send(e.target.files[0])};
+
+function steps(n){['s1','s2','s3','s4'].forEach((s,i)=>{
+  const el=$(s);el.className='step'+(i<n?' done':'')+(i===n?' active':'');});}
+
+async function send(f){
+  $('idle').classList.add('hidden'); $('out').classList.add('hidden');
+  $('spin').classList.remove('hidden'); $('images').classList.add('hidden');
+  $('layer').innerHTML='';
+  steps(1);
+
+  const fd=new FormData();
+  fd.append('file',f);
+  fd.append('use_detector',$('swDet').classList.contains('on'));
+  fd.append('det_conf',$('rDet').value/100);
+  fd.append('cls_gate',$('rGate').value/100);
+
+  let d;
+  try{ d=await (await fetch('/api/predict',{method:'POST',body:fd})).json(); }
+  catch(e){ $('spin').classList.add('hidden');
+    $('out').innerHTML=`<div class="result warn"><div class="name">Error</div></div>`;
+    $('out').classList.remove('hidden'); return; }
+
+  $('spin').classList.add('hidden');
+  $('images').classList.remove('hidden');
+  $('orig').src=d.original;
+
+  if(d.status==='empty'){
+    steps(2);
+    $('cropwrap').style.display='none';
+    $('out').innerHTML=`<div class="result empty">
+        <div class="lab">NO ANIMAL DETECTED</div>
+        <div class="name" style="font-size:24px">Blank frame</div></div>
+      <p class="note">In real deployments <b>70–90% of camera-trap triggers are empty</b>
+       (wind, heat, moving grass). Filtering these automatically is the single biggest
+       time-saver for field teams.</p>`;
+    $('out').classList.remove('hidden'); return;
+  }
+
+  $('cropwrap').style.display='';
+  $('cropimg').src=d.crop;
+  steps(3);
+
+  if(d.bbox){
+    $('orig').onload=()=>{
+      const[x,y,w,h]=d.bbox;
+      $('layer').innerHTML=
+        `<div class="bbox" style="left:${x*100}%;top:${y*100}%;width:${w*100}%;height:${h*100}%">
+           <span>animal ${(d.det_conf*100).toFixed(0)}%</span></div>`;
+    };
+    if($('orig').complete)$('orig').onload();
+  }
+
+  const t=d.topk[0], ok=d.status==='ok', unknown=d.status==='unknown';
+  let html;
+  if(unknown){
+    html=`<div class="result warn">
+        <div class="lab">UNKNOWN SPECIES</div>
+        <div class="name" style="font-size:28px">Outside known set</div></div>
+      <p class="note">This animal does not resemble any of the
+        ${health?health.n_classes:''} species the model knows
+        (feature distance ${d.ood.distance.toFixed(1)} vs. threshold
+        ${d.ood.threshold.toFixed(1)}). Closest guess would be
+        <b>${t.label.replace(/_/g,' ')}</b>, but the system declines it.<br/><br/>
+        This matters: a confidence score alone cannot catch this, because it is
+        measured only across known species. Detecting genuinely unfamiliar
+        animals is what stops a pangolin being logged as a wild boar.</p>`;
+  } else {
+    html=`<div class="result${ok?'':' warn'}">
+        <div class="lab">${ok?'PREDICTION':'UNCERTAIN'}</div>
+        <div class="name">${t.label.replace(/_/g,' ')}</div>
+        <div class="pct">${(t.prob*100).toFixed(1)}%</div></div>`;
+    if(!ok) html+=`<p class="note">Below the ${(d.gate*100).toFixed(0)}% confidence gate —
+        <b>flagged for human review</b> rather than logging a wrong species.</p>`;
+  }
+  html+=`<div class="bars">`+d.topk.map(k=>
+    `<div class="bar"><div class="top"><span class="nm">${k.label.replace(/_/g,' ')}</span>
+      <span class="vl">${(k.prob*100).toFixed(1)}%</span></div>
+      <div class="track"><div class="fill" data-w="${k.prob*100}"></div></div></div>`).join('')+`</div>`;
+  $('out').innerHTML=html;
+  $('out').classList.remove('hidden');
+  steps(4);
+  requestAnimationFrame(()=>setTimeout(()=>
+    document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'),60));
+}
+</script>
+</body>
+</html>

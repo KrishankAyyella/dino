@@ -1,0 +1,122 @@
+{
+  "backbone": "dinov2_vits14",
+  "test_accuracy": 0.9505562422744128,
+  "test_macro_f1": 0.9506999606409441,
+  "best_C": 0.05,
+  "n_classes": 14,
+  "classes": [
+    "barking_deer",
+    "elephant",
+    "gaur",
+    "golden_jackal",
+    "hog_deer",
+    "leopard",
+    "rhesus_macaque",
+    "rhino",
+    "sambar",
+    "sloth_bear",
+    "swamp_deer",
+    "tiger",
+    "wild_boar",
+    "wild_water_buffalo"
+  ],
+  "report": {
+    "barking_deer": {
+      "precision": 0.9722222222222222,
+      "recall": 0.9210526315789473,
+      "f1-score": 0.9459459459459459,
+      "support": 38.0
+    },
+    "elephant": {
+      "precision": 0.9827586206896551,
+      "recall": 0.95,
+      "f1-score": 0.9661016949152542,
+      "support": 60.0
+    },
+    "gaur": {
+      "precision": 0.9661016949152542,
+      "recall": 0.95,
+      "f1-score": 0.957983193277311,
+      "support": 60.0
+    },
+    "golden_jackal": {
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1-score": 0.9743589743589743,
+      "support": 60.0
+    },
+    "hog_deer": {
+      "precision": 0.8983050847457628,
+      "recall": 0.8983050847457628,
+      "f1-score": 0.8983050847457628,
+      "support": 59.0
+    },
+    "leopard": {
+      "precision": 1.0,
+      "recall": 0.9830508474576272,
+      "f1-score": 0.9914529914529915,
+      "support": 59.0
+    },
+    "rhesus_macaque": {
+      "precision": 1.0,
+      "recall": 0.9830508474576272,
+      "f1-score": 0.9914529914529915,
+      "support": 59.0
+    },
+    "rhino": {
+      "precision": 0.95,
+      "recall": 0.95,
+      "f1-score": 0.95,
+      "support": 60.0
+    },
+    "sambar": {
+      "precision": 0.9137931034482759,
+      "recall": 0.9137931034482759,
+      "f1-score": 0.9137931034482759,
+      "support": 58.0
+    },
+    "sloth_bear": {
+      "precision": 1.0,
+      "recall": 0.9830508474576272,
+      "f1-score": 0.9914529914529915,
+      "support": 59.0
+    },
+    "swamp_deer": {
+      "precision": 0.9322033898305084,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.9243697478991597,
+      "support": 60.0
+    },
+    "tiger": {
+      "precision": 0.9666666666666667,
+      "recall": 0.9830508474576272,
+      "f1-score": 0.9747899159663865,
+      "support": 59.0
+    },
+    "wild_boar": {
+      "precision": 0.8461538461538461,
+      "recall": 0.9482758620689655,
+      "f1-score": 0.8943089430894309,
+      "support": 58.0
+    },
+    "wild_water_buffalo": {
+      "precision": 0.90625,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.9354838709677419,
+      "support": 60.0
+    },
+    "accuracy": 0.9505562422744128,
+    "macro avg": {
+      "precision": 0.9524610449051566,
+      "recall": 0.9497831003575568,
+      "f1-score": 0.9506999606409441,
+      "support": 809.0
+    },
+    "weighted avg": {
+      "precision": 0.9521551584435425,
+      "recall": 0.9505562422744128,
+      "f1-score": 0.9509437553268675,
+      "support": 809.0
+    }
+  }
+}

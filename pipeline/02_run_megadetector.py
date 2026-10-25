@@ -23,6 +23,7 @@ Category ids from MegaDetector:  1 = animal, 2 = person, 3 = vehicle.
 """
 
 import argparse
+import json
 from pathlib import Path
 
 from PIL import Image
@@ -57,6 +58,15 @@ def main():
     ap.add_argument("--out", default="../data/crops")
     ap.add_argument("--model", default="MDV5A")
     ap.add_argument("--conf", type=float, default=0.2)
+    ap.add_argument("--image-size", type=int, default=None,
+                    help="inference size (default: model's native, 1280 for "
+                         "MDv5). 640 is ~4x faster on CPU and loses nothing "
+                         "for sources whose long side is <= ~640 px")
+    ap.add_argument("--save-detections", default=None,
+                    help="append one JSON line per image (all detections >= "
+                         "--conf, blanks included) to this file; lets later "
+                         "experiments reuse boxes (e.g. background masking) "
+                         "without re-running the detector")
     ap.add_argument("--keep-empty", action="store_true",
                     help="save blanks into an 'empty' class (for real traps)")
     args = ap.parse_args()
@@ -65,18 +75,30 @@ def main():
     in_root, out_root = Path(args.inp), Path(args.out)
     classes = [d for d in in_root.iterdir() if d.is_dir()]
 
+    det_fh = open(args.save_detections, "a") if args.save_detections else None
     n_crop, n_empty = 0, 0
     for cls_dir in classes:
         imgs = [p for p in cls_dir.rglob("*") if p.suffix.lower() in IMG_EXTS]
         out_dir = out_root / cls_dir.name
         out_dir.mkdir(parents=True, exist_ok=True)
         for p in tqdm(imgs, desc=f"{cls_dir.name:20s}"):
+            if (out_dir / f"{p.stem}.jpg").exists():
+                continue          # resume support
             try:
                 img = Image.open(p).convert("RGB")
             except Exception:
                 continue
             res = detector.generate_detections_one_image(
-                img, str(p), detection_threshold=args.conf)
+                img, str(p), detection_threshold=args.conf,
+                image_size=args.image_size)
+            if det_fh is not None:
+                det_fh.write(json.dumps({
+                    "file": str(p.relative_to(in_root)), "size": list(img.size),
+                    "detections": [{"category": d["category"],
+                                    "conf": round(d["conf"], 4),
+                                    "bbox": [round(v, 5) for v in d["bbox"]]}
+                                   for d in res.get("detections", [])]}) + "\n")
+                det_fh.flush()
             animals = [d for d in res.get("detections", [])
                        if d["category"] == "1" and d["conf"] >= args.conf]
             if not animals:

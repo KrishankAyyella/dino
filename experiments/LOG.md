@@ -107,3 +107,16 @@ conformal tree-mass (lowest node on top-1's chain above a calibrated mass).
   Along the full trade-off curve LAC+LCA gives higher accuracy than the flat threshold at equal review rate (e.g. review ~35 %: 97.7 % vs ~93 %), at the price of coarser answers.
   The tree-mass variant sends 100 % to review at alpha<=0.10 (>10 % of field errors cross taxonomic orders, so the top-1 chain can never reach 90 % coverage) -> reported as a negative result.
 * 50 labelled field images are already enough to calibrate LAC+LCA (coverage 0.976, review 35 %).
+
+---
+## exp03 -- background-only baseline
+`python experiments/exp03_background_only.py` (~1 h 10 min: 10.7k iNat frames + 3.3k LILA frames through DINOv2 with the animal boxes painted grey; shared CPU)
+Mask = every MegaDetector animal box (+6 % margin) filled with ImageNet-mean grey, whole masked frame -> same frozen DINOv2 + MLP(256).
+Control: gradient-boosted classifier on box geometry only (the grey hole itself leaks size/shape). Problems: none; LILA part uses the
+sparse eval set because the raw frames of the dense set are not kept.
+**Results:** iNat (32 classes, chance 3.1 %, majority 3.7 %): crop 91.4 % | background-only **38.2 %** (CI 35.9-40.6; 12x chance) | box geometry only 15.5 %.
+LILA (14 classes, chance 7.1 %, majority 8.9 %, 5 seeds): crop 88.5/88.6/86.8 % (random/sequence/location split) |
+background-only **47.7 / 40.7 / 36.6 %** | geometry-only 35.8 / 34.1 / 33.7 %.
+=> background alone reaches 4-5x chance; ~12 pt of the LILA random-split background signal disappears when whole cameras are held out
+(camera memorisation), but even then it stays ~36 % -- though ~34 pt of that is explainable by the *size/shape of the masked box* alone, so the
+residual true background/habitat signal on held-out cameras is only ~3 pt (iNat photos: ~23 pt above geometry).

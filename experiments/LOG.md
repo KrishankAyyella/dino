@@ -18,3 +18,41 @@ Environment notes (not repo changes):
   (single thread). `pipeline/02_run_megadetector.py` got two backward-compatible
   additions: `--image-size` and resume (skip crops that already exist).
 
+---
+## Data rebuild (all commands run from repo root unless noted; outputs in git-ignored `data/`)
+
+| step | command | runtime | notes |
+|---|---|---|---|
+| 01 iNaturalist | `python 01_download_inaturalist.py --config ../data/sp_part{0,1,2}.yaml --out ../data/inat_part{0,1,2} --per-class 400 --tier 1,2` (3 parallel shards of the 32 tier-1/2 species) | ~35 min | 11,829 images. Several classes are short: hog_badger 106, large_indian_civet 166, fishing_cat 199, barking_deer 274, binturong 284. Shards merged into `data/inat_raw`. |
+| 02 MegaDetector | `python 02_run_megadetector.py --in ../data/inat_w{0..3} --out ../data/crops --image-size 640 --save-detections ...` (4 single-thread workers) | ~2.7 h incl. a container restart (resumed; resume support was added) | 10,772 crops, 1,057 frames with no animal box >=0.2 (9%). **Deviation**: 640 px instead of MDv5's native 1280 (iNat photos are <=500 px; 4x faster on CPU). 02 got three backward-compatible flags: `--image-size`, resume, `--save-detections`. |
+| 06 LILA | `python 06_download_lila.py --per-class 120` | ~25 min (1 GB index + 1.6k images) | 18 of the 32 roster species exist in LILA (+ domestic cattle/goat, not in the model). Only used to reproduce the reference recipe; `lila_real` = first N index rows per species, no location metadata. Deleted the 21 GB extracted index afterwards (disk); candidate rows were saved to `data/lila_candidates.csv`. |
+| 07 night | `python 07_augment_night.py --in ../data/crops --out ../data/crops_night` | 5 min | |
+| LILA eval set | `python experiments/00_build_lila_eval.py --out data/lila_eval` | 2 min | 3,655 frames, 18 species, SWG + WCS Camera Traps only, <=3 frames/sequence, spread over cameras, location+sequence kept in `meta.csv`. |
+| LILA unknowns | `python experiments/00b_build_lila_unknown.py` | 1 min | 1,333 frames of 50 non-roster taxa (SWG), for exp04 |
+| LILA crops | `02_run_megadetector.py --in ../data/lila_eval_w{0..3} --out ../data/lila_eval/crops` (native 1280 px) | see exp01 | |
+
+Problems solved: github.com blocked for torch.hub (see top); `pkill -f` killed my own shell once; container restarted
+during MegaDetector (resume worked); disk allowance (31 GB) forced deleting the extracted 21 GB LILA index.
+
+## Baseline reproduction (before anything else, as required)
+
+Reference: `pipeline/models_advanced/metrics_dinov2_vits14.json` = 92.34 % accuracy, 0.9214 macro-F1 (32 classes, MLP(256), n_test 1684).
+
+```
+cd pipeline && python 08_train_advanced.py --data ../data/crops --extra-data ../data/crops_night ../data/lila_real \
+   --aug-views 2 --tta --head all --out ../experiments/baseline/reference_config      # ~2 h 40 min (CPU, contended)
+cd pipeline && python 08_train_advanced.py --data ../data/crops --aug-views 2 --tta --head mlp \
+   --out ../experiments/baseline/clean_mlp                                              # 7 min (features cached)
+```
+Result: reference recipe -> **93.87 % / 0.9386** (n_test 1616, MLP(256) selected again, T=1.5, ECE 0.026->0.011), i.e.
+within +1.5 pt of the published figure => the pipeline reproduces (not lower; data re-download changed the sample).
+Clean recipe (no extra data) -> **92.76 % / 0.9276**.
+
+### exp00 -- leakage audit of the reference recipe
+`python experiments/exp00_baseline.py` (~45 min, contended; 3 seeds per variant)
+* 07 converts every crop and 08 puts the whole folder in training => the infrared twin of every test crop is a training image.
+* clean 0.9277 | +night twins of TRAIN crops only 0.9255 | +night twins of ALL crops (reference recipe) **0.9437** | +lila_real 0.9432.
+* So ~+1.8 pt of the reference number is test-twin leakage, and night augmentation per se gives no in-domain gain.
+* `lila_real` is also in that recipe's training set => that model must never be scored on LILA; **all later experiments use `experiments/baseline/clean_mlp`**.
+Summary: (1) reference reproduced at 93.9 % (+1.5 pt); (2) the recipe leaks ~1.8 pt via IR twins of test crops;
+(3) honest in-domain baseline is 92.8 % acc / 0.928 macro-F1.

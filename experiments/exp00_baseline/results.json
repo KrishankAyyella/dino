@@ -1,0 +1,64 @@
+{
+  "reference_published": {
+    "acc": 0.9233966745843231,
+    "macro_f1": 0.9214154453755738,
+    "n_test": 1684,
+    "n_train": 36425,
+    "head": "mlp(256)"
+  },
+  "reproduction_08_reference_config": {
+    "acc": 0.9387376237623762,
+    "macro_f1": 0.9385687681556009,
+    "n_test": 1616,
+    "n_train": 35030,
+    "head": "mlp(256)",
+    "ece_before": 0.02566705297420519,
+    "ece_after": 0.01052748238538753
+  },
+  "clean_08_mlp_no_extra_data": {
+    "acc": 0.9275990099009901,
+    "macro_f1": 0.9276192536168151,
+    "n_test": 1616,
+    "n_train": 22620,
+    "ece_before": 0.029550245806279754,
+    "ece_after": 0.013848443967428556
+  },
+  "n_crops": 10772,
+  "n_classes": 32,
+  "audit": {
+    "clean": {
+      "n_train": 22620,
+      "acc_mean": 0.9273927392739275,
+      "acc_sd": 0.001890501524321718,
+      "macro_f1_mean": 0.9276836045041383,
+      "macro_f1_sd": 0.0022195759507556297
+    },
+    "night_train": {
+      "n_train": 30160,
+      "acc_mean": 0.9263613861386139,
+      "acc_sd": 0.0012376237623762387,
+      "macro_f1_mean": 0.9254663700942745,
+      "macro_f1_sd": 0.0014737279978621388
+    },
+    "night_all": {
+      "n_train": 33392,
+      "acc_mean": 0.9438943894389439,
+      "acc_sd": 0.004346391812232982,
+      "macro_f1_mean": 0.9436747061397766,
+      "macro_f1_sd": 0.0037480202846880573
+    },
+    "night_all_lila": {
+      "n_train": 35030,
+      "acc_mean": 0.9434818481848185,
+      "acc_sd": 0.004806592490813172,
+      "macro_f1_mean": 0.9431514379894311,
+      "macro_f1_sd": 0.004977932568011702
+    },
+    "leak_effect_macro_f1_night_all_minus_night_train": 0.018208336045502094,
+    "leak_effect_macro_f1_reference_recipe_minus_clean": 0.015467833485292792
+  },
+  "notes": [
+    "Reproduction lands +1.5 pt ABOVE the published figure (data re-downloaded: 10,772 crops vs ~11.2k; iNaturalist ordering and MegaDetector 640px differ). Direction is consistent with the leak below.",
+    "All later experiments use the clean probe (experiments/baseline/clean_mlp), never the reference recipe."
+  ]
+}

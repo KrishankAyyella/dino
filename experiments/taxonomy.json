@@ -1,0 +1,226 @@
+{
+  "asian_palm_civet": {
+    "family": "Viverridae",
+    "genus": "Paradoxurus",
+    "inat_taxon_id": 925714,
+    "order": "Carnivora",
+    "scientific": "Paradoxurus hermaphroditus"
+  },
+  "asiatic_black_bear": {
+    "family": "Ursidae",
+    "genus": "Ursus",
+    "inat_taxon_id": 41647,
+    "order": "Carnivora",
+    "scientific": "Ursus thibetanus"
+  },
+  "assamese_macaque": {
+    "family": "Cercopithecidae",
+    "genus": "Macaca",
+    "inat_taxon_id": 43454,
+    "order": "Primates",
+    "scientific": "Macaca assamensis"
+  },
+  "barking_deer": {
+    "family": "Cervidae",
+    "genus": "Muntiacus",
+    "inat_taxon_id": 42186,
+    "order": "Artiodactyla",
+    "scientific": "Muntiacus muntjak"
+  },
+  "binturong": {
+    "family": "Viverridae",
+    "genus": "Arctictis",
+    "inat_taxon_id": 41631,
+    "order": "Carnivora",
+    "scientific": "Arctictis binturong"
+  },
+  "capped_langur": {
+    "family": "Cercopithecidae",
+    "genus": "Trachypithecus",
+    "inat_taxon_id": 43493,
+    "order": "Primates",
+    "scientific": "Trachypithecus pileatus"
+  },
+  "chinese_pangolin": {
+    "family": "Manidae",
+    "genus": "Manis",
+    "inat_taxon_id": 43366,
+    "order": "Pholidota",
+    "scientific": "Manis pentadactyla"
+  },
+  "elephant": {
+    "family": "Elephantidae",
+    "genus": "Elephas",
+    "inat_taxon_id": 43697,
+    "order": "Proboscidea",
+    "scientific": "Elephas maximus"
+  },
+  "fishing_cat": {
+    "family": "Felidae",
+    "genus": "Prionailurus",
+    "inat_taxon_id": 41946,
+    "order": "Carnivora",
+    "scientific": "Prionailurus viverrinus"
+  },
+  "gaur": {
+    "family": "Bovidae",
+    "genus": "Bos",
+    "inat_taxon_id": 74111,
+    "order": "Artiodactyla",
+    "scientific": "Bos gaurus"
+  },
+  "golden_jackal": {
+    "family": "Canidae",
+    "genus": "Canis",
+    "inat_taxon_id": 851014,
+    "order": "Carnivora",
+    "scientific": "Canis aureus"
+  },
+  "hog_badger": {
+    "family": "Mustelidae",
+    "genus": "Arctonyx",
+    "inat_taxon_id": 569409,
+    "order": "Carnivora",
+    "scientific": "Arctonyx collaris"
+  },
+  "hog_deer": {
+    "family": "Cervidae",
+    "genus": "Axis",
+    "inat_taxon_id": 42165,
+    "order": "Artiodactyla",
+    "scientific": "Axis porcinus"
+  },
+  "indian_gray_mongoose": {
+    "family": "Herpestidae",
+    "genus": "Urva",
+    "inat_taxon_id": 925977,
+    "order": "Carnivora",
+    "scientific": "Urva edwardsii"
+  },
+  "indian_hare": {
+    "family": "Leporidae",
+    "genus": "Lepus",
+    "inat_taxon_id": 43122,
+    "order": "Lagomorpha",
+    "scientific": "Lepus nigricollis"
+  },
+  "indian_porcupine": {
+    "family": "Hystricidae",
+    "genus": "Hystrix",
+    "inat_taxon_id": 44175,
+    "order": "Rodentia",
+    "scientific": "Hystrix indica"
+  },
+  "jungle_cat": {
+    "family": "Felidae",
+    "genus": "Felis",
+    "inat_taxon_id": 41961,
+    "order": "Carnivora",
+    "scientific": "Felis chaus"
+  },
+  "large_indian_civet": {
+    "family": "Viverridae",
+    "genus": "Viverra",
+    "inat_taxon_id": 41613,
+    "order": "Carnivora",
+    "scientific": "Viverra zibetha"
+  },
+  "leopard": {
+    "family": "Felidae",
+    "genus": "Panthera",
+    "inat_taxon_id": 41963,
+    "order": "Carnivora",
+    "scientific": "Panthera pardus"
+  },
+  "leopard_cat": {
+    "family": "Felidae",
+    "genus": "Prionailurus",
+    "inat_taxon_id": 922738,
+    "order": "Carnivora",
+    "scientific": "Prionailurus bengalensis"
+  },
+  "rhesus_macaque": {
+    "family": "Cercopithecidae",
+    "genus": "Macaca",
+    "inat_taxon_id": 43460,
+    "order": "Primates",
+    "scientific": "Macaca mulatta"
+  },
+  "rhino": {
+    "family": "Rhinocerotidae",
+    "genus": "Rhinoceros",
+    "inat_taxon_id": 43345,
+    "order": "Perissodactyla",
+    "scientific": "Rhinoceros unicornis"
+  },
+  "sambar": {
+    "family": "Cervidae",
+    "genus": "Rusa",
+    "inat_taxon_id": 75053,
+    "order": "Artiodactyla",
+    "scientific": "Rusa unicolor"
+  },
+  "sloth_bear": {
+    "family": "Ursidae",
+    "genus": "Melursus",
+    "inat_taxon_id": 41651,
+    "order": "Carnivora",
+    "scientific": "Melursus ursinus"
+  },
+  "small_indian_civet": {
+    "family": "Viverridae",
+    "genus": "Viverricula",
+    "inat_taxon_id": 41618,
+    "order": "Carnivora",
+    "scientific": "Viverricula indica"
+  },
+  "small_indian_mongoose": {
+    "family": "Herpestidae",
+    "genus": "Urva",
+    "inat_taxon_id": 925979,
+    "order": "Carnivora",
+    "scientific": "Urva auropunctata"
+  },
+  "smooth_coated_otter": {
+    "family": "Mustelidae",
+    "genus": "Lutrogale",
+    "inat_taxon_id": 1638842,
+    "order": "Carnivora",
+    "scientific": "Lutrogale perspicillata"
+  },
+  "swamp_deer": {
+    "family": "Cervidae",
+    "genus": "Rucervus",
+    "inat_taxon_id": 75046,
+    "order": "Artiodactyla",
+    "scientific": "Rucervus duvaucelii"
+  },
+  "tiger": {
+    "family": "Felidae",
+    "genus": "Panthera",
+    "inat_taxon_id": 41967,
+    "order": "Carnivora",
+    "scientific": "Panthera tigris"
+  },
+  "wild_boar": {
+    "family": "Suidae",
+    "genus": "Sus",
+    "inat_taxon_id": 42134,
+    "order": "Artiodactyla",
+    "scientific": "Sus scrofa"
+  },
+  "wild_water_buffalo": {
+    "family": "Bovidae",
+    "genus": "Bubalus",
+    "inat_taxon_id": 74125,
+    "order": "Artiodactyla",
+    "scientific": "Bubalus arnee"
+  },
+  "yellow_throated_marten": {
+    "family": "Mustelidae",
+    "genus": "Martes",
+    "inat_taxon_id": 41791,
+    "order": "Carnivora",
+    "scientific": "Martes flavigula"
+  }
+}

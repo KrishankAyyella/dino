@@ -1,0 +1,94 @@
+{
+  "n_with_timestamp": 3302,
+  "n_total": 3325,
+  "day": {
+    "n": 1615,
+    "accuracy": 0.74984520123839,
+    "accuracy_ci95_by_location": [
+      0.7219057837003452,
+      0.7763573445765881
+    ],
+    "macro_f1_support>=10": 0.7528179201802528,
+    "per_class_acc": {
+      "asiatic_black_bear": 0.8173913043478261,
+      "assamese_macaque": 0.6666666666666666,
+      "barking_deer": 0.8872549019607843,
+      "binturong": 0.7333333333333333,
+      "elephant": 0.6518518518518519,
+      "hog_badger": 0.8888888888888888,
+      "large_indian_civet": 0.6666666666666666,
+      "leopard": 0.8727272727272727,
+      "leopard_cat": 0.7446808510638298,
+      "sambar": 0.5916666666666667,
+      "tiger": 0.8980582524271845,
+      "wild_boar": 0.4915254237288136,
+      "yellow_throated_marten": 0.7450980392156863
+    }
+  },
+  "night": {
+    "n": 1687,
+    "accuracy": 0.7012448132780082,
+    "accuracy_ci95_by_location": [
+      0.6717704820426728,
+      0.7291247041235829
+    ],
+    "macro_f1_support>=10": 0.6853045369625363,
+    "per_class_acc": {
+      "asian_palm_civet": 0.4979757085020243,
+      "asiatic_black_bear": 0.8113207547169812,
+      "barking_deer": 0.7840909090909091,
+      "binturong": 0.6176470588235294,
+      "elephant": 0.6173913043478261,
+      "hog_badger": 0.7933884297520661,
+      "large_indian_civet": 0.7019607843137254,
+      "leopard": 0.8043478260869565,
+      "leopard_cat": 0.7573221757322176,
+      "sambar": 0.6510067114093959,
+      "small_indian_civet": 0.9452054794520548,
+      "tiger": 0.9848484848484849,
+      "wild_boar": 0.1724137931034483,
+      "yellow_throated_marten": 0.46875
+    }
+  },
+  "classes_with_>=10_in_both": [
+    "asiatic_black_bear",
+    "barking_deer",
+    "binturong",
+    "elephant",
+    "hog_badger",
+    "large_indian_civet",
+    "leopard",
+    "leopard_cat",
+    "sambar",
+    "tiger",
+    "wild_boar",
+    "yellow_throated_marten"
+  ],
+  "night_minus_day_accuracy_same_classes": -0.068721268387772,
+  "frames_per_hour": [
+    140,
+    116,
+    112,
+    130,
+    121,
+    177,
+    151,
+    131,
+    134,
+    132,
+    138,
+    120,
+    118,
+    128,
+    117,
+    111,
+    160,
+    175,
+    165,
+    183,
+    168,
+    132,
+    115,
+    128
+  ]
+}

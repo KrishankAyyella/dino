@@ -173,3 +173,9 @@ Problems: first two attempts with larger subsets (2,720 / 1,360 iNat crops) were
 Results (macro-F1): P1 iNat test DINOv2 0.840 vs BioCLIP-2 features **0.860**; P2 iNat->LILA 0.660 vs **0.716**; P3 LILA-only head, camera-disjoint (5 seeds) 0.779 vs **0.833**;
 P4 BioCLIP-2 zero-shot, no training, scientific-name prompts: iNat test 0.742 (taxonomic-string prompt 0.742), **LILA 0.732** -- i.e. zero-shot BioCLIP 2 on field frames beats the iNat-trained DINOv2 head (0.660) with zero training images.
 Caveats: BioCLIP 2 pre-training includes iNaturalist (TreeOfLife-200M) so P1/P2 favour it; ViT-L (304 M params) is ~14x larger than ViT-S; single seed for P1/P2, small test sets (400 / 727).
+
+---
+## exp01b (extra) -- day vs night on LILA frames
+`python experiments/exp01b_day_night.py` (<1 min). Timestamps split the 3,302 timestamped evaluation crops into day (06-18 h, n=1,615) and night (n=1,687; mostly IR/flash frames).
+Clean iNat-only probe: day accuracy **75.0 %** (CI 72.2-77.6) vs night **70.1 %** (67.2-72.9); macro-F1 (>=10 crops) 0.753 vs 0.685; same-class mean per-class accuracy night - day = **-6.9 pt**
+(wild_boar 0.17 at night, yellow-throated marten 0.47). A proxy only: SWG/WCS sensors and species mix differ from Kaziranga, and the model never saw real IR in training.

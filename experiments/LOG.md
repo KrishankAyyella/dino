@@ -133,3 +133,19 @@ Adding iNat to the LILA-train part gives +0.6 / 0.0 / +1.4 pt (within noise).
 Sparse set (1 frame per camera): 0.872 / 0.875 / 0.853.
 Problem: `08_train_advanced.py --groups-csv` crashes (sklearn `classification_report` size mismatch) whenever the group split leaves a class out of the test set
 (location run on the dense set, 9 of 10 classes in test; random + sequence runs completed: 0.913 / 0.845 macro-F1). 08 uses un-stratified GroupShuffleSplit; not changed (pipeline untouched) -- my script uses StratifiedGroupKFold instead.
+
+---
+## exp08 -- MegaDetector V5a vs V6 (blanks and false positives)
+Commands: `python experiments/00d_fetch_empties.py` (764 LILA SWG/WCS frames labelled `empty`, spread over cameras; re-streamed the 1 GB LILA index from the zip),
+`experiments/exp08a_detect.py --model v5a` (main venv, 1280 px) and `--model v6c` (`.venv_sn`, Ultralytics 8.4 + `MDV6-yolov9-c.pt` from Zenodo record 15398270, imgsz 1280, conf 0.05, default NMS)
+on the same 1,351 frames (764 blank + 587 animal-labelled, 40 per roster species), each ~2 h wall (2 procs, heavily contended CPU), then `python experiments/exp08b_compare.py`.
+Only YOLOv9-c was run (YOLOv9-e / RT-DETR weights downloaded but not run: CPU budget). Problem: Ultralytics-side threshold/NMS defaults may differ from Pytorch-Wildlife's wrapper, so V6 numbers are "stock Ultralytics".
+**Results (conf 0.2, the pipeline threshold):** blank false-positive rate v5a **8.0 %** vs v6c **6.9 %**; person/vehicle boxes on blanks 0.1 % vs 1.2 %;
+animal-labelled frames with a detection (recall proxy, sequence labels) **91.0 % vs 79.9 %**. At matched 1 % blank FP: v5a detects 74 % of animal frames, v6c 52 %; at 5 % FP: 89 % vs 78 %.
+=> in this Indochina camera-trap sample v6c yields slightly fewer false positives at the same threshold but loses ~11 pt of detections; across thresholds v5a dominates.
+End-to-end species accuracy of the clean probe on each detector's crops: v5a 61.7 % of all animal frames (67.8 % of detected) vs v6c 58.4 % (73.1 % of detected) -- fewer, easier frames.
+Practical takeaway: ~7-8 % of truly empty frames get an animal box either way, so a blank class/abstention is needed downstream; MDv5a remains the better default here.
+**Licence check (do before any hosted / redistributed use):** web search of the Pytorch-Wildlife / MegaDetector docs found no single explicit statement for the v6 weights, but: MDv6 YOLOv9/v10 variants are trained with Ultralytics and the
+Pytorch-Wildlife project states Ultralytics-based models are **AGPL-3.0** (MIT for the framework itself; MIT/Apache variants - YOLO-MIT and RT-DETR - were added in Pytorch-Wildlife 1.2.4). AGPL-3.0 obliges source disclosure for network-served derivatives (e.g. the Dino web app). MDv5a weights: MIT (MegaDetector repo).
+Sources: microsoft.github.io/Biodiversity/license, github.com/microsoft/CameraTraps releases, arXiv 2405.12930. Not legal advice; verify the model card of the exact checkpoint.
+Note: `ultralytics` (AGPL-3.0) was installed only in the separate `.venv_sn`, not in the project venv or requirements.

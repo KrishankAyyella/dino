@@ -101,6 +101,12 @@ if __name__ == "__main__":
                              location=f"{r.dataset_name}|{r.location_id}",
                              sequence=r.sequence_id, datetime=r.datetime))
     pd.DataFrame(meta).to_csv(out / "meta.csv", index=False)
+    # process round-robin over classes so that stopping early leaves the classes balanced
+    byc = {}
+    for r in rows:
+        byc.setdefault(r[2], []).append(r)
+    rows = [r for grp in zip(*[byc[k] for k in sorted(byc) if len(byc[k]) >= min(len(v) for v in byc.values())])
+            for r in grp] + [r for k in byc for r in byc[k][min(len(v) for v in byc.values()):]]
     print(len(rows), "frames queued", flush=True)
     ps = [Process(target=work, args=(i, a.workers, rows, out, a.image_size, a.conf))
           for i in range(a.workers)]

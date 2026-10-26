@@ -428,6 +428,7 @@ def main():
     joblib.dump({"backbone": args.backbone, "scaler": scaler,
                  "clf": calibrated, "classes": classes,
                  "temperature": T, "openset": osd, "tta": args.tta,
+                 "train_prior": (np.bincount(ytr, minlength=len(classes)) / len(ytr)),
                  "head": best_name},
                 out / f"probe_{args.backbone}.joblib")
 

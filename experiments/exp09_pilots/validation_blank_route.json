@@ -1,0 +1,28 @@
+{
+ "blank": {
+  "n": 764,
+  "status": {
+   "unidentifiable": 17,
+   "unknown": 12,
+   "review": 16,
+   "ok": 13,
+   "higher_taxon": 3,
+   "empty(no box)": 703
+  }
+ },
+ "animal": {
+  "n": 587,
+  "status": {
+   "ok": 403,
+   "unknown": 24,
+   "review": 57,
+   "unidentifiable": 13,
+   "higher_taxon": 37,
+   "empty(no box)": 53
+  },
+  "ok_accuracy": 0.8089330024813896,
+  "ok_share_of_boxed": 0.7546816479400749,
+  "unidentifiable_crop_baseline_acc": 0.07692307692307693,
+  "identifiable_crop_baseline_acc": 0.6986564299424184
+ }
+}

@@ -210,3 +210,16 @@ Take-away: a 2,500-class global model with built-in taxonomic roll-up beats the 
 `pipeline/08_train_advanced.py`:
 1. **Leak guard**: `--extra-data` rows whose class + source stem (with 07's `night_` prefix stripped) match a val/test image of `--data` are dropped. Check run `08 --data crops --extra-data crops_night --aug-views 2 --tta --head mlp`: dropped 3,232 copies; test accuracy **94.12 % -> 92.08 %** (macro-F1 0.941 -> 0.919), confirming the exp00 audit inside the pipeline.
 2. **--groups-csv crash**: `classification_report` / `confusion_matrix` now get `labels=range(len(classes))`. The camera-disjoint run on the dense set that crashed now completes: 79.8 % / macro-F1 0.776 (9 of 10 classes in test).
+
+---
+## PLAN.md Phase 1 (done): make the shipped system honest and usable
+Code: `pipeline/policy.py` (sequence grouping/averaging, EM prior, species-list prior, higher-taxon answers, identifiability rules, species records), `pipeline/backbone.py` + `pipeline/vendor/dinov2` (offline DINOv2, 1.5 MB of Apache-2.0 code; weights still cached from dl.fbaipublicfiles.com),
+`09_batch_predict.py` rewritten in two passes with `--sequence-gap/--adapt-unlabelled/--species-list/--node-gate/--records`, `05_eval_on_dataset.py` batched (`--batch-size`), `04`/web app use the vendored backbone, web app prefers `pipeline/models_clean`,
+`08` stores `train_prior` in bundles, `MODEL_CARD.md` rewritten with measured numbers, `pipeline/requirements.lock`, `tests/` (14 tests: 11 unit + 3 end-to-end smoke on synthetic images, run offline).
+Validation against the plan's acceptance criteria:
+* 1.1 clean model: `pipeline/models_clean` is the clean_mlp bundle (+train_prior); the metrics are exp01's 72.6 % / 0.730 (not re-run: identical weights).
+* 1.2 burst aggregation (the tool's own `policy.aggregate_sequences`, dense set): frame accuracy 64.7 % -> **72.4 %** (target >= 72 %). 
+* 1.3 species-record policy: naive 427 false / 170 true -> strict (seq-avg, conf 0.9, >= 2 sequences) **5 false / 90 true** (reproduces exp09 P8 exactly). `experiments/exp09_pilots/validation_tool_policy.json`.
+* 1.4 blank route (764 LILA empties through MDv5a + the tool's routing): 703 no animal box + 17 unidentifiable + 16 review + 12 unknown = **748/764 = 97.9 %** end without a species answer (target >= 90 %); 16 (2.1 %) still get ok/higher_taxon (naive: 8 % got an animal box).
+  On 587 animal frames, the 'ok' answers are **80.9 % accurate** on 75 % of boxed crops (all boxed crops: ~70 %); the 13 crops flagged unidentifiable had 7.7 % baseline accuracy (precise but low recall: it catches only a small part of the errors -> thresholds to be tuned with the expert labels of PLAN 3.1). `validation_blank_route.json`.
+* 1.5 model card: every number points to an exp JSON. 1.6: batched 05, offline backbone, pinned versions, smoke tests (tests pass, 14/14).

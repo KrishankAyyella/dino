@@ -42,7 +42,9 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "pipeline"))   # for md_compat.py
 # prefer the crops-trained model (best: 0.9507 macro-F1)
 MODEL_CANDIDATES = [
-    # best first: advanced model has calibration + open-set detection
+    # best first: the clean probe (no augmentation-twin leak, no LILA in training) -- honest field accuracy ~73 %
+    ROOT / "pipeline" / "models_clean" / "probe_dinov2_vits14.joblib",
+    # legacy advanced model: calibration + open-set, but trained with infrared twins of test crops (inflated 92 %)
     ROOT / "pipeline" / "models_advanced" / "probe_dinov2_vits14.joblib",
     ROOT / "pipeline" / "models_crops" / "probe_dinov2_vits14.joblib",
     ROOT / "pipeline" / "models" / "probe_dinov2_vits14.joblib",
@@ -78,11 +80,8 @@ def load_everything():
     print(f"[init] model   : {path.name}  ({len(bundle['classes'])} classes)")
     print(f"[init] device  : {device}")
 
-    backbone = torch.hub.load("facebookresearch/dinov2", bundle["backbone"],
-                              trust_repo=True)
-    backbone.eval().to(device)
-    for p in backbone.parameters():
-        p.requires_grad_(False)
+    from backbone import load_dinov2          # vendored DINOv2 code: works offline
+    backbone = load_dinov2(bundle["backbone"], device)
 
     detector, ok = None, False
     try:

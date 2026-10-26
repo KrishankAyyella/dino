@@ -119,3 +119,17 @@ MegaDetector 5.0.4 and modern Python stacks:
   and testing on others is the only honest measure of field readiness.
 - Reported scores are on human-composed photographs. **Field accuracy will be
   lower.** Step 6 above is how you find out by how much.
+
+## Field-deployment options (added after experiments/; see experiments/LOG.md and PLAN.md)
+
+```bash
+# clean probe (no leakage) is the default for the web app: pipeline/models_clean/
+python 09_batch_predict.py --model models_clean/probe_dinov2_vits14.joblib --in /path/to/SD_dump --out results.csv \
+    --sequence-gap 60 \              # average over bursts (+7.7 pt on field frames)
+    --records site_species.csv \     # per-camera species list: >= 0.9 confidence in >= 2 sequences
+    --species-list park_checklist.txt --adapt-unlabelled     # optional label-free site adaptation
+```
+Statuses: `ok`, `higher_taxon` (genus/family/order answer), `review`, `unknown`, `unidentifiable`, `empty`, `human`, `vehicle`.
+`policy.py` holds the logic (unit-tested in `../tests`); DINOv2 code is vendored in `vendor/dinov2` so nothing needs github.com.
+Tests: `pytest -q tests` (the end-to-end tests need `models_clean/probe_dinov2_vits14.joblib`; they skip otherwise).
+Versions used for all experiments: `requirements.lock`.

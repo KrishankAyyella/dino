@@ -45,7 +45,8 @@ def pick_device():
 def build_backbone(name, device):
     import torch.nn as nn
     if name.startswith("dinov2"):
-        model = torch.hub.load("facebookresearch/dinov2", name, trust_repo=True)
+        from backbone import load_dinov2           # vendored DINOv2 code: works offline
+        model = load_dinov2(name, device)
         fwd = lambda x: model(x)
     elif name == "effnet_b0":
         from torchvision import models

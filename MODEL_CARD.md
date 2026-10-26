@@ -12,31 +12,36 @@ written to be read by ecologists, not only by engineers.
 |---|---|
 | **Task** | Species identification in camera-trap imagery |
 | **Region** | Kaziranga National Park and surrounding landscape, Assam, India |
-| **Classes** | 14 (core roster); 31 available in `species.yaml` |
-| **Architecture** | MegaDetector MDV5A → frozen DINOv2 ViT-S/14 → calibrated linear probe |
-| **Trainable parameters** | ~5,400 (backbone frozen) |
+| **Classes** | 32 (tiers 1–2 of `species.yaml`) |
+| **Architecture** | MegaDetector MDV5A → frozen DINOv2 ViT-S/14 → calibrated MLP(256) probe (`pipeline/models_clean`) |
+| **Trainable parameters** | ~100 k (backbone frozen) |
 | **Hardware** | Runs on a consumer laptop (Apple M1); no GPU required |
 | **Partner** | Balipara Foundation |
-| **Status** | Research prototype — **not yet validated on field imagery** |
+| **Status** | Research prototype — validated on *proxy* field imagery (LILA, Indochina/WCS), **not yet on Kaziranga** |
 
 ## Performance
 
-Held-out test set, ~810 images, stratified random split.
+All numbers are from `experiments/` (scripts, JSON, figures, exact commands in `experiments/LOG.md`). Model = `pipeline/models_clean`:
+trained on iNaturalist crops only — no infrared copies, no field frames.
 
-| Metric | Value |
-|---|---|
-| Accuracy | 95.06% |
-| **Macro-F1** | **0.9507** |
-| Expected calibration error | 0.020 (after temperature scaling) |
-| Per-species F1 range | 0.894 – 0.991 |
+| Setting | Accuracy | Macro-F1 | Source |
+|---|---|---|---|
+| iNaturalist test split (in-domain, 32 classes, n = 1,616) | 92.8 % | 0.928 | exp00 |
+| **Real camera-trap crops, new cameras** (LILA SWG/WCS, 3,325 crops, 1,340 cameras, 18 species; macro over the 14 with ≥ 20 crops) | **72.6 %** (95 % CI 70.6–74.7) | **0.730** (CI 0.696–0.749) | exp01 |
+| …same, daytime / night frames | 75.0 % / 70.1 % | 0.753 / 0.685 | exp01b |
+| Expected calibration error: iNat / LILA (temperature from iNat) / LILA (temperature re-fitted on other cameras) | 0.014 / 0.067 / 0.031 | | exp04 |
 
-Ablation, identical protocol throughout:
+**Do not quote the earlier 95.06 % / 0.9507 (14 classes, random split of web photos) or the later 92.3 % reference**: the 92.3 % recipe
+placed infrared copies of test crops in training (≈ +1.8 pt) and added field frames to training (exp00). Random frame splits also overstate
+field accuracy by ≈ 6.6 pt through burst-frame leakage (exp02).
 
-| Configuration | Macro-F1 |
-|---|---|
-| EfficientNet-B0 features, whole frames | 0.894 |
-| DINOv2 features, whole frames | 0.933 |
-| DINOv2 features, detector crops | **0.951** |
+Known weak spots on field frames (exp01): palm / large / small civets and leopard cat are confused (small civet F1 0.36),
+wild boar recall 0.45; tiger (F1 0.95) and leopard (0.90) transfer well. About a quarter of field "errors" are crops no classifier could label
+(empty-looking, over-exposed, partial views) or have doubtful labels (non-expert audit of 48 errors, exp09).
+
+Per-frame labels are unreliable as *species records*: on a camera-dense sample, naive per-frame argmax created 427 false species-at-camera
+records against 170 true ones. Use `09_batch_predict.py --sequence-gap 60 --records …` (burst averaging, ≥ 0.9 confidence, ≥ 2 sequences:
+5 false / 90 true) (exp09).
 
 ## Intended use
 
@@ -51,16 +56,15 @@ Kaziranga species assemblage without re-evaluation.
 
 ## Limitations
 
-1. **Not validated on real camera-trap imagery.** Training used
-   human-composed iNaturalist photographs. **Field accuracy will be lower than
-   0.951.** The magnitude is currently unmeasured — this is the most important
-   open item.
+1. **Not validated on Kaziranga imagery.** Training used human-composed iNaturalist photographs.
+   On proxy field frames from other regions accuracy is **72.6 %** (exp01) — about 20 points below in-domain. Species with no
+   field data at all (rhino, swamp deer, hog deer, wild water buffalo, golden jackal, sloth bear, fishing cat, porcupine, both mongooses,
+   otter, capped langur, pangolin, hare) have *no* measured field accuracy.
 2. **Daytime only.** Nocturnal infrared imagery, roughly half of typical
    captures, is unsupported. Simulated IR augmentation exists but is not a
    substitute for real night data.
-3. **Random, not site-disjoint, splits.** Cross-station generalisation is
-   unquantified. Support for location-disjoint evaluation is implemented
-   (`--groups-csv`) and awaiting data with station metadata.
+3. **Site shift is measured only on proxy data.** Camera- and sequence-disjoint evaluation is implemented (`--groups-csv`; the
+   leak guard in `08_train_advanced.py` now also drops augmentation twins of val/test images) and awaits Kaziranga station metadata.
 4. **Partial species coverage.** 14 of 35+ Kaziranga mammals. Rare taxa
    (pangolin, fishing cat, hispid hare) are absent or data-poor — and these are
    often of highest conservation concern.
@@ -78,8 +82,9 @@ Kaziranga species assemblage without re-evaluation.
 - **Poaching risk.** Location data for threatened species — particularly rhino,
   tiger and pangolin — is sensitive. Model outputs carrying station coordinates
   should not be published openly.
-- **Automation bias.** The confidence gate and open-set detector exist so the
-  system can decline. Overriding these to force a label defeats their purpose.
+- **Automation bias.** The confidence gate, open-set detector, `unidentifiable` route and higher-taxon answers exist so the
+  system can decline or answer coarsely. Overriding these to force a species label defeats their purpose. Unknown mammals are
+  *not* reliably recognised as unknown (AUROC 0.82 best case, exp04): human review remains necessary.
 - **False records.** In ecological datasets an erroneous record is more damaging
   than a missing one, because it propagates into downstream analysis. The system
   is deliberately built to abstain rather than guess.
@@ -89,8 +94,8 @@ Kaziranga species assemblage without re-evaluation.
 | | |
 |---|---|
 | Source | iNaturalist research-grade observations (multiple independent identifiers agreed) |
-| Volume | ~5,459 images; 5,387 after detection and cropping |
-| Per class | 400 (barking deer: 259) |
+| Volume | 11,829 images; 10,772 crops after detection |
+| Per class | ≤ 400 (hog badger 106, large civet 166, fishing cat 199, barking deer 274, binturong 284) |
 | Deduplication | By persistent iNaturalist photo ID, preventing train/test leakage |
 | Licensing | Openly licensed; provenance retained in `download_manifest.json` |
 
@@ -101,7 +106,8 @@ opposite. This is the primary source of expected field degradation.
 ## Maintenance
 
 - Retrain when new field data arrives, and re-evaluate with site-disjoint splits.
-- Re-check calibration after every retrain; temperature does not transfer.
+- Re-check calibration after every retrain; **temperature does not transfer** across sites (ECE 0.067 → 0.031 only after re-fitting on a few
+  dozen labelled site images, exp04/exp05).
 - Re-fit the open-set detector whenever the class roster changes.
 - Version model bundles alongside their `metrics_*.json`.
 

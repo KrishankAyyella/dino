@@ -1,0 +1,15 @@
+{
+ "frame_acc": 0.6474210931485759,
+ "seq_acc": 0.7240184757505773,
+ "naive": {
+  "false": 427,
+  "true": 170,
+  "missed": 14
+ },
+ "strict": {
+  "false": 5,
+  "true": 90,
+  "missed": 94
+ },
+ "n_true": 184
+}

@@ -10,11 +10,19 @@ confidence, whether it needs human review, and — unlike the demo — it handle
 
 Review flags
 ------------
-  empty        no animal detected (typically 70-90% of real triggers)
-  ok           confident prediction
-  review       below the confidence gate — a human should check
-  unknown      doesn't resemble any known species (open-set detector);
-               likely a species outside the roster
+  empty          no animal detected (typically 70-90% of real triggers)
+  ok             confident prediction
+  higher_taxon   species unclear but a genus/family/order holds most of the probability (--node-gate)
+  review         below the confidence gate — a human should check
+  unknown        doesn't resemble any known species (open-set detector)
+  unidentifiable crop no classifier could label (tiny, over-exposed, near-black, no contrast, weak detection)
+
+Field-shift options (all off by default; evidence in experiments/LOG.md, policies in policy.py)
+  --sequence-gap S      average predictions over bursts (same folder = same camera, EXIF/mtime gap <= S seconds): +7.7 pt
+  --adapt-unlabelled    re-standardise features AND re-estimate the class prior on this folder's own crops
+                        (always both: each alone hurts 3-5 pt, together +2 pt)
+  --species-list FILE   park checklist (one species key per line) used as a soft prior
+  --records OUT.csv     per-camera species list: species with confident detections in >= --min-sequences sequences
 
 Usage
 -----
@@ -32,6 +40,7 @@ Usage
 import argparse
 import csv
 import shutil
+import time
 import sys
 from collections import Counter
 from pathlib import Path
@@ -42,7 +51,9 @@ import torch
 from PIL import Image
 from tqdm import tqdm
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))   # heads.py, md_compat
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # heads.py, md_compat, policy, backbone
+import policy
+from backbone import load_dinov2
 
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
 IMAGENET_STD = [0.229, 0.224, 0.225]
@@ -60,7 +71,7 @@ def pick_device():
 def build_backbone(name, device):
     import torch.nn as nn
     if name.startswith("dinov2"):
-        model = torch.hub.load("facebookresearch/dinov2", name, trust_repo=True)
+        return load_dinov2(name, device)     # vendored code: works offline
     elif name == "effnet_b0":
         from torchvision import models as tvm
         net = tvm.efficientnet_b0(weights=tvm.EfficientNet_B0_Weights.DEFAULT)
@@ -90,6 +101,21 @@ def crop_bbox(img, bbox, margin=0.06):
     return img.crop(box)
 
 
+def image_time(p):
+    """Seconds since epoch: EXIF DateTimeOriginal if present, else file mtime."""
+    try:
+        ex = Image.open(p).getexif()
+        v = ex.get_ifd(0x8769).get(0x9003) or ex.get(0x0132)
+        if v:
+            return time.mktime(time.strptime(str(v), "%Y:%m:%d %H:%M:%S"))
+    except Exception:
+        pass
+    try:
+        return float(Path(p).stat().st_mtime)
+    except Exception:
+        return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
@@ -105,6 +131,20 @@ def main():
     ap.add_argument("--sort-into", default=None,
                     help="also copy each image into <dir>/<label>/")
     ap.add_argument("--quiet", action="store_true")
+    # --- field-shift options -------------------------------------------------
+    ap.add_argument("--sequence-gap", type=float, default=0.0,
+                    help="seconds; >0 averages predictions over bursts (camera = parent folder)")
+    ap.add_argument("--adapt-unlabelled", action="store_true",
+                    help="re-standardise features and re-estimate the class prior on this folder's own crops")
+    ap.add_argument("--species-list", default=None, help="text file, one species key per line (soft prior)")
+    ap.add_argument("--list-strength", type=float, default=0.5,
+                    help="prior weight of species NOT on the list (0 = hard mask)")
+    ap.add_argument("--node-gate", type=float, default=0.8,
+                    help="answer at genus/family/order when that node holds >= this probability mass (0 = off)")
+    ap.add_argument("--no-identifiability", action="store_true", help="disable the 'unidentifiable' route")
+    ap.add_argument("--records", default=None, help="write per-camera species records CSV")
+    ap.add_argument("--min-record-conf", type=float, default=0.9)
+    ap.add_argument("--min-sequences", type=int, default=2)
     args = ap.parse_args()
 
     bundle = joblib.load(args.model)
@@ -114,6 +154,8 @@ def main():
     device = pick_device()
     model = build_backbone(bundle["backbone"], device)
     tf = build_transform()
+    tax = policy.load_taxonomy() if args.node_gate > 0 and all(
+        c in policy.load_taxonomy() for c in classes) else None
 
     detector = None
     if not args.no_detect:
@@ -131,16 +173,17 @@ def main():
     print(f"{len(images)} images from {root.resolve()}\n")
 
     rows, tally = [], Counter()
+    items = []        # one per classified detection: dict(path, idx, dconf, feat, reasons)
 
-    for p in tqdm(images, desc="processing"):
+    # ---------------- pass 1: detect + extract features ------------------------
+    for p in tqdm(images, desc="detecting/extracting"):
         try:
             img = Image.open(p).convert("RGB")
         except Exception:
-            rows.append([str(p), "", "unreadable", "", "", "", "", ""])
+            rows.append([str(p), "", "unreadable", "", "", "", "", "", "", ""])
             tally["unreadable"] += 1
             continue
 
-        # ---- detection -------------------------------------------------
         dets = []
         if detector is not None:
             try:
@@ -157,14 +200,14 @@ def main():
             if not animals:
                 if people:
                     rows.append([str(p), "", "human", "", f"{people[0]['conf']:.3f}",
-                                 "person detected", "", ""])
+                                 "person detected", "", "", "", ""])
                     tally["human"] += 1
                 elif vehicles:
                     rows.append([str(p), "", "vehicle", "", f"{vehicles[0]['conf']:.3f}",
-                                 "vehicle detected", "", ""])
+                                 "vehicle detected", "", "", "", ""])
                     tally["vehicle"] += 1
                 else:
-                    rows.append([str(p), "", "empty", "", "", "no animal detected", "", ""])
+                    rows.append([str(p), "", "empty", "", "", "no animal detected", "", "", "", ""])
                     tally["empty"] += 1
                 continue
             animals = sorted(animals, key=lambda d: -d["conf"])[:args.max_animals]
@@ -173,52 +216,82 @@ def main():
         else:
             targets = [(img, "")]
 
-        # ---- classification -------------------------------------------
         for i, (crop, dconf) in enumerate(targets):
             with torch.no_grad():
-                feat = model(tf(crop).unsqueeze(0).to(device)).float().cpu().numpy()
-            fs = scaler.transform(feat)
-            probs = clf.predict_proba(fs)[0]
-            k = int(probs.argmax())
-            label, conf = classes[k], float(probs[k])
+                feat = model(tf(crop).unsqueeze(0).to(device)).float().cpu().numpy()[0]
+            reasons = [] if args.no_identifiability else policy.unidentifiable_reasons(
+                policy.crop_quality(crop), None if dconf == "" else float(dconf))
+            items.append({"path": p, "idx": i, "dconf": dconf, "feat": feat, "reasons": reasons})
 
-            status = "ok"
-            note = ""
-            if osd is not None and bool(osd.is_outlier(fs)[0]):
-                status, note = "unknown", "unlike any known species"
-                tally["unknown"] += 1
-            elif conf < args.gate:
-                status = "review"
-                tally["review"] += 1
+    # ---------------- pass 2: adaptation, aggregation, routing -----------------
+    if items:
+        F = np.stack([it["feat"] for it in items])
+        if args.adapt_unlabelled:
+            if len(F) < 50:
+                print(f"! --adapt-unlabelled needs >= 50 crops (have {len(F)}); skipped")
+                S = scaler.transform(F)
             else:
-                tally[label] += 1
+                S = (F - F.mean(0)) / (F.std(0) + 1e-6)        # target statistics (never applied alone)
+        else:
+            S = scaler.transform(F)
+        P = clf.predict_proba(S)
+        if args.adapt_unlabelled and len(F) >= 50:
+            source_prior = np.asarray(bundle.get("train_prior", np.full(len(classes), 1 / len(classes))), float)
+            pi = policy.em_prior(P, source_prior)
+            P = P * (pi / source_prior)
+            P /= P.sum(1, keepdims=True)
+        if args.species_list:
+            listed = [l.strip() for l in open(args.species_list) if l.strip() and not l.startswith("#")]
+            miss = [s for s in listed if s not in classes]
+            if miss:
+                print(f"! species list entries not in the model's classes (ignored): {miss}")
+            P = P * policy.species_list_prior(classes, listed, args.list_strength)
+            P /= P.sum(1, keepdims=True)
+        cams = [it["path"].parent.name for it in items]
+        if args.sequence_gap > 0:
+            seq = policy.group_sequences(cams, [image_time(it["path"]) for it in items], args.sequence_gap)
+            P = policy.aggregate_sequences(P, seq)
+        else:
+            seq = np.arange(len(items))
+        outl = osd.is_outlier(S) if osd is not None else np.zeros(len(items), bool)
 
-            top3 = np.argsort(probs)[::-1][:3]
-            rows.append([
-                str(p), i, status, label if status != "unknown" else "",
-                f"{conf:.3f}",
-                note or ("" if status == "ok" else "below confidence gate"),
-                f"{dconf:.3f}" if dconf != "" else "",
-                "; ".join(f"{classes[j]}:{probs[j]:.2f}" for j in top3),
-            ])
-
+        rec_rows = []
+        for j, it in enumerate(items):
+            status, label, conf, note = policy.route(
+                P[j], classes, gate=args.gate, unknown=bool(outl[j]), reasons=it["reasons"],
+                tax=tax, node_gate=args.node_gate)
+            tally[{"ok": label}.get(status, status)] += 1
+            top3 = np.argsort(P[j])[::-1][:3]
+            dconf = it["dconf"]
+            rows.append([str(it["path"]), it["idx"], status, label, f"{conf:.3f}", note,
+                         f"{dconf:.3f}" if dconf != "" else "",
+                         "; ".join(f"{classes[k]}:{P[j][k]:.2f}" for k in top3), int(seq[j]), cams[j]])
+            rec_rows.append({"camera": cams[j], "sequence": int(seq[j]), "status": status,
+                             "species": label, "confidence": conf})
             if args.sort_into:
-                dest = Path(args.sort_into) / (
-                    label if status == "ok" else status)
+                dest = Path(args.sort_into) / (label.replace(":", "_") if status in ("ok", "higher_taxon") else status)
                 dest.mkdir(parents=True, exist_ok=True)
                 try:
-                    shutil.copy2(p, dest / p.name)
+                    shutil.copy2(it["path"], dest / it["path"].name)
                 except Exception:
                     pass
+        if args.records:
+            recs = policy.species_records(rec_rows, args.min_record_conf, args.min_sequences)
+            with open(args.records, "w", newline="") as f:
+                w = csv.writer(f)
+                w.writerow(["camera", "species", "n_sequences"])
+                for cam, d in sorted(recs.items()):
+                    for sp, n in sorted(d.items(), key=lambda kv: -kv[1]):
+                        w.writerow([cam, sp, n])
+            print(f"species records ({args.min_record_conf} conf, >= {args.min_sequences} sequences) -> {args.records}")
 
-    # ---- write CSV -----------------------------------------------------
+    # ---------------- write CSV ------------------------------------------------
     with open(args.out, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["image", "detection_index", "status", "species",
-                    "confidence", "note", "detector_confidence", "top3"])
+                    "confidence", "note", "detector_confidence", "top3", "sequence", "camera"])
         w.writerows(rows)
 
-    # ---- summary --------------------------------------------------------
     n_empty = tally["empty"]
     print(f"\nWrote {len(rows)} rows -> {args.out}")
     print("\nSummary")
@@ -228,6 +301,8 @@ def main():
         print(f"  empty frames removed {n_empty}  ({pct:.1f}%)")
         print(f"  -> human review avoided on {n_empty} images")
     print(f"  needs review         {tally['review']}")
+    print(f"  higher-taxon answers {tally['higher_taxon']}")
+    print(f"  unidentifiable       {tally['unidentifiable']}")
     print(f"  unknown species      {tally['unknown']}")
     print("\n  species detected:")
     for lbl, n in tally.most_common():

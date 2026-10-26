@@ -30,6 +30,7 @@ import argparse
 import json
 from pathlib import Path
 
+import sys
 import joblib
 import numpy as np
 import torch
@@ -40,6 +41,7 @@ import matplotlib.pyplot as plt
 from sklearn.metrics import (classification_report, confusion_matrix,
                              ConfusionMatrixDisplay, f1_score)
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
 IMAGENET_STD = [0.229, 0.224, 0.225]
 IMG_EXTS = {".jpg", ".jpeg", ".png"}
@@ -55,7 +57,8 @@ def pick_device():
 
 def build_backbone(name, device):
     if name.startswith("dinov2"):
-        model = torch.hub.load("facebookresearch/dinov2", name, trust_repo=True)
+        from backbone import load_dinov2           # vendored DINOv2 code: works offline
+        model = load_dinov2(name, device)
         fwd = lambda x: model(x)
     elif name == "effnet_b0":
         from torchvision import models
@@ -114,6 +117,8 @@ def main():
                     help="crop with MegaDetector before classifying")
     ap.add_argument("--reference-f1", type=float, default=0.933,
                     help="the in-domain (iNat) macro-F1 to compare against")
+    ap.add_argument("--batch-size", type=int, default=32,
+                    help="images per forward pass (was 1; ~10x faster on CPU)")
     ap.add_argument("--min-support", type=int, default=20,
                     help="classes with fewer test images than this are excluded "
                          "from the headline macro-F1 (too few to be meaningful)")
@@ -136,6 +141,18 @@ def main():
     y_true, y_pred, oov, skipped = [], [], {}, 0
     data_root = Path(args.data)
     folders = sorted([d for d in data_root.iterdir() if d.is_dir()])
+    buf_x, buf_y = [], []
+
+    def flush():
+        if not buf_x:
+            return
+        with torch.no_grad():
+            feats = fwd(torch.stack(buf_x).to(device)).float().cpu().numpy()
+        preds = clf.predict(scaler.transform(feats))
+        y_pred.extend(int(q) for q in preds)
+        y_true.extend(buf_y)
+        buf_x.clear()
+        buf_y.clear()
 
     for folder in folders:
         raw_name = folder.name
@@ -158,11 +175,11 @@ def main():
                     skipped += 1
                     continue
                 img = crop
-            with torch.no_grad():
-                feat = fwd(tf(img).unsqueeze(0).to(device)).float().cpu().numpy()
-            pred = clf.predict(scaler.transform(feat))[0]
-            y_true.append(cls_to_idx[mapped])
-            y_pred.append(int(pred))
+            buf_x.append(tf(img))
+            buf_y.append(cls_to_idx[mapped])
+            if len(buf_x) >= args.batch_size:
+                flush()
+    flush()
 
     if not y_true:
         raise SystemExit("No evaluable images (check --class-map / folder names).")

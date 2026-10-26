@@ -1,0 +1,58 @@
+{
+  "caveats": [
+    "BioCLIP 2 pre-training (TreeOfLife-200M) includes iNaturalist data: P1/P2 may be favourable.",
+    "ViT-L/14 (304M params, 768-d) vs ViT-S/14 (22M, 384-d).",
+    "iNat training subset capped at 30 crops/class, 400 test crops for both backbones (CPU budget); test split = full 08 test split."
+  ],
+  "model": "imageomics/bioclip-2 (open_clip)",
+  "dinov2_vits14": {
+    "P1_inat_test": {
+      "acc": 0.8575,
+      "macro_f1": 0.8397682663439414
+    },
+    "P2_inat_to_lila": {
+      "acc": 0.6368638239339752,
+      "macro_f1_support>=20": 0.6602037537804174
+    },
+    "P3_lila_location_disjoint": {
+      "acc_mean": 0.785532814856839,
+      "acc_sd": 0.016931563585968548,
+      "macro_f1_mean": 0.7788353519837665,
+      "macro_f1_sd": 0.02073838645927666
+    }
+  },
+  "bioclip2": {
+    "P1_inat_test": {
+      "acc": 0.86,
+      "macro_f1": 0.8600612929187278
+    },
+    "P2_inat_to_lila": {
+      "acc": 0.6781292984869326,
+      "macro_f1_support>=20": 0.7160126128819612
+    },
+    "P3_lila_location_disjoint": {
+      "acc_mean": 0.8355706284332116,
+      "acc_sd": 0.01756475165691577,
+      "macro_f1_mean": 0.8325100821827934,
+      "macro_f1_sd": 0.01357226084874742
+    }
+  },
+  "P4_zero_shot_bioclip2": {
+    "binomial.inat_test": {
+      "acc": 0.7975,
+      "macro_f1": 0.7488742504208705
+    },
+    "binomial.lila": {
+      "acc": 0.7028885832187071,
+      "macro_f1": 0.7312543171786219
+    },
+    "taxonomic.inat_test": {
+      "acc": 0.7875,
+      "macro_f1": 0.7416651242988644
+    },
+    "taxonomic.lila": {
+      "acc": 0.7070151306740028,
+      "macro_f1": 0.7323100053004848
+    }
+  }
+}

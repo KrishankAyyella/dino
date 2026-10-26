@@ -164,3 +164,12 @@ Curve B (LILA field crops, 6 species, 30 % of cameras held out, same test for al
 Summary: (1) iNat-trained models plateau at ~0.92 in-domain and ~0.70 on field frames from ~100 images/class: more web photos do not close the ~21 pt gap;
 (2) ~100 field images/class beats the zero-shot web head by +13 pt (6-way), 500/class gets within 1.5 pt of the 2,000/class level; (3) web photos help the field head only when <100 field images/class are available.
 Caveat: B is a 6-way problem (easier than 32-way) and uses 640-px detection, unlike exp01's 1280-px crops.
+
+---
+## exp07a -- BioCLIP 2 vs DINOv2 ViT-S/14 on identical crops and splits
+`python experiments/exp07_bioclip2.py` (open_clip + `imageomics/bioclip-2` from the HF hub, ViT-L/14, CPU). ~5 h wall (about 6 CPU-seconds per image, contended).
+**Deviation forced by CPU**: both backbones use the same *small* subsets -- iNat train <=30 crops/class (960), 400 random iNat test crops, LILA <=50 crops/class (727 crops, 14 classes with >=20) -- so absolute numbers are lower than exp00-exp05.
+Problems: first two attempts with larger subsets (2,720 / 1,360 iNat crops) were stopped because they would have needed >7 CPU-hours; `pkill -f` killed my shell once.
+Results (macro-F1): P1 iNat test DINOv2 0.840 vs BioCLIP-2 features **0.860**; P2 iNat->LILA 0.660 vs **0.716**; P3 LILA-only head, camera-disjoint (5 seeds) 0.779 vs **0.833**;
+P4 BioCLIP-2 zero-shot, no training, scientific-name prompts: iNat test 0.742 (taxonomic-string prompt 0.742), **LILA 0.732** -- i.e. zero-shot BioCLIP 2 on field frames beats the iNat-trained DINOv2 head (0.660) with zero training images.
+Caveats: BioCLIP 2 pre-training includes iNaturalist (TreeOfLife-200M) so P1/P2 favour it; ViT-L (304 M params) is ~14x larger than ViT-S; single seed for P1/P2, small test sets (400 / 727).

@@ -76,8 +76,13 @@ for fp_, p in preds.items():
         dom, c = "lila", Path(fp_).parent.name
     else:
         dom, c = "inat", Path(fp_).parent.name
-    lab = p.get("prediction")
-    rows.append({"file": fp_, "domain": dom, "class": c, "pred": lab, "score": p.get("prediction_score"),
+    # this SpeciesNet version stores the ensemble result per detection ("processed_classification", already rolled up
+    # to a coarser rank when unsure); an image's answer = the highest-confidence detection (conf >= 0.1) that has one
+    dd = sorted([d for d in p.get("detections", []) if d.get("conf", 0) >= 0.1 and "processed_classification" in d],
+                key=lambda d: -d["conf"])
+    lab = dd[0]["processed_classification"]["class"] if dd else None
+    sc = dd[0]["processed_classification"]["score"] if dd else None
+    rows.append({"file": fp_, "domain": dom, "class": c, "pred": lab, "score": sc,
                  "level": level_scores(lab, c)})
 res = {"n": {d: sum(r["domain"] == d for r in rows) for d in ("lila", "inat")}, "speciesnet": {}}
 for d in ("lila", "inat"):
@@ -141,7 +146,7 @@ ax[0].set_xlim(0, 1)
 ax[0].set_title("SpeciesNet: level of its (rolled-up) answer vs truth")
 ax[0].legend(fontsize=7.5, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.12))
 lab = ["SpeciesNet\n(whole frame)", "Dino probe\n(MDv5a crop)"]
-a = [dino["speciesnet_species_accuracy_same_frames"], dino["lila_species_accuracy_of_all_frames"]]
+a = [dino["speciesnet_species_accuracy_same_frames"], dino["lila_species_accuracy_on_detected"]]
 ax[1].bar(range(2), a, color=[PAL["violet"], PAL["blue"]])
 for i, v in enumerate(a):
     ax[1].text(i, v + 0.01, f"{v:.1%}", ha="center", fontsize=9)

@@ -179,3 +179,15 @@ Caveats: BioCLIP 2 pre-training includes iNaturalist (TreeOfLife-200M) so P1/P2 
 `python experiments/exp01b_day_night.py` (<1 min). Timestamps split the 3,302 timestamped evaluation crops into day (06-18 h, n=1,615) and night (n=1,687; mostly IR/flash frames).
 Clean iNat-only probe: day accuracy **75.0 %** (CI 72.2-77.6) vs night **70.1 %** (67.2-72.9); macro-F1 (>=10 crops) 0.753 vs 0.685; same-class mean per-class accuracy night - day = **-6.9 pt**
 (wild_boar 0.17 at night, yellow-throated marten 0.47). A proxy only: SWG/WCS sensors and species mix differ from Kaziranga, and the model never saw real IR in training.
+
+---
+## exp07b -- SpeciesNet (Google, v4.0.1a) vs the Dino probe
+Commands: `.venv_sn/bin/python -m speciesnet.scripts.run_model --model <kagglehub google/speciesnet/pyTorch/v4.0.1a/1> --filepaths_txt data/exp07b/images.txt --predictions_json data/exp07b/speciesnet.json --nogeofence --bypass_prompts`
+(787 images: the 587 exp08 LILA animal frames + 200 random iNat crops; weights downloaded unauthenticated via kagglehub; 1 h 22 min, 2 threads, contended) then `python experiments/exp07b_speciesnet.py` (<1 min).
+Problems: this SpeciesNet build writes no image-level `prediction`; the answer is taken from the highest-confidence detection's `processed_classification` (the classifier+geofence-less ensemble rollup).
+Synonym table is small and manual. SpeciesNet runs its own detector on whole frames; Dino gets MDv5a crops.
+**Results (LILA frames, n=587):** SpeciesNet species-level answers 67.6 % correct (genus 3 %, family 7 %, order 2 % correct but coarse; 12.6 % 'mammal/animal/blank'; **8.0 % wrong**);
+species-correct share among its species-level answers 91 %. On the 534 frames that MDv5a boxed: SpeciesNet **74.3 %** species-correct (87.3 % correct at some rank) vs Dino probe **67.8 %** (no coarse fallback).
+Per-class SpeciesNet weak spots: asiatic black bear 23 %, binturong 40 %, macaques 0-33 % (tiny n). iNat crops (n=200, all 32 roster species): species-correct only 20.5 %, 37 % wrong
+(e.g. sloth bear -> american black bear, golden jackal -> coyote), because the roster is Indian and SpeciesNet's global label space/priors differ -- not comparable to a 32-way closed-set head on its own classes.
+Take-away: a 2,500-class global model with built-in taxonomic roll-up beats the iNat-only 32-way head on SE-Asian field frames by ~6 pt at species level and abstains upward 12 % of the time with 8 % errors -- the behaviour exp05 builds on top of Dino.

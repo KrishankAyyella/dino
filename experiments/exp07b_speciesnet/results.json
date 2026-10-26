@@ -1,0 +1,109 @@
+{
+  "rows": [
+    {
+      "file": "/home/user/dino/data/lila_eval/raw/asiatic_black_bear/lila_000410.jpg",
+      "domain": "lila",
+      "class": "asiatic_black_bear",
+      "pred": "ec1a70f4-41c0-4aba-9150-292fb2b7a324;mammalia;carnivora;ursidae;;;bear family",
+      "score": 0.9801,
+      "level": "family"
+    },
+    {
+      "file": "/home/user/dino/data/lila_eval/raw/wild_boar/lila_003069.jpg",
+      "domain": "lila",
+      "class": "wild_boar",
+      "pred": null,
+      "score": null,
+      "level": "class_or_above"
+    },
+    {
+      "file": "/home/user/dino/data/lila_eval/raw/hog_badger/lila_001284.jpg",
+      "domain": "lila",
+      "class": "hog_badger",
+      "pred": "47c414af-e439-49d9-bd8c-969081a6f595;mammalia;carnivora;mustelidae;arctonyx;collaris;greater hog badger",
+      "score": 0.968,
+      "level": "species"
+    },
+    {
+      "file": "/home/user/dino/data/lila_eval/raw/large_indian_civet/lila_001577.jpg",
+      "domain": "lila",
+      "class": "large_indian_civet",
+      "pred": "f2d233e3-80e3-433d-9687-e29ecc7a467a;mammalia;;;;;mammal",
+      "score": 0.6775,
+      "level": "class_or_above"
+    },
+    {
+      "file": "/home/user/dino/data/lila_eval/raw/barking_deer/lila_000610.jpg",
+      "domain": "lila",
+      "class": "barking_deer",
+      "pred": "3b53e54f-da21-474e-b6f6-47dbdd73ff69;mammalia;cetartiodactyla;cervidae;muntiacus;muntjak;southern red muntjac",
+      "score": 0.9766,
+      "level": "species"
+    }
+  ],
+  "n": {
+    "lila": 587,
+    "inat": 200
+  },
+  "speciesnet": {
+    "lila": {
+      "share_by_answer_level": {
+        "species": 0.676320272572402,
+        "genus": 0.030664395229982964,
+        "family": 0.06643952299829642,
+        "order": 0.020442930153321975,
+        "class_or_above": 0.1260647359454855,
+        "wrong": 0.08006814310051108
+      },
+      "species_level_accuracy": 0.676320272572402,
+      "correct_at_any_level": 0.7938671209540035,
+      "species_acc_among_species_level_answers": 0.9105504587155964,
+      "n": 587,
+      "per_class_species_acc": {
+        "asian_palm_civet": 0.7,
+        "asiatic_black_bear": 0.225,
+        "assamese_macaque": 0.0,
+        "barking_deer": 0.825,
+        "binturong": 0.4,
+        "elephant": 0.6,
+        "gaur": 1.0,
+        "hog_badger": 0.875,
+        "jungle_cat": 0.0,
+        "large_indian_civet": 0.775,
+        "leopard": 0.8,
+        "leopard_cat": 0.875,
+        "rhesus_macaque": 0.3333333333333333,
+        "sambar": 0.75,
+        "small_indian_civet": 0.6,
+        "tiger": 0.925,
+        "wild_boar": 0.8,
+        "yellow_throated_marten": 0.675
+      }
+    },
+    "inat": {
+      "share_by_answer_level": {
+        "species": 0.205,
+        "genus": 0.045,
+        "family": 0.12,
+        "order": 0.05,
+        "class_or_above": 0.21,
+        "wrong": 0.37
+      },
+      "species_level_accuracy": 0.205,
+      "correct_at_any_level": 0.42000000000000004,
+      "species_acc_among_species_level_answers": 0.4183673469387755,
+      "n": 200
+    }
+  },
+  "dino_clean_probe": {
+    "lila_frames_with_mdv5a_crop": 534,
+    "lila_species_accuracy_on_detected": 0.6779026217228464,
+    "lila_species_accuracy_of_all_frames": 0.616695059625213,
+    "speciesnet_species_accuracy_same_frames": 0.7434456928838952,
+    "speciesnet_correct_any_level_same_frames": 0.8726591760299626
+  },
+  "notes": [
+    "SpeciesNet knows ~2,500 labels incl. all/most roster species; Dino knows 32. SpeciesNet gets whole frames and its own detector; Dino gets MDv5a crops. Geofence disabled for both.",
+    "Truth labels are LILA sequence-level labels (noisy). Synonym handling for SpeciesNet names is a small manual table."
+  ]
+}

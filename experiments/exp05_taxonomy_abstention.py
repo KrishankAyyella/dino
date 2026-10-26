@@ -21,7 +21,7 @@ Calibration / test scenarios (alpha = 0.10 headline, sweep in json):
   B shifted       calibrate on iNat val, test LILA frames          (exchangeability broken)
   C site-aware    calibrate on LILA cameras, test on *other* LILA cameras (40 random camera splits)
   C(n)            as C but with only n labelled field images for calibration
-Reported: coverage (true species inside the answered node), human-review %, accuracy of the
+Reported: coverage (true species inside the answered node; root=human review counts as covering), human-review %, accuracy of the
 answered set (= coverage among answered), share of answers per tree level.
 Outputs: experiments/exp05_taxonomy_abstention/results.json, experiments/exp05_taxonomy_abstention.png
 """
@@ -142,13 +142,16 @@ POLICIES = {"flat": (fit_flat, policy_flat), "lac_lca": (fit_lac, policy_lac),
 
 def evaluate(level, node, P, y):
     ans = level < 4
-    covered = np.array([ans_ and lvl_id[l][yy] == nd for ans_, l, nd, yy
-                        in zip(ans, level, node, y)])
-    r = {"coverage": float(covered.mean()),                           # truth inside answered node
+    contains = np.array([ans_ and lvl_id[l][yy] == nd for ans_, l, nd, yy
+                         in zip(ans, level, node, y)])
+    # "coverage" is the conformal target: the truth lies in the returned node, where the root
+    # (= send to a human) trivially contains everything.  answered_accuracy only scores real answers.
+    r = {"coverage": float((contains | ~ans).mean()),
          "review_rate": float((~ans).mean()),
-         "answered_accuracy": float(covered[ans].mean()) if ans.any() else float("nan"),
+         "answered_accuracy": float(contains[ans].mean()) if ans.any() else float("nan"),
+         "answered_correct_of_all": float(contains.mean()),
          "species_level_answers": float((level == 0).mean()),
-         "species_level_accuracy": float(covered[level == 0].mean()) if (level == 0).any()
+         "species_level_accuracy": float(contains[level == 0].mean()) if (level == 0).any()
          else float("nan")}
     r["answer_level_share"] = {LEVELS[l]: float((level == l).mean()) for l in range(5)}
     return r

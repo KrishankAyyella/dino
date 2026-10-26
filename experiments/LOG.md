@@ -91,3 +91,19 @@ Birds are separable (kNN 0.93, Mahalanobis 0.90); unknown *mammals* are not (all
 Confounded variant (iNat test as known): AUROC 0.89-0.92 (domain shift is being detected, not novelty) -> overstated.
 Misclassification detection among LILA knowns: MSP(T) AUROC 0.886. Calibration (ECE, 15 bins): iNat test 0.031 -> 0.014 with T=1.6;
 LILA 0.151 -> 0.067 with the iNat T, -> 0.031 only if T (=2.12) is re-fit on other LILA cameras.
+
+---
+## exp05 -- taxonomy-aware abstention (species -> genus -> family -> order -> human review)
+`python experiments/build_taxonomy.py` (iNat taxa API, 32 species: 8 orders, 15 families) then `python experiments/exp05_taxonomy_abstention.py` (~2 min).
+Problems: first version scored "coverage" without counting root (human review) as covering, which made the conformal rows look 30 pt
+under target; fixed (a review always contains the truth; `answered_accuracy` separately scores real answers only).
+Policies on the same T-scaled softmax: flat threshold (t from calibration set for answered-acc >= 1-alpha); conformal LAC set + LCA node;
+conformal tree-mass (lowest node on top-1's chain above a calibrated mass).
+**Results, alpha = 0.10:**
+* A in-domain (cal=iNat val, test=iNat test): model is already 92.4 % accurate, so all policies answer ~100 % of images; at alpha=0.05 flat reviews 3.9 %, LAC+LCA 3.1 %.
+* B shifted (cal=iNat val -> LILA test, no recalibration): conformal coverage **collapses to 0.73 (target 0.90)**; at alpha=0.05, 0.84 (target 0.95): exchangeability is broken by site shift, the guarantee is void.
+* C site-aware (cal on other LILA cameras, 40 camera splits): LAC+LCA coverage 0.985 (conservative), human review **35 %**, accuracy of answered set **97.7 %**,
+  species-level answers 43 % (+2 % genus, 11 % family, 9 % order); flat threshold: review **33 %**, answered accuracy **89.6 %**, 67 % species-level.
+  Along the full trade-off curve LAC+LCA gives higher accuracy than the flat threshold at equal review rate (e.g. review ~35 %: 97.7 % vs ~93 %), at the price of coarser answers.
+  The tree-mass variant sends 100 % to review at alpha<=0.10 (>10 % of field errors cross taxonomic orders, so the top-1 chain can never reach 90 % coverage) -> reported as a negative result.
+* 50 labelled field images are already enough to calibrate LAC+LCA (coverage 0.976, review 35 %).

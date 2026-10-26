@@ -1,0 +1,1584 @@
+{
+  "tree": {
+    "nodes_per_level": {
+      "species": 32,
+      "genus": 28,
+      "family": 15,
+      "order": 8,
+      "root": 1
+    },
+    "levels": [
+      "species",
+      "genus",
+      "family",
+      "order",
+      "root"
+    ]
+  },
+  "n": {
+    "inat_val": 1616,
+    "inat_test": 1616,
+    "lila": 3325,
+    "lila_cameras": 1340
+  },
+  "alphas": [
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "headline_alpha": 0.1,
+  "T": 1.6,
+  "A_in_domain": {
+    "0.02": {
+      "flat": {
+        "coverage": 0.9795792079207921,
+        "review_rate": 0.10396039603960396,
+        "answered_accuracy": 0.9772099447513812,
+        "answered_correct_of_all": 0.8756188118811881,
+        "species_level_answers": 0.8960396039603961,
+        "species_level_accuracy": 0.9772099447513812,
+        "answer_level_share": {
+          "species": 0.8960396039603961,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.10396039603960396
+        },
+        "param": 0.6933399438858032
+      },
+      "lac_lca": {
+        "coverage": 0.9969059405940595,
+        "review_rate": 0.10952970297029703,
+        "answered_accuracy": 0.9965253648366922,
+        "answered_correct_of_all": 0.8873762376237624,
+        "species_level_answers": 0.7314356435643564,
+        "species_level_accuracy": 0.9957698815566836,
+        "answer_level_share": {
+          "species": 0.7314356435643564,
+          "genus": 0.053836633663366336,
+          "family": 0.06373762376237624,
+          "order": 0.04146039603960396,
+          "root": 0.10952970297029703
+        },
+        "param": 0.9719809889793396
+      },
+      "mass_hier": {
+        "coverage": 1.0,
+        "review_rate": 1.0,
+        "answered_accuracy": NaN,
+        "answered_correct_of_all": 0.0,
+        "species_level_answers": 0.0,
+        "species_level_accuracy": NaN,
+        "answer_level_share": {
+          "species": 0.0,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 1.0
+        },
+        "param": 1.0
+      }
+    },
+    "0.05": {
+      "flat": {
+        "coverage": 0.9504950495049505,
+        "review_rate": 0.038985148514851485,
+        "answered_accuracy": 0.948486799742434,
+        "answered_correct_of_all": 0.911509900990099,
+        "species_level_answers": 0.9610148514851485,
+        "species_level_accuracy": 0.948486799742434,
+        "answer_level_share": {
+          "species": 0.9610148514851485,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.038985148514851485
+        },
+        "param": 0.43990010023117065
+      },
+      "lac_lca": {
+        "coverage": 0.9665841584158416,
+        "review_rate": 0.03094059405940594,
+        "answered_accuracy": 0.9655172413793104,
+        "answered_correct_of_all": 0.9356435643564357,
+        "species_level_answers": 0.900990099009901,
+        "species_level_accuracy": 0.9656593406593407,
+        "answer_level_share": {
+          "species": 0.900990099009901,
+          "genus": 0.022896039603960396,
+          "family": 0.026608910891089108,
+          "order": 0.018564356435643563,
+          "root": 0.03094059405940594
+        },
+        "param": 0.8213533163070679
+      },
+      "mass_hier": {
+        "coverage": 0.9665841584158416,
+        "review_rate": 0.026608910891089108,
+        "answered_accuracy": 0.9656706929434202,
+        "answered_correct_of_all": 0.9399752475247525,
+        "species_level_answers": 0.9226485148514851,
+        "species_level_accuracy": 0.9684775318578136,
+        "answer_level_share": {
+          "species": 0.9226485148514851,
+          "genus": 0.009282178217821782,
+          "family": 0.017945544554455444,
+          "order": 0.023514851485148515,
+          "root": 0.026608910891089108
+        },
+        "param": 0.5983195969275812
+      }
+    },
+    "0.1": {
+      "flat": {
+        "coverage": 0.9245049504950495,
+        "review_rate": 0.0006188118811881188,
+        "answered_accuracy": 0.9244582043343653,
+        "answered_correct_of_all": 0.9238861386138614,
+        "species_level_answers": 0.9993811881188119,
+        "species_level_accuracy": 0.9244582043343653,
+        "answer_level_share": {
+          "species": 0.9993811881188119,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0006188118811881188
+        },
+        "param": 0.15937539935112
+      },
+      "lac_lca": {
+        "coverage": 0.9238861386138614,
+        "review_rate": 0.0,
+        "answered_accuracy": 0.9238861386138614,
+        "answered_correct_of_all": 0.9238861386138614,
+        "species_level_answers": 1.0,
+        "species_level_accuracy": 0.9238861386138614,
+        "answer_level_share": {
+          "species": 1.0,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0
+        },
+        "param": 0.3489808440208435
+      },
+      "mass_hier": {
+        "coverage": 0.9238861386138614,
+        "review_rate": 0.0,
+        "answered_accuracy": 0.9238861386138614,
+        "answered_correct_of_all": 0.9238861386138614,
+        "species_level_answers": 1.0,
+        "species_level_accuracy": 0.9238861386138614,
+        "answer_level_share": {
+          "species": 1.0,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0
+        },
+        "param": 0.0
+      }
+    },
+    "0.2": {
+      "flat": {
+        "coverage": 0.9245049504950495,
+        "review_rate": 0.0006188118811881188,
+        "answered_accuracy": 0.9244582043343653,
+        "answered_correct_of_all": 0.9238861386138614,
+        "species_level_answers": 0.9993811881188119,
+        "species_level_accuracy": 0.9244582043343653,
+        "answer_level_share": {
+          "species": 0.9993811881188119,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0006188118811881188
+        },
+        "param": 0.15937539935112
+      },
+      "lac_lca": {
+        "coverage": 0.9238861386138614,
+        "review_rate": 0.0,
+        "answered_accuracy": 0.9238861386138614,
+        "answered_correct_of_all": 0.9238861386138614,
+        "species_level_answers": 1.0,
+        "species_level_accuracy": 0.9238861386138614,
+        "answer_level_share": {
+          "species": 1.0,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0
+        },
+        "param": 0.10443246364593506
+      },
+      "mass_hier": {
+        "coverage": 0.9238861386138614,
+        "review_rate": 0.0,
+        "answered_accuracy": 0.9238861386138614,
+        "answered_correct_of_all": 0.9238861386138614,
+        "species_level_answers": 1.0,
+        "species_level_accuracy": 0.9238861386138614,
+        "answer_level_share": {
+          "species": 1.0,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0
+        },
+        "param": 0.0
+      }
+    },
+    "0.3": {
+      "flat": {
+        "coverage": 0.9245049504950495,
+        "review_rate": 0.0006188118811881188,
+        "answered_accuracy": 0.9244582043343653,
+        "answered_correct_of_all": 0.9238861386138614,
+        "species_level_answers": 0.9993811881188119,
+        "species_level_accuracy": 0.9244582043343653,
+        "answer_level_share": {
+          "species": 0.9993811881188119,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0006188118811881188
+        },
+        "param": 0.15937539935112
+      },
+      "lac_lca": {
+        "coverage": 0.9238861386138614,
+        "review_rate": 0.0,
+        "answered_accuracy": 0.9238861386138614,
+        "answered_correct_of_all": 0.9238861386138614,
+        "species_level_answers": 1.0,
+        "species_level_accuracy": 0.9238861386138614,
+        "answer_level_share": {
+          "species": 1.0,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0
+        },
+        "param": 0.03563934564590454
+      },
+      "mass_hier": {
+        "coverage": 0.9238861386138614,
+        "review_rate": 0.0,
+        "answered_accuracy": 0.9238861386138614,
+        "answered_correct_of_all": 0.9238861386138614,
+        "species_level_answers": 1.0,
+        "species_level_accuracy": 0.9238861386138614,
+        "answer_level_share": {
+          "species": 1.0,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0
+        },
+        "param": 0.0
+      }
+    }
+  },
+  "B_shifted_no_recal": {
+    "0.02": {
+      "flat": {
+        "coverage": 0.9209022556390978,
+        "review_rate": 0.30526315789473685,
+        "answered_accuracy": 0.8861471861471861,
+        "answered_correct_of_all": 0.6156390977443609,
+        "species_level_answers": 0.6947368421052632,
+        "species_level_accuracy": 0.8861471861471861,
+        "answer_level_share": {
+          "species": 0.6947368421052632,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.30526315789473685
+        },
+        "param": 0.6933399438858032
+      },
+      "lac_lca": {
+        "coverage": 0.9801503759398497,
+        "review_rate": 0.3193984962406015,
+        "answered_accuracy": 0.9708351745470615,
+        "answered_correct_of_all": 0.6607518796992481,
+        "species_level_answers": 0.4658646616541353,
+        "species_level_accuracy": 0.9683666881859264,
+        "answer_level_share": {
+          "species": 0.4658646616541353,
+          "genus": 0.013533834586466165,
+          "family": 0.10526315789473684,
+          "order": 0.09593984962406014,
+          "root": 0.3193984962406015
+        },
+        "param": 0.9719809889793396
+      },
+      "mass_hier": {
+        "coverage": 1.0,
+        "review_rate": 1.0,
+        "answered_accuracy": NaN,
+        "answered_correct_of_all": 0.0,
+        "species_level_answers": 0.0,
+        "species_level_accuracy": NaN,
+        "answer_level_share": {
+          "species": 0.0,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 1.0
+        },
+        "param": 1.0
+      }
+    },
+    "0.05": {
+      "flat": {
+        "coverage": 0.8327819548872181,
+        "review_rate": 0.13533834586466165,
+        "answered_accuracy": 0.806608695652174,
+        "answered_correct_of_all": 0.6974436090225564,
+        "species_level_answers": 0.8646616541353384,
+        "species_level_accuracy": 0.806608695652174,
+        "answer_level_share": {
+          "species": 0.8646616541353384,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.13533834586466165
+        },
+        "param": 0.43990010023117065
+      },
+      "lac_lca": {
+        "coverage": 0.838796992481203,
+        "review_rate": 0.08330827067669173,
+        "answered_accuracy": 0.8241469816272966,
+        "answered_correct_of_all": 0.7554887218045113,
+        "species_level_answers": 0.7879699248120301,
+        "species_level_accuracy": 0.8099236641221375,
+        "answer_level_share": {
+          "species": 0.7879699248120301,
+          "genus": 0.009022556390977444,
+          "family": 0.05834586466165414,
+          "order": 0.06135338345864662,
+          "root": 0.08330827067669173
+        },
+        "param": 0.8213533163070679
+      },
+      "mass_hier": {
+        "coverage": 0.8565413533834586,
+        "review_rate": 0.08300751879699247,
+        "answered_accuracy": 0.8435552640209905,
+        "answered_correct_of_all": 0.7735338345864662,
+        "species_level_answers": 0.7557894736842106,
+        "species_level_accuracy": 0.8599283724631914,
+        "answer_level_share": {
+          "species": 0.7557894736842106,
+          "genus": 0.008421052631578947,
+          "family": 0.05834586466165414,
+          "order": 0.09443609022556392,
+          "root": 0.08300751879699247
+        },
+        "param": 0.5983195969275812
+      }
+    },
+    "0.1": {
+      "flat": {
+        "coverage": 0.7290225563909775,
+        "review_rate": 0.0033082706766917294,
+        "answered_accuracy": 0.728123114061557,
+        "answered_correct_of_all": 0.7257142857142858,
+        "species_level_answers": 0.9966917293233083,
+        "species_level_accuracy": 0.728123114061557,
+        "answer_level_share": {
+          "species": 0.9966917293233083,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0033082706766917294
+        },
+        "param": 0.15937539935112
+      },
+      "lac_lca": {
+        "coverage": 0.7257142857142858,
+        "review_rate": 0.0,
+        "answered_accuracy": 0.7257142857142858,
+        "answered_correct_of_all": 0.7257142857142858,
+        "species_level_answers": 1.0,
+        "species_level_accuracy": 0.7257142857142858,
+        "answer_level_share": {
+          "species": 1.0,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0
+        },
+        "param": 0.3489808440208435
+      },
+      "mass_hier": {
+        "coverage": 0.7257142857142858,
+        "review_rate": 0.0,
+        "answered_accuracy": 0.7257142857142858,
+        "answered_correct_of_all": 0.7257142857142858,
+        "species_level_answers": 1.0,
+        "species_level_accuracy": 0.7257142857142858,
+        "answer_level_share": {
+          "species": 1.0,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0
+        },
+        "param": 0.0
+      }
+    },
+    "0.2": {
+      "flat": {
+        "coverage": 0.7290225563909775,
+        "review_rate": 0.0033082706766917294,
+        "answered_accuracy": 0.728123114061557,
+        "answered_correct_of_all": 0.7257142857142858,
+        "species_level_answers": 0.9966917293233083,
+        "species_level_accuracy": 0.728123114061557,
+        "answer_level_share": {
+          "species": 0.9966917293233083,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0033082706766917294
+        },
+        "param": 0.15937539935112
+      },
+      "lac_lca": {
+        "coverage": 0.7257142857142858,
+        "review_rate": 0.0,
+        "answered_accuracy": 0.7257142857142858,
+        "answered_correct_of_all": 0.7257142857142858,
+        "species_level_answers": 1.0,
+        "species_level_accuracy": 0.7257142857142858,
+        "answer_level_share": {
+          "species": 1.0,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0
+        },
+        "param": 0.10443246364593506
+      },
+      "mass_hier": {
+        "coverage": 0.7257142857142858,
+        "review_rate": 0.0,
+        "answered_accuracy": 0.7257142857142858,
+        "answered_correct_of_all": 0.7257142857142858,
+        "species_level_answers": 1.0,
+        "species_level_accuracy": 0.7257142857142858,
+        "answer_level_share": {
+          "species": 1.0,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0
+        },
+        "param": 0.0
+      }
+    },
+    "0.3": {
+      "flat": {
+        "coverage": 0.7290225563909775,
+        "review_rate": 0.0033082706766917294,
+        "answered_accuracy": 0.728123114061557,
+        "answered_correct_of_all": 0.7257142857142858,
+        "species_level_answers": 0.9966917293233083,
+        "species_level_accuracy": 0.728123114061557,
+        "answer_level_share": {
+          "species": 0.9966917293233083,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0033082706766917294
+        },
+        "param": 0.15937539935112
+      },
+      "lac_lca": {
+        "coverage": 0.7257142857142858,
+        "review_rate": 0.0,
+        "answered_accuracy": 0.7257142857142858,
+        "answered_correct_of_all": 0.7257142857142858,
+        "species_level_answers": 1.0,
+        "species_level_accuracy": 0.7257142857142858,
+        "answer_level_share": {
+          "species": 1.0,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0
+        },
+        "param": 0.03563934564590454
+      },
+      "mass_hier": {
+        "coverage": 0.7257142857142858,
+        "review_rate": 0.0,
+        "answered_accuracy": 0.7257142857142858,
+        "answered_correct_of_all": 0.7257142857142858,
+        "species_level_answers": 1.0,
+        "species_level_accuracy": 0.7257142857142858,
+        "answer_level_share": {
+          "species": 1.0,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0
+        },
+        "param": 0.0
+      }
+    }
+  },
+  "C_site_aware": {
+    "0.02": {
+      "flat": {
+        "coverage": {
+          "mean": 0.9902059978527786,
+          "sd": 0.0031554479757549083
+        },
+        "review_rate": {
+          "mean": 0.5657890096559293,
+          "sd": 0.02154370260966179
+        },
+        "answered_accuracy": {
+          "mean": 0.9776841551064794,
+          "sd": 0.006469937774141811
+        },
+        "species_level_answers": {
+          "mean": 0.4342109903440708,
+          "sd": 0.021543702609661784
+        },
+        "species_level_accuracy": {
+          "mean": 0.9776841551064794,
+          "sd": 0.006469937774141811
+        },
+        "answer_level_share": {
+          "species": 0.4342109903440708,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.5657890096559293
+        }
+      },
+      "lac_lca": {
+        "coverage": {
+          "mean": 0.9981515070248381,
+          "sd": 0.0008089163038835667
+        },
+        "review_rate": {
+          "mean": 0.5768463071354021,
+          "sd": 0.02373158646285977
+        },
+        "answered_accuracy": {
+          "mean": 0.9956820279937,
+          "sd": 0.0017276688106191598
+        },
+        "species_level_answers": {
+          "mean": 0.176220596780174,
+          "sd": 0.02200864337298437
+        },
+        "species_level_accuracy": {
+          "mean": 0.9934891577081532,
+          "sd": 0.0040176932500843796
+        },
+        "answer_level_share": {
+          "species": 0.176220596780174,
+          "genus": 0.018367886057132125,
+          "family": 0.13687242308113995,
+          "order": 0.09169278694615184,
+          "root": 0.5768463071354021
+        }
+      },
+      "mass_hier": {
+        "coverage": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "review_rate": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "answered_accuracy": {
+          "mean": NaN,
+          "sd": NaN
+        },
+        "species_level_answers": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "species_level_accuracy": {
+          "mean": NaN,
+          "sd": NaN
+        },
+        "answer_level_share": {
+          "species": 0.0,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 1.0
+        }
+      }
+    },
+    "0.05": {
+      "flat": {
+        "coverage": {
+          "mean": 0.9709826610325731,
+          "sd": 0.0074573550485390406
+        },
+        "review_rate": {
+          "mean": 0.4472618285848231,
+          "sd": 0.02119153032368764
+        },
+        "answered_accuracy": {
+          "mean": 0.9478639380472546,
+          "sd": 0.01182581071918696
+        },
+        "species_level_answers": {
+          "mean": 0.5527381714151769,
+          "sd": 0.02119153032368763
+        },
+        "species_level_accuracy": {
+          "mean": 0.9478639380472546,
+          "sd": 0.01182581071918696
+        },
+        "answer_level_share": {
+          "species": 0.5527381714151769,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.4472618285848231
+        }
+      },
+      "lac_lca": {
+        "coverage": {
+          "mean": 0.9958774488657935,
+          "sd": 0.0011975139716734874
+        },
+        "review_rate": {
+          "mean": 0.46197739442740726,
+          "sd": 0.01571256731738645
+        },
+        "answered_accuracy": {
+          "mean": 0.9923733107007056,
+          "sd": 0.002115910565695014
+        },
+        "species_level_answers": {
+          "mean": 0.3014910305941398,
+          "sd": 0.01771255243886241
+        },
+        "species_level_accuracy": {
+          "mean": 0.9897689473468245,
+          "sd": 0.003244079285355457
+        },
+        "answer_level_share": {
+          "species": 0.3014910305941398,
+          "genus": 0.017886496514410433,
+          "family": 0.12706966414288584,
+          "order": 0.0915754143211567,
+          "root": 0.46197739442740726
+        }
+      },
+      "mass_hier": {
+        "coverage": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "review_rate": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "answered_accuracy": {
+          "mean": NaN,
+          "sd": NaN
+        },
+        "species_level_answers": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "species_level_accuracy": {
+          "mean": NaN,
+          "sd": NaN
+        },
+        "answer_level_share": {
+          "species": 0.0,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 1.0
+        }
+      }
+    },
+    "0.1": {
+      "flat": {
+        "coverage": {
+          "mean": 0.9300444519408526,
+          "sd": 0.014454819332463882
+        },
+        "review_rate": {
+          "mean": 0.328080236466367,
+          "sd": 0.021233712408721916
+        },
+        "answered_accuracy": {
+          "mean": 0.8963844583126921,
+          "sd": 0.018380596302500787
+        },
+        "species_level_answers": {
+          "mean": 0.6719197635336329,
+          "sd": 0.021233712408721905
+        },
+        "species_level_accuracy": {
+          "mean": 0.8963844583126921,
+          "sd": 0.018380596302500787
+        },
+        "answer_level_share": {
+          "species": 0.6719197635336329,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.328080236466367
+        }
+      },
+      "lac_lca": {
+        "coverage": {
+          "mean": 0.9851852872284586,
+          "sd": 0.003460355107515403
+        },
+        "review_rate": {
+          "mean": 0.34968953903181377,
+          "sd": 0.012337430737834642
+        },
+        "answered_accuracy": {
+          "mean": 0.9772662990549797,
+          "sd": 0.005017026661027963
+        },
+        "species_level_answers": {
+          "mean": 0.4327240238886462,
+          "sd": 0.015824098554149804
+        },
+        "species_level_accuracy": {
+          "mean": 0.9735170497278677,
+          "sd": 0.005508560166937793
+        },
+        "answer_level_share": {
+          "species": 0.4327240238886462,
+          "genus": 0.01503211009426347,
+          "family": 0.10965605800548266,
+          "order": 0.09289826897979385,
+          "root": 0.34968953903181377
+        }
+      },
+      "mass_hier": {
+        "coverage": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "review_rate": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "answered_accuracy": {
+          "mean": NaN,
+          "sd": NaN
+        },
+        "species_level_answers": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "species_level_accuracy": {
+          "mean": NaN,
+          "sd": NaN
+        },
+        "answer_level_share": {
+          "species": 0.0,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 1.0
+        }
+      }
+    },
+    "0.2": {
+      "flat": {
+        "coverage": {
+          "mean": 0.8207861057419776,
+          "sd": 0.02117110770171445
+        },
+        "review_rate": {
+          "mean": 0.1210204863189085,
+          "sd": 0.017982605388281142
+        },
+        "answered_accuracy": {
+          "mean": 0.7965028070454236,
+          "sd": 0.020101478382964187
+        },
+        "species_level_answers": {
+          "mean": 0.8789795136810914,
+          "sd": 0.017982605388281142
+        },
+        "species_level_accuracy": {
+          "mean": 0.7965028070454236,
+          "sd": 0.020101478382964187
+        },
+        "answer_level_share": {
+          "species": 0.8789795136810914,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.1210204863189085
+        }
+      },
+      "lac_lca": {
+        "coverage": {
+          "mean": 0.8903697305651008,
+          "sd": 0.020402744031316356
+        },
+        "review_rate": {
+          "mean": 0.13954933947729614,
+          "sd": 0.01706720751266975
+        },
+        "answered_accuracy": {
+          "mean": 0.8729818959174571,
+          "sd": 0.021058247363037644
+        },
+        "species_level_answers": {
+          "mean": 0.68539828219741,
+          "sd": 0.02704684900538591
+        },
+        "species_level_accuracy": {
+          "mean": 0.8672526589172568,
+          "sd": 0.024437890235782356
+        },
+        "answer_level_share": {
+          "species": 0.68539828219741,
+          "genus": 0.01006596822973255,
+          "family": 0.08210841635845512,
+          "order": 0.0828779937371062,
+          "root": 0.13954933947729614
+        }
+      },
+      "mass_hier": {
+        "coverage": {
+          "mean": 0.8486108347233291,
+          "sd": 0.020079501025091123
+        },
+        "review_rate": {
+          "mean": 0.07819286427026657,
+          "sd": 0.009898433770764289
+        },
+        "answered_accuracy": {
+          "mean": 0.8359667676980663,
+          "sd": 0.020026042147094716
+        },
+        "species_level_answers": {
+          "mean": 0.7667609349577612,
+          "sd": 0.01969189781289286
+        },
+        "species_level_accuracy": {
+          "mean": 0.8523062278082696,
+          "sd": 0.01907483539277368
+        },
+        "answer_level_share": {
+          "species": 0.7667609349577612,
+          "genus": 0.007103785628550729,
+          "family": 0.05664333470560885,
+          "order": 0.09129908043781268,
+          "root": 0.07819286427026657
+        }
+      }
+    },
+    "0.3": {
+      "flat": {
+        "coverage": {
+          "mean": 0.7264466451328147,
+          "sd": 0.010062845809694276
+        },
+        "review_rate": {
+          "mean": 0.0006700738086475432,
+          "sd": 0.000990234199852601
+        },
+        "answered_accuracy": {
+          "mean": 0.7262632437518921,
+          "sd": 0.010063992826063014
+        },
+        "species_level_answers": {
+          "mean": 0.9993299261913526,
+          "sd": 0.0009902341998525993
+        },
+        "species_level_accuracy": {
+          "mean": 0.7262632437518921,
+          "sd": 0.010063992826063014
+        },
+        "answer_level_share": {
+          "species": 0.9993299261913526,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0006700738086475432
+        }
+      },
+      "lac_lca": {
+        "coverage": {
+          "mean": 0.7288577802457425,
+          "sd": 0.012570194104143782
+        },
+        "review_rate": {
+          "mean": 0.0009085866998771739,
+          "sd": 0.0013720974788893297
+        },
+        "answered_accuracy": {
+          "mean": 0.7286242133838864,
+          "sd": 0.012301534337454
+        },
+        "species_level_answers": {
+          "mean": 0.9930609039777915,
+          "sd": 0.006867214747693842
+        },
+        "species_level_accuracy": {
+          "mean": 0.7270288296644691,
+          "sd": 0.011015678523244813
+        },
+        "answer_level_share": {
+          "species": 0.9930609039777915,
+          "genus": 0.001116810229504057,
+          "family": 0.004165018036706094,
+          "order": 0.0007486810561211589,
+          "root": 0.0009085866998771739
+        }
+      },
+      "mass_hier": {
+        "coverage": {
+          "mean": 0.7257765713241671,
+          "sd": 0.010082400257113724
+        },
+        "review_rate": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "answered_accuracy": {
+          "mean": 0.7257765713241671,
+          "sd": 0.010082400257113724
+        },
+        "species_level_answers": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "species_level_accuracy": {
+          "mean": 0.7257765713241671,
+          "sd": 0.010082400257113724
+        },
+        "answer_level_share": {
+          "species": 1.0,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.0
+        }
+      }
+    }
+  },
+  "C_site_aware_n_calibration_images_alpha0.10": {
+    "50": {
+      "flat": {
+        "coverage": {
+          "mean": 0.9179113980198963,
+          "sd": 0.052093800868173036
+        },
+        "review_rate": {
+          "mean": 0.32366290119567215,
+          "sd": 0.1345376932673553
+        },
+        "answered_accuracy": {
+          "mean": 0.8892481179919487,
+          "sd": 0.05527647588097477
+        },
+        "species_level_answers": {
+          "mean": 0.6763370988043278,
+          "sd": 0.1345376932673553
+        },
+        "species_level_accuracy": {
+          "mean": 0.8892481179919487,
+          "sd": 0.05527647588097477
+        },
+        "answer_level_share": {
+          "species": 0.6763370988043278,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.32366290119567215
+        }
+      },
+      "lac_lca": {
+        "coverage": {
+          "mean": 0.976230019770408,
+          "sd": 0.03584287263982292
+        },
+        "review_rate": {
+          "mean": 0.3538812552143731,
+          "sd": 0.10111474273412364
+        },
+        "answered_accuracy": {
+          "mean": 0.9683128567054287,
+          "sd": 0.0379194761451382
+        },
+        "species_level_answers": {
+          "mean": 0.42630764686805556,
+          "sd": 0.12443505519900877
+        },
+        "species_level_accuracy": {
+          "mean": 0.9650522104126764,
+          "sd": 0.040235681065130875
+        },
+        "answer_level_share": {
+          "species": 0.42630764686805556,
+          "genus": 0.014992669679802378,
+          "family": 0.11235263089572851,
+          "order": 0.09246579734204052,
+          "root": 0.3538812552143731
+        }
+      },
+      "mass_hier": {
+        "coverage": {
+          "mean": 0.9869102345420699,
+          "sd": 0.030069495401180986
+        },
+        "review_rate": {
+          "mean": 0.7816087433415921,
+          "sd": 0.3372291669423927
+        },
+        "answered_accuracy": {
+          "mean": 0.9452225723319495,
+          "sd": 0.043344455813321636
+        },
+        "species_level_answers": {
+          "mean": 0.15846946660694164,
+          "sd": 0.24940739492532266
+        },
+        "species_level_accuracy": {
+          "mean": 0.9471580744971563,
+          "sd": 0.037895221281855504
+        },
+        "answer_level_share": {
+          "species": 0.15846946660694164,
+          "genus": 0.0037330981411726203,
+          "family": 0.025297086412253294,
+          "order": 0.030891605498040365,
+          "root": 0.7816087433415921
+        }
+      }
+    },
+    "100": {
+      "flat": {
+        "coverage": {
+          "mean": 0.9247782359585834,
+          "sd": 0.03275872805709888
+        },
+        "review_rate": {
+          "mean": 0.32229672453506664,
+          "sd": 0.07415586776030848
+        },
+        "answered_accuracy": {
+          "mean": 0.8927950591168763,
+          "sd": 0.03613439709695976
+        },
+        "species_level_answers": {
+          "mean": 0.6777032754649334,
+          "sd": 0.07415586776030848
+        },
+        "species_level_accuracy": {
+          "mean": 0.8927950591168763,
+          "sd": 0.03613439709695976
+        },
+        "answer_level_share": {
+          "species": 0.6777032754649334,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.32229672453506664
+        }
+      },
+      "lac_lca": {
+        "coverage": {
+          "mean": 0.9796552521839832,
+          "sd": 0.017938973622720785
+        },
+        "review_rate": {
+          "mean": 0.35075582601419125,
+          "sd": 0.07767423201637212
+        },
+        "answered_accuracy": {
+          "mean": 0.9711114708845059,
+          "sd": 0.02178125385931983
+        },
+        "species_level_answers": {
+          "mean": 0.427743880900597,
+          "sd": 0.08862387020126865
+        },
+        "species_level_accuracy": {
+          "mean": 0.9678700500118296,
+          "sd": 0.02374346989651865
+        },
+        "answer_level_share": {
+          "species": 0.427743880900597,
+          "genus": 0.01578490660144637,
+          "family": 0.111136280684115,
+          "order": 0.09457910579965037,
+          "root": 0.35075582601419125
+        }
+      },
+      "mass_hier": {
+        "coverage": {
+          "mean": 0.9772639160482681,
+          "sd": 0.039852428637883464
+        },
+        "review_rate": {
+          "mean": 0.7099098085338682,
+          "sd": 0.3757199888540961
+        },
+        "answered_accuracy": {
+          "mean": 0.9316280693736599,
+          "sd": 0.048608231939970624
+        },
+        "species_level_answers": {
+          "mean": 0.21366975866204702,
+          "sd": 0.28588332192154264
+        },
+        "species_level_accuracy": {
+          "mean": 0.9354797993085853,
+          "sd": 0.04539682789304962
+        },
+        "answer_level_share": {
+          "species": 0.21366975866204702,
+          "genus": 0.004084127759668666,
+          "family": 0.03077967479353958,
+          "order": 0.04155663025087662,
+          "root": 0.7099098085338682
+        }
+      }
+    },
+    "200": {
+      "flat": {
+        "coverage": {
+          "mean": 0.9264866947252944,
+          "sd": 0.021614535318804143
+        },
+        "review_rate": {
+          "mean": 0.3231546320725939,
+          "sd": 0.04636922671801867
+        },
+        "answered_accuracy": {
+          "mean": 0.8930096600791309,
+          "sd": 0.025678633677640453
+        },
+        "species_level_answers": {
+          "mean": 0.6768453679274062,
+          "sd": 0.04636922671801867
+        },
+        "species_level_accuracy": {
+          "mean": 0.8930096600791309,
+          "sd": 0.025678633677640453
+        },
+        "answer_level_share": {
+          "species": 0.6768453679274062,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.3231546320725939
+        }
+      },
+      "lac_lca": {
+        "coverage": {
+          "mean": 0.9837342118038805,
+          "sd": 0.00791091132521568
+        },
+        "review_rate": {
+          "mean": 0.3513963280549222,
+          "sd": 0.04935435714627462
+        },
+        "answered_accuracy": {
+          "mean": 0.9756139688687273,
+          "sd": 0.010327901878354957
+        },
+        "species_level_answers": {
+          "mean": 0.42821029152239676,
+          "sd": 0.05612290813456955
+        },
+        "species_level_accuracy": {
+          "mean": 0.9727348359608954,
+          "sd": 0.011483619905213328
+        },
+        "answer_level_share": {
+          "species": 0.42821029152239676,
+          "genus": 0.015441819725790742,
+          "family": 0.11067071293846317,
+          "order": 0.09428084775842718,
+          "root": 0.3513963280549222
+        }
+      },
+      "mass_hier": {
+        "coverage": {
+          "mean": 0.9952279157559994,
+          "sd": 0.01604271532056462
+        },
+        "review_rate": {
+          "mean": 0.8359370387516908,
+          "sd": 0.2721754527658014
+        },
+        "answered_accuracy": {
+          "mean": 0.9786580874842784,
+          "sd": 0.03052681601236465
+        },
+        "species_level_answers": {
+          "mean": 0.10211692025589011,
+          "sd": 0.18626053962432232
+        },
+        "species_level_accuracy": {
+          "mean": 0.9794808866768151,
+          "sd": 0.026071053870019418
+        },
+        "answer_level_share": {
+          "species": 0.10211692025589011,
+          "genus": 0.004550169448633711,
+          "family": 0.028536058663961084,
+          "order": 0.028859812879824375,
+          "root": 0.8359370387516908
+        }
+      }
+    },
+    "500": {
+      "flat": {
+        "coverage": {
+          "mean": 0.9297527887591599,
+          "sd": 0.01832480053271057
+        },
+        "review_rate": {
+          "mean": 0.32845244958456965,
+          "sd": 0.03812675164816124
+        },
+        "answered_accuracy": {
+          "mean": 0.8965078262068016,
+          "sd": 0.0220532185592667
+        },
+        "species_level_answers": {
+          "mean": 0.6715475504154303,
+          "sd": 0.03812675164816125
+        },
+        "species_level_accuracy": {
+          "mean": 0.8965078262068016,
+          "sd": 0.0220532185592667
+        },
+        "answer_level_share": {
+          "species": 0.6715475504154303,
+          "genus": 0.0,
+          "family": 0.0,
+          "order": 0.0,
+          "root": 0.32845244958456965
+        }
+      },
+      "lac_lca": {
+        "coverage": {
+          "mean": 0.9847989531711818,
+          "sd": 0.005100459142824609
+        },
+        "review_rate": {
+          "mean": 0.3510943699752348,
+          "sd": 0.026774797621349863
+        },
+        "answered_accuracy": {
+          "mean": 0.976799672786651,
+          "sd": 0.006925800220424334
+        },
+        "species_level_answers": {
+          "mean": 0.43077975398925294,
+          "sd": 0.031933957851592705
+        },
+        "species_level_accuracy": {
+          "mean": 0.9731198184005191,
+          "sd": 0.007733044163089065
+        },
+        "answer_level_share": {
+          "species": 0.43077975398925294,
+          "genus": 0.015032464462409892,
+          "family": 0.11031560632504034,
+          "order": 0.09277780524806208,
+          "root": 0.3510943699752348
+        }
+      },
+      "mass_hier": {
+        "coverage": {
+          "mean": 0.998897986569386,
+          "sd": 0.004623069599052165
+        },
+        "review_rate": {
+          "mean": 0.9537629671521088,
+          "sd": 0.16484143172260082
+        },
+        "answered_accuracy": {
+          "mean": 0.9782971406640734,
+          "sd": 0.012679094502555473
+        },
+        "species_level_answers": {
+          "mean": 0.03018992070534965,
+          "sd": 0.11142471617500345
+        },
+        "species_level_accuracy": {
+          "mean": 0.9764588347976497,
+          "sd": 0.015187092527750317
+        },
+        "answer_level_share": {
+          "species": 0.03018992070534965,
+          "genus": 0.0013056921283963671,
+          "family": 0.006834001672599818,
+          "order": 0.007907418341545304,
+          "root": 0.9537629671521088
+        }
+      }
+    }
+  },
+  "flat_curve_example_split": [
+    [
+      0.05076741440377804,
+      0.7605721393034826
+    ],
+    [
+      0.05726092089728453,
+      0.7639323731997495
+    ],
+    [
+      0.06139315230224321,
+      0.7647798742138365
+    ],
+    [
+      0.0690672963400236,
+      0.7679137603043754
+    ],
+    [
+      0.07733175914994096,
+      0.7728726807421625
+    ],
+    [
+      0.08736717827626919,
+      0.779430789133247
+    ],
+    [
+      0.09622195985832349,
+      0.7857609405617244
+    ],
+    [
+      0.10094451003541913,
+      0.7892317793827971
+    ],
+    [
+      0.10684769775678866,
+      0.7924653007270324
+    ],
+    [
+      0.11334120425029516,
+      0.7969374167776299
+    ],
+    [
+      0.12101534828807556,
+      0.8012088650100738
+    ],
+    [
+      0.12750885478158205,
+      0.8058186738836265
+    ],
+    [
+      0.13400236127508855,
+      0.8098159509202454
+    ],
+    [
+      0.141086186540732,
+      0.813745704467354
+    ],
+    [
+      0.14521841794569068,
+      0.8169889502762431
+    ],
+    [
+      0.15230224321133412,
+      0.8196378830083565
+    ],
+    [
+      0.15879574970484062,
+      0.8217543859649122
+    ],
+    [
+      0.1641086186540732,
+      0.8241525423728814
+    ],
+    [
+      0.17650531286894924,
+      0.8301075268817204
+    ],
+    [
+      0.18299881936245574,
+      0.833092485549133
+    ],
+    [
+      0.19421487603305784,
+      0.8395604395604396
+    ],
+    [
+      0.20602125147579692,
+      0.846096654275093
+    ],
+    [
+      0.21310507674144039,
+      0.8499624906226556
+    ],
+    [
+      0.21959858323494688,
+      0.8532526475037822
+    ],
+    [
+      0.23022432113341204,
+      0.8573619631901841
+    ],
+    [
+      0.23907910271546634,
+      0.8626842513576416
+    ],
+    [
+      0.24557260920897284,
+      0.8677621283255086
+    ],
+    [
+      0.2514757969303424,
+      0.8714511041009464
+    ],
+    [
+      0.2597402597402597,
+      0.8755980861244019
+    ],
+    [
+      0.2680047225501771,
+      0.8798387096774194
+    ],
+    [
+      0.27744982290436837,
+      0.8831699346405228
+    ],
+    [
+      0.28630460448642264,
+      0.8883374689826302
+    ],
+    [
+      0.29456906729634,
+      0.8887029288702929
+    ],
+    [
+      0.30165289256198347,
+      0.8943364327979713
+    ],
+    [
+      0.3069657615112161,
+      0.8952299829642248
+    ],
+    [
+      0.31345926800472257,
+      0.8976784178847808
+    ],
+    [
+      0.32113341204250295,
+      0.9017391304347826
+    ],
+    [
+      0.32762691853600945,
+      0.9060579455662863
+    ],
+    [
+      0.3364817001180638,
+      0.9092526690391459
+    ],
+    [
+      0.34415584415584416,
+      0.9117911791179117
+    ],
+    [
+      0.34887839433293977,
+      0.915684496826836
+    ],
+    [
+      0.3565525383707202,
+      0.9211009174311927
+    ],
+    [
+      0.36481700118063753,
+      0.9237918215613383
+    ],
+    [
+      0.3760330578512397,
+      0.9271523178807947
+    ],
+    [
+      0.38311688311688313,
+      0.9282296650717703
+    ],
+    [
+      0.3949232585596222,
+      0.935609756097561
+    ],
+    [
+      0.40554899645808734,
+      0.9404170804369414
+    ],
+    [
+      0.4149940968122786,
+      0.9445005045408678
+    ],
+    [
+      0.42266824085005905,
+      0.9468302658486708
+    ],
+    [
+      0.43034238488783944,
+      0.9481865284974094
+    ],
+    [
+      0.4427390791027155,
+      0.9544491525423728
+    ],
+    [
+      0.4539551357733176,
+      0.9545945945945946
+    ],
+    [
+      0.4669421487603306,
+      0.9590254706533776
+    ],
+    [
+      0.4793388429752066,
+      0.9614512471655329
+    ],
+    [
+      0.500590318772137,
+      0.9704491725768322
+    ],
+    [
+      0.5289256198347108,
+      0.9774436090225563
+    ],
+    [
+      0.5584415584415584,
+      0.9786096256684492
+    ],
+    [
+      0.602125147579693,
+      0.983679525222552
+    ],
+    [
+      0.6729634002361276,
+      0.9891696750902527
+    ],
+    [
+      0.9138134592680047,
+      1.0
+    ]
+  ]
+}

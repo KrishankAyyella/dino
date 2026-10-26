@@ -1,0 +1,15 @@
+{
+  "what": "Visual audit of 48 random misclassified LILA eval crops (seed 7) by the AI assistant (NOT a wildlife expert). Contact sheets kept in data/exp09_audit/ (not in git: they contain LILA images).",
+  "error_rate_of_probe_on_lila": 0.274,
+  "categories": {
+    "not_identifiable_from_crop (near-empty, eye-shine only, over-exposed, tiny blob)": [8, 11, 19, 21, 22, 25, 27, 28, 38, 42, 46],
+    "partial_or_extreme_close_up (only tail / leg / skin visible)": [10, 16, 31, 35, 44, 47],
+    "fine_grained_confusion_with_close_relative (civets, small cats, deer)": [0, 1, 3, 7, 13, 14, 20, 24, 29, 32, 39, 40],
+    "clear_model_error_on_visible_animal": [4, 5, 9, 15, 17, 23, 30, 33, 34, 41, 43, 45],
+    "label_possibly_wrong_or_ambiguous": [2, 12, 18, 26, 36, 37]
+  },
+  "counts": {"not_identifiable": 11, "partial_view": 6, "fine_grained": 12, "clear_model_error": 12, "label_doubtful": 6},
+  "share_of_errors": {"not_identifiable": 0.229, "partial_view": 0.125, "fine_grained": 0.25, "clear_model_error": 0.25, "label_doubtful": 0.125},
+  "implication": "~23% of errors (95% CI ~12-37%, 11/48) are crops no classifier could label; ~12% have a doubtful label. Roughly 6-10 of the 27.4 error points are therefore not attributable to the model, so accuracy on identifiable, correctly-labelled crops is plausibly ~79-83%. Errors on visible animals cluster on boar->deer/bear, marten->bear/binturong and partial views (elephant legs -> bear), i.e. shape/part cues that iNaturalist full-body photos never show.",
+  "caveat": "Single non-expert annotator, 48 images; civet / small-cat calls are uncertain. Needs an expert re-label of a few hundred crops before use in a paper."
+}

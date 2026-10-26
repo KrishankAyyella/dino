@@ -1,0 +1,36 @@
+{
+  "a_self_training_source_space": {
+    "acc_before": 0.7207543330076577,
+    "acc_after": 0.7277891668089184,
+    "pseudo_label_precision": 0.9562445939853012,
+    "n_pseudo": 890.6666666666666
+  },
+  "b_stack_dense": {
+    "0_baseline_frame": {
+      "acc": 0.6474,
+      "macro_f1": 0.7309
+    },
+    "1_+sequence_avg": {
+      "acc": 0.724,
+      "macro_f1": 0.7925
+    },
+    "2_+target_std+EM": {
+      "acc": 0.7671,
+      "macro_f1": 0.8157
+    },
+    "3_+ORACLE_species_list": {
+      "acc": 0.8064,
+      "macro_f1": 0.8206
+    },
+    "seq+list_only": {
+      "acc": 0.8099,
+      "macro_f1": 0.8239
+    }
+  },
+  "c_eval_target_std+EM_from_other_cameras": {
+    "acc_before": 0.7258630473177285,
+    "acc_after": 0.7456892563067189,
+    "f1_before": 0.7204104564678463,
+    "f1_after": 0.7453950580516643
+  }
+}

@@ -55,3 +55,4 @@ __pycache__/
 # Experiment figures are small and tracked (the *.png rule above targets dataset images)
 !experiments/*.png
 !experiments/**/*.png
+*.joblib

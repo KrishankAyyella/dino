@@ -334,11 +334,16 @@ def lila_set(kind="eval", backbone=BACKBONE, flip=False):
     """kind='eval' (known roster species) or 'unknown' (non-roster species).
     Returns dict(files, name(class folder), meta(DataFrame aligned to files), X, Xf)."""
     import pandas as pd
-    base = DATA / ("lila_eval" if kind == "eval" else "lila_unknown")
+    base = DATA / {"eval": "lila_eval", "unknown": "lila_unknown", "dense": "lila_dense"}[kind]
     classes, files, y = list_images(base / "crops")
-    meta = pd.read_csv(base / "meta.csv").set_index("file")
     names = [classes[i] for i in y]
-    m = meta.loc[[Path(f).name for f in files]].reset_index()
+    if kind == "dense":                       # meta keyed by crop id (file stem)
+        meta = pd.read_csv(base / "meta.csv").set_index("id")
+        m = meta.loc[[Path(f).stem for f in files]].reset_index()
+        m["file"] = [Path(f).name for f in files]
+    else:
+        meta = pd.read_csv(base / "meta.csv").set_index("file")
+        m = meta.loc[[Path(f).name for f in files]].reset_index()
     m["class"] = names
     X = extract_features(files, f"lila_{kind}", backbone, "eval")
     out = dict(files=files, name=np.array(names), meta=m, X=X)

@@ -1,0 +1,77 @@
+device=cpu  backbone=dinov2_vits14
+
+primary: 3298 images, 14 classes
+TTA: averaged with horizontal flip
+
+searching heads (mlp) on 495 val images
+  mlp(256)               val macro-F1 = 0.8871
+-> selected: mlp(256)
+
+calibration: T=1.10   ECE 0.0439 -> 0.0424
+open-set: threshold=26.83, 5.1% of test flagged as unfamiliar (low is good — these are known species)
+
+=== TEST ===  accuracy=0.8889   macro-F1=0.8775
+                        precision    recall  f1-score   support
+
+      asian_palm_civet      0.789     0.789     0.789        38
+    asiatic_black_bear      0.826     0.760     0.792        25
+          barking_deer      0.889     0.909     0.899        44
+             binturong      0.727     0.800     0.762        10
+              elephant      0.907     1.000     0.951        39
+            hog_badger      0.911     0.953     0.932        43
+    large_indian_civet      0.912     0.775     0.838        40
+               leopard      0.957     1.000     0.978        44
+           leopard_cat      0.976     0.953     0.965        43
+                sambar      0.925     0.902     0.914        41
+    small_indian_civet      0.909     0.909     0.909        11
+                 tiger      0.905     0.927     0.916        41
+             wild_boar      0.868     0.805     0.835        41
+yellow_throated_marten      0.784     0.829     0.806        35
+
+              accuracy                          0.889       495
+             macro avg      0.878     0.879     0.877       495
+          weighted avg      0.889     0.889     0.888       495
+
+
+saved -> /home/user/dino/experiments/exp02_site_disjoint/08_random
+  probe_*.joblib   (calibrated + open-set, ready for the web app)
+  confusion_*.png, reliability.png, metrics_*.json
+/104 [02:41<01:34,  2.57s/it]
+flip       crops_site      :  65%|██████▌   | 68/104 [02:44<01:34,  2.62s/it]
+flip       crops_site      :  66%|██████▋   | 69/104 [02:47<01:30,  2.60s/it]
+flip       crops_site      :  67%|██████▋   | 70/104 [02:49<01:29,  2.64s/it]
+flip       crops_site      :  68%|██████▊   | 71/104 [02:52<01:27,  2.66s/it]
+flip       crops_site      :  69%|██████▉   | 72/104 [02:55<01:23,  2.62s/it]
+flip       crops_site      :  70%|███████   | 73/104 [02:57<01:16,  2.47s/it]
+flip       crops_site      :  71%|███████   | 74/104 [02:59<01:11,  2.37s/it]
+flip       crops_site      :  72%|███████▏  | 75/104 [03:01<01:08,  2.36s/it]
+flip       crops_site      :  73%|███████▎  | 76/104 [03:04<01:07,  2.41s/it]
+flip       crops_site      :  74%|███████▍  | 77/104 [03:06<01:06,  2.45s/it]
+flip       crops_site      :  75%|███████▌  | 78/104 [03:09<01:01,  2.37s/it]
+flip       crops_site      :  76%|███████▌  | 79/104 [03:11<00:59,  2.38s/it]
+flip       crops_site      :  77%|███████▋  | 80/104 [03:13<00:57,  2.39s/it]
+flip       crops_site      :  78%|███████▊  | 81/104 [03:16<00:55,  2.39s/it]
+flip       crops_site      :  79%|███████▉  | 82/104 [03:18<00:52,  2.37s/it]
+flip       crops_site      :  80%|███████▉  | 83/104 [03:20<00:48,  2.30s/it]
+flip       crops_site      :  81%|████████  | 84/104 [03:23<00:46,  2.35s/it]
+flip       crops_site      :  82%|████████▏ | 85/104 [03:25<00:44,  2.37s/it]
+flip       crops_site      :  83%|████████▎ | 86/104 [03:28<00:43,  2.42s/it]
+flip       crops_site      :  84%|████████▎ | 87/104 [03:30<00:41,  2.44s/it]
+flip       crops_site      :  85%|████████▍ | 88/104 [03:32<00:38,  2.41s/it]
+flip       crops_site      :  86%|████████▌ | 89/104 [03:35<00:36,  2.43s/it]
+flip       crops_site      :  87%|████████▋ | 90/104 [03:37<00:33,  2.41s/it]
+flip       crops_site      :  88%|████████▊ | 91/104 [03:39<00:30,  2.34s/it]
+flip       crops_site      :  88%|████████▊ | 92/104 [03:42<00:28,  2.37s/it]
+flip       crops_site      :  89%|████████▉ | 93/104 [03:44<00:25,  2.34s/it]
+flip       crops_site      :  90%|█████████ | 94/104 [03:47<00:23,  2.39s/it]
+flip       crops_site      :  91%|█████████▏| 95/104 [03:49<00:21,  2.40s/it]
+flip       crops_site      :  92%|█████████▏| 96/104 [03:52<00:19,  2.39s/it]
+flip       crops_site      :  93%|█████████▎| 97/104 [03:54<00:16,  2.41s/it]
+flip       crops_site      :  94%|█████████▍| 98/104 [03:57<00:14,  2.46s/it]
+flip       crops_site      :  95%|█████████▌| 99/104 [04:00<00:13,  2.70s/it]
+flip       crops_site      :  96%|█████████▌| 100/104 [04:02<00:10,  2.54s/it]
+flip       crops_site      :  97%|█████████▋| 101/104 [04:04<00:07,  2.43s/it]
+flip       crops_site      :  98%|█████████▊| 102/104 [04:06<00:04,  2.38s/it]
+flip       crops_site      :  99%|█████████▉| 103/104 [04:09<00:02,  2.41s/it]
+flip       crops_site      : 100%|██████████| 104/104 [04:09<00:00,  1.74s/it]
+flip       crops_site      : 100%|██████████| 104/104 [04:09<00:00,  2.40s/it]

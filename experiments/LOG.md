@@ -70,3 +70,24 @@ Problems: none; 05's numbers matched my cached-feature recomputation (assertion 
 * the old "88.5 % macro-F1" was an accuracy figure; worst classes: small_indian_civet F1 0.36 (P 0.23: absorbs palm/large civets and leopard cats),
   wild_boar R 0.45, asian_palm_civet R 0.50; best: tiger 0.95, leopard 0.90. Caveats: labels are sequence-level (noise), WCS wild_boar/leopard include non-Indian sites; gaur/jungle_cat/rhesus have 3 crops each.
 Figure/JSON: `experiments/exp01_lila_external.png`, `experiments/exp01_lila_external/results.json` (+05 stdout).
+
+---
+## exp02 (sparse set) -- random vs sequence-disjoint vs location-disjoint
+`python experiments/exp02_site_disjoint.py` (~12 min incl. three `08_train_advanced.py --groups-csv` runs; 5 seeds x 3 splits x 3 heads)
+Data: LILA eval crops, 14 classes (>=20 crops, >=5 cameras), 3,298 crops. Problem found: `00_build_lila_eval.py` deliberately takes
+~1 frame per camera, so the random split is *already almost site-disjoint* (only 71 % of test frames share a camera with train, 24 % a sequence)
+=> this set under-states the leakage a real archive has. Added `00e_fetch_dense.py` (many frames per camera) -> run below as `--set dense`.
+Result (sparse set, macro-F1 mean of 5 seeds): LILA-only head random 0.872 | sequence-disjoint 0.875 | location-disjoint 0.853;
+iNat-only head 0.727 / 0.713 / 0.725 (no LILA training => split-independent, as it must be);
+08 `--groups-csv` cross-check (1 seed): random 0.877, sequence-grouped 0.869, location 0.835.
+
+## exp04 -- open-set: does it know when it doesn't know?
+`python experiments/exp04_open_set.py` (~5 min). Known = 3,325 LILA crops; unknown = 975 crops of 50 non-roster SWG taxa (479 birds,
+356 mammals of roster families e.g. other muntjacs/macaques/porcupines, 140 other mammals), same cameras/domain; probe = clean iNat-only MLP(256).
+Detector crops of unknowns made with `02_run_megadetector.py` (1280 px). Problems: none.
+**Results (S1: LILA known vs LILA unknown):** AUROC kNN(k=10) **0.816** > energy 0.789 ~ Mahalanobis 0.788 > MSP 0.751 (0.763 after T);
+FPR@95TPR: kNN 0.68, Mahalanobis 0.82, energy 0.83, MSP 0.85 -- i.e. 68-85 % of unknown animals are accepted when 95 % of knowns are.
+Birds are separable (kNN 0.93, Mahalanobis 0.90); unknown *mammals* are not (all methods 0.67-0.74), including same-family relatives.
+Confounded variant (iNat test as known): AUROC 0.89-0.92 (domain shift is being detected, not novelty) -> overstated.
+Misclassification detection among LILA knowns: MSP(T) AUROC 0.886. Calibration (ECE, 15 bins): iNat test 0.031 -> 0.014 with T=1.6;
+LILA 0.151 -> 0.067 with the iNat T, -> 0.031 only if T (=2.12) is re-fit on other LILA cameras.

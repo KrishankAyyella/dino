@@ -29,12 +29,18 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).parent))
 from common import *  # noqa
 
+import argparse
+ap = argparse.ArgumentParser()
+ap.add_argument("--set", default="eval", choices=["eval", "dense"],
+                help="eval = 1-3 frames per camera (00_build_lila_eval); dense = many frames per camera (00e)")
+ARGS = ap.parse_args()
+TAG = "" if ARGS.set == "eval" else "_dense"
 seed_all()
-out = EXP / "exp02_site_disjoint"
+out = EXP / f"exp02_site_disjoint{TAG}"
 out.mkdir(exist_ok=True)
 MIN_IMG, MIN_LOC, MIN_TEST = 20, 5, 5
 
-L = lila_set("eval")
+L = lila_set(ARGS.set)
 meta = L["meta"]
 cnt = meta.groupby("class").agg(n=("file", "size"), locs=("location", "nunique"))
 keep_cls = sorted(cnt[(cnt.n >= MIN_IMG) & (cnt.locs >= MIN_LOC)].index)
@@ -99,24 +105,24 @@ for kind in ("random", "sequence", "location"):
 res["summary"] = summ
 
 # ---- the repo's own mechanism: 08_train_advanced.py --groups-csv ------------
-view = DATA / "lila_eval/crops_site"
+view = DATA / f"lila_{ARGS.set}/crops_site"
 for c in keep_cls:
     d = view / c
     d.mkdir(parents=True, exist_ok=True)
     for f in meta.loc[meta["class"] == c, "file"]:
-        s = DATA / "lila_eval/crops" / c / f
+        s = DATA / f"lila_{ARGS.set}/crops" / c / f
         if not (d / f).exists():
             (d / f).symlink_to(s)
 for name, col in (("location", "location"), ("sequence", "sequence")):
     pd.DataFrame({"image": meta["file"], "group": meta[col]}).to_csv(
-        DATA / f"lila_eval/groups_{name}.csv", index=False)
+        DATA / f"lila_{ARGS.set}/groups_{name}.csv", index=False)
 res["script_08"] = {}
 for name in ("random", "sequence", "location"):
     o = out / f"08_{name}"
     cmd = [sys.executable, "08_train_advanced.py", "--data", str(view), "--head", "mlp",
-           "--tta", "--seed", "42", "--out", str(o), "--cache", str(DATA / "feature_cache_site")]
+           "--tta", "--seed", "42", "--out", str(o), "--cache", str(DATA / f"feature_cache_site_{ARGS.set}")]
     if name != "random":
-        cmd += ["--groups-csv", str(DATA / f"lila_eval/groups_{name}.csv")]
+        cmd += ["--groups-csv", str(DATA / f"lila_{ARGS.set}/groups_{name}.csv")]
     r = subprocess.run(cmd, cwd=ROOT / "pipeline", capture_output=True, text=True)
     (out / f"08_{name}.stdout.txt").write_text(r.stdout + r.stderr[-3000:])
     if r.returncode:
@@ -149,5 +155,5 @@ for ax, m, ttl in zip(axs, ("acc", "macro_f1"), ("Accuracy", "Macro-F1")):
 axs[0].legend(loc="lower left", fontsize=8)
 fig.suptitle(f"Same {len(y)} LILA crops, three ways to split (5 seeds, mean ± sd)", fontsize=10)
 fig.tight_layout()
-savefig(fig, "exp02_site_disjoint.png")
+savefig(fig, f"exp02_site_disjoint{TAG}.png")
 print(json.dumps(summ, indent=1)[:3000])

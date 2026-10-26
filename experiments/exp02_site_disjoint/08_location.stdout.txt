@@ -1,0 +1,46 @@
+device=cpu  backbone=dinov2_vits14
+
+primary: 3298 images, 14 classes
+LOCATION-DISJOINT split over 1338 groups
+TTA: averaged with horizontal flip
+
+searching heads (mlp) on 482 val images
+  mlp(256)               val macro-F1 = 0.8790
+-> selected: mlp(256)
+
+calibration: T=1.20   ECE 0.0482 -> 0.0492
+open-set: threshold=27.05, 5.9% of test flagged as unfamiliar (low is good — these are known species)
+
+=== TEST ===  accuracy=0.8653   macro-F1=0.8353
+                        precision    recall  f1-score   support
+
+      asian_palm_civet      0.700     0.897     0.787        39
+    asiatic_black_bear      0.952     0.800     0.870        50
+          barking_deer      0.946     0.897     0.921        39
+             binturong      0.667     0.667     0.667         6
+              elephant      0.947     0.885     0.915        61
+            hog_badger      0.923     0.923     0.923        26
+    large_indian_civet      0.750     0.828     0.787        29
+               leopard      0.953     1.000     0.976        41
+           leopard_cat      0.932     0.891     0.911        46
+                sambar      0.872     0.804     0.837        51
+    small_indian_civet      1.000     0.375     0.545         8
+                 tiger      0.926     1.000     0.962        25
+             wild_boar      0.682     0.769     0.723        39
+yellow_throated_marten      0.844     0.900     0.871        30
+
+              accuracy                          0.865       490
+             macro avg      0.864     0.831     0.835       490
+          weighted avg      0.875     0.865     0.865       490
+
+
+saved -> /home/user/dino/experiments/exp02_site_disjoint/08_location
+  probe_*.joblib   (calibrated + open-set, ready for the web app)
+  confusion_*.png, reliability.png, metrics_*.json
+Using cache found in /root/.cache/torch/hub/facebookresearch_dinov2_main
+/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")

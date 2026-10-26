@@ -1,0 +1,136 @@
+{
+  "backbone": "dinov2_vits14",
+  "head": "mlp(256)",
+  "temperature": 1.2000000000000002,
+  "test_accuracy": 0.8653061224489796,
+  "test_macro_f1": 0.8352790265863492,
+  "ece_before": 0.04816555952539251,
+  "ece_after": 0.049212582439792416,
+  "openset_threshold": 27.05466800426661,
+  "openset_test_flag_rate": 0.05918367346938776,
+  "n_classes": 14,
+  "classes": [
+    "asian_palm_civet",
+    "asiatic_black_bear",
+    "barking_deer",
+    "binturong",
+    "elephant",
+    "hog_badger",
+    "large_indian_civet",
+    "leopard",
+    "leopard_cat",
+    "sambar",
+    "small_indian_civet",
+    "tiger",
+    "wild_boar",
+    "yellow_throated_marten"
+  ],
+  "n_train": 2326,
+  "n_test": 490,
+  "tta": true,
+  "aug_views": 0,
+  "extra_data": [],
+  "split": "location-disjoint",
+  "head_search": {
+    "mlp(256)": 0.8789893597803855
+  },
+  "report": {
+    "asian_palm_civet": {
+      "precision": 0.7,
+      "recall": 0.8974358974358975,
+      "f1-score": 0.7865168539325843,
+      "support": 39.0
+    },
+    "asiatic_black_bear": {
+      "precision": 0.9523809523809523,
+      "recall": 0.8,
+      "f1-score": 0.8695652173913043,
+      "support": 50.0
+    },
+    "barking_deer": {
+      "precision": 0.9459459459459459,
+      "recall": 0.8974358974358975,
+      "f1-score": 0.9210526315789473,
+      "support": 39.0
+    },
+    "binturong": {
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.6666666666666666,
+      "support": 6.0
+    },
+    "elephant": {
+      "precision": 0.9473684210526315,
+      "recall": 0.8852459016393442,
+      "f1-score": 0.9152542372881356,
+      "support": 61.0
+    },
+    "hog_badger": {
+      "precision": 0.9230769230769231,
+      "recall": 0.9230769230769231,
+      "f1-score": 0.9230769230769231,
+      "support": 26.0
+    },
+    "large_indian_civet": {
+      "precision": 0.75,
+      "recall": 0.8275862068965517,
+      "f1-score": 0.7868852459016393,
+      "support": 29.0
+    },
+    "leopard": {
+      "precision": 0.9534883720930233,
+      "recall": 1.0,
+      "f1-score": 0.9761904761904762,
+      "support": 41.0
+    },
+    "leopard_cat": {
+      "precision": 0.9318181818181818,
+      "recall": 0.8913043478260869,
+      "f1-score": 0.9111111111111111,
+      "support": 46.0
+    },
+    "sambar": {
+      "precision": 0.8723404255319149,
+      "recall": 0.803921568627451,
+      "f1-score": 0.8367346938775511,
+      "support": 51.0
+    },
+    "small_indian_civet": {
+      "precision": 1.0,
+      "recall": 0.375,
+      "f1-score": 0.5454545454545454,
+      "support": 8.0
+    },
+    "tiger": {
+      "precision": 0.9259259259259259,
+      "recall": 1.0,
+      "f1-score": 0.9615384615384616,
+      "support": 25.0
+    },
+    "wild_boar": {
+      "precision": 0.6818181818181818,
+      "recall": 0.7692307692307693,
+      "f1-score": 0.7228915662650602,
+      "support": 39.0
+    },
+    "yellow_throated_marten": {
+      "precision": 0.84375,
+      "recall": 0.9,
+      "f1-score": 0.8709677419354839,
+      "support": 30.0
+    },
+    "accuracy": 0.8653061224489796,
+    "macro avg": {
+      "precision": 0.8638985711650248,
+      "recall": 0.8312074413453993,
+      "f1-score": 0.8352790265863492,
+      "support": 490.0
+    },
+    "weighted avg": {
+      "precision": 0.875199983175072,
+      "recall": 0.8653061224489796,
+      "f1-score": 0.8654202911783964,
+      "support": 490.0
+    }
+  }
+}

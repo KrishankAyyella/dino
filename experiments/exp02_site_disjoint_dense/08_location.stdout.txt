@@ -1,0 +1,37 @@
+device=cpu  backbone=dinov2_vits14
+
+primary: 2598 images, 10 classes
+LOCATION-DISJOINT split over 161 groups
+TTA: averaged with horizontal flip
+
+searching heads (mlp) on 358 val images
+  mlp(256)               val macro-F1 = 0.7752
+-> selected: mlp(256)
+
+calibration: T=1.40   ECE 0.0679 -> 0.0371
+open-set: threshold=25.53, 10.1% of test flagged as unfamiliar (low is good — these are known species)
+
+=== TEST ===  accuracy=0.7982   macro-F1=0.7764
+Using cache found in /root/.cache/torch/hub/facebookresearch_dinov2_main
+/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+Traceback (most recent call last):
+  File "/home/user/dino/pipeline/08_train_advanced.py", line 426, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/dino/pipeline/08_train_advanced.py", line 364, in main
+    print(classification_report(yte, ypred, target_names=classes, digits=3,
+          ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                zero_division=0))
+                                ^^^^^^^^^^^^^^^^
+  File "/home/user/dino/.venv/lib/python3.13/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+  File "/home/user/dino/.venv/lib/python3.13/site-packages/sklearn/metrics/_classification.py", line 3112, in classification_report
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Number of classes, 9, does not match size of target_names, 10. Try specifying the labels parameter

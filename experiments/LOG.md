@@ -120,3 +120,16 @@ background-only **47.7 / 40.7 / 36.6 %** | geometry-only 35.8 / 34.1 / 33.7 %.
 => background alone reaches 4-5x chance; ~12 pt of the LILA random-split background signal disappears when whole cameras are held out
 (camera memorisation), but even then it stays ~36 % -- though ~34 pt of that is explainable by the *size/shape of the masked box* alone, so the
 residual true background/habitat signal on held-out cameras is only ~3 pt (iNat photos: ~23 pt above geometry).
+
+---
+## exp02 (dense set) -- the leakage-sensitive version
+`python experiments/00e_fetch_dense.py --workers 4` (stream download -> MDv5a @640 -> crop; 3,206 frames, 2,598 crops, 10 species, 161 cameras, up to 24 frames per camera; ~45 min)
+`python experiments/exp02_site_disjoint.py --set dense` (~1 h contended).
+**Macro-F1, LILA-only head, 5 seeds:** random split **0.900 +- 0.012** | sequence-disjoint **0.834 +- 0.029** | location-disjoint **0.829 +- 0.067**
+(accuracy 0.90 / 0.83 / 0.83). Leakage diagnostics: with the random split 65 % of test frames share a sequence and 99.7 % share a camera with training.
+iNat-only head (no field data in training, split-independent): 0.72 / 0.71 / 0.72 -- i.e. a model trained on 70 % of cameras' frames beats the zero-shot web-trained one by ~11 pt even on unseen cameras.
+Adding iNat to the LILA-train part gives +0.6 / 0.0 / +1.4 pt (within noise).
+=> the headline drop is burst (sequence) leakage, -6.6 pt; holding out whole cameras adds only -0.5 pt more on average but with 5x the variance (only 10 classes / 161 cameras).
+Sparse set (1 frame per camera): 0.872 / 0.875 / 0.853.
+Problem: `08_train_advanced.py --groups-csv` crashes (sklearn `classification_report` size mismatch) whenever the group split leaves a class out of the test set
+(location run on the dense set, 9 of 10 classes in test; random + sequence runs completed: 0.913 / 0.845 macro-F1). 08 uses un-stratified GroupShuffleSplit; not changed (pipeline untouched) -- my script uses StratifiedGroupKFold instead.

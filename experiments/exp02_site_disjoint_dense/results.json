@@ -1,0 +1,426 @@
+{
+  "classes": [
+    "asian_palm_civet",
+    "asiatic_black_bear",
+    "barking_deer",
+    "hog_badger",
+    "large_indian_civet",
+    "leopard_cat",
+    "sambar",
+    "tiger",
+    "wild_boar",
+    "yellow_throated_marten"
+  ],
+  "n_images": 2598,
+  "n_cameras": 161,
+  "n_sequences": 1164,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "runs": [
+    {
+      "split": "random",
+      "seed": 0,
+      "n_train": 1558,
+      "n_test": 520,
+      "test_frames_sharing_sequence_with_train": 0.6730769230769231,
+      "test_frames_sharing_camera_with_train": 0.9961538461538462,
+      "lila_only": {
+        "acc": 0.8807692307692307,
+        "macro_f1": 0.8813150931428672
+      },
+      "inat_plus_lila": {
+        "acc": 0.8942307692307693,
+        "macro_f1": 0.8993421186803563
+      },
+      "inat_only": {
+        "acc": 0.6192307692307693,
+        "macro_f1": 0.7059295408384341
+      }
+    },
+    {
+      "split": "random",
+      "seed": 1,
+      "n_train": 1558,
+      "n_test": 520,
+      "test_frames_sharing_sequence_with_train": 0.6480769230769231,
+      "test_frames_sharing_camera_with_train": 0.9980769230769231,
+      "lila_only": {
+        "acc": 0.9076923076923077,
+        "macro_f1": 0.9100673874858887
+      },
+      "inat_plus_lila": {
+        "acc": 0.9134615384615384,
+        "macro_f1": 0.9175754581299614
+      },
+      "inat_only": {
+        "acc": 0.6307692307692307,
+        "macro_f1": 0.713083975835054
+      }
+    },
+    {
+      "split": "random",
+      "seed": 2,
+      "n_train": 1559,
+      "n_test": 520,
+      "test_frames_sharing_sequence_with_train": 0.6480769230769231,
+      "test_frames_sharing_camera_with_train": 0.9942307692307693,
+      "lila_only": {
+        "acc": 0.9,
+        "macro_f1": 0.8963355877392554
+      },
+      "inat_plus_lila": {
+        "acc": 0.8980769230769231,
+        "macro_f1": 0.9018026527349807
+      },
+      "inat_only": {
+        "acc": 0.6403846153846153,
+        "macro_f1": 0.7353949297216483
+      }
+    },
+    {
+      "split": "random",
+      "seed": 3,
+      "n_train": 1560,
+      "n_test": 519,
+      "test_frames_sharing_sequence_with_train": 0.603082851637765,
+      "test_frames_sharing_camera_with_train": 1.0,
+      "lila_only": {
+        "acc": 0.9075144508670521,
+        "macro_f1": 0.9060891048050003
+      },
+      "inat_plus_lila": {
+        "acc": 0.9036608863198459,
+        "macro_f1": 0.9086477782362046
+      },
+      "inat_only": {
+        "acc": 0.6628131021194605,
+        "macro_f1": 0.744980138970529
+      }
+    },
+    {
+      "split": "random",
+      "seed": 4,
+      "n_train": 1559,
+      "n_test": 519,
+      "test_frames_sharing_sequence_with_train": 0.6705202312138728,
+      "test_frames_sharing_camera_with_train": 0.9980732177263969,
+      "lila_only": {
+        "acc": 0.905587668593449,
+        "macro_f1": 0.9057980977216454
+      },
+      "inat_plus_lila": {
+        "acc": 0.8940269749518305,
+        "macro_f1": 0.9048684051061555
+      },
+      "inat_only": {
+        "acc": 0.6069364161849711,
+        "macro_f1": 0.7021364756218456
+      }
+    },
+    {
+      "split": "sequence",
+      "seed": 0,
+      "n_train": 1559,
+      "n_test": 520,
+      "test_frames_sharing_sequence_with_train": 0.0,
+      "test_frames_sharing_camera_with_train": 0.9,
+      "lila_only": {
+        "acc": 0.8480769230769231,
+        "macro_f1": 0.8504718494441439
+      },
+      "inat_plus_lila": {
+        "acc": 0.8269230769230769,
+        "macro_f1": 0.8446770956923674
+      },
+      "inat_only": {
+        "acc": 0.5807692307692308,
+        "macro_f1": 0.6754954722367171
+      }
+    },
+    {
+      "split": "sequence",
+      "seed": 1,
+      "n_train": 1558,
+      "n_test": 520,
+      "test_frames_sharing_sequence_with_train": 0.0,
+      "test_frames_sharing_camera_with_train": 0.8673076923076923,
+      "lila_only": {
+        "acc": 0.8711538461538462,
+        "macro_f1": 0.8758498529727363
+      },
+      "inat_plus_lila": {
+        "acc": 0.8442307692307692,
+        "macro_f1": 0.8653534486533536
+      },
+      "inat_only": {
+        "acc": 0.6576923076923077,
+        "macro_f1": 0.740580255846252
+      }
+    },
+    {
+      "split": "sequence",
+      "seed": 2,
+      "n_train": 1559,
+      "n_test": 520,
+      "test_frames_sharing_sequence_with_train": 0.0,
+      "test_frames_sharing_camera_with_train": 0.8269230769230769,
+      "lila_only": {
+        "acc": 0.825,
+        "macro_f1": 0.8189216548714399
+      },
+      "inat_plus_lila": {
+        "acc": 0.8173076923076923,
+        "macro_f1": 0.8215752367529916
+      },
+      "inat_only": {
+        "acc": 0.625,
+        "macro_f1": 0.7202610127280747
+      }
+    },
+    {
+      "split": "sequence",
+      "seed": 3,
+      "n_train": 1558,
+      "n_test": 520,
+      "test_frames_sharing_sequence_with_train": 0.0,
+      "test_frames_sharing_camera_with_train": 0.8711538461538462,
+      "lila_only": {
+        "acc": 0.8,
+        "macro_f1": 0.8108980383344928
+      },
+      "inat_plus_lila": {
+        "acc": 0.8173076923076923,
+        "macro_f1": 0.81965179359014
+      },
+      "inat_only": {
+        "acc": 0.6423076923076924,
+        "macro_f1": 0.7291338647153452
+      }
+    },
+    {
+      "split": "sequence",
+      "seed": 4,
+      "n_train": 1559,
+      "n_test": 519,
+      "test_frames_sharing_sequence_with_train": 0.0,
+      "test_frames_sharing_camera_with_train": 0.7880539499036608,
+      "lila_only": {
+        "acc": 0.8188824662813102,
+        "macro_f1": 0.811568435486004
+      },
+      "inat_plus_lila": {
+        "acc": 0.8034682080924855,
+        "macro_f1": 0.8166483784861727
+      },
+      "inat_only": {
+        "acc": 0.5934489402697495,
+        "macro_f1": 0.6794126513251519
+      }
+    },
+    {
+      "split": "location",
+      "seed": 0,
+      "n_train": 1567,
+      "n_test": 514,
+      "test_frames_sharing_sequence_with_train": 0.0,
+      "test_frames_sharing_camera_with_train": 0.0,
+      "lila_only": {
+        "acc": 0.8754863813229572,
+        "macro_f1": 0.8739244480471386
+      },
+      "inat_plus_lila": {
+        "acc": 0.8501945525291829,
+        "macro_f1": 0.8747849930511006
+      },
+      "inat_only": {
+        "acc": 0.6731517509727627,
+        "macro_f1": 0.768654697164821
+      }
+    },
+    {
+      "split": "location",
+      "seed": 1,
+      "n_train": 1566,
+      "n_test": 512,
+      "test_frames_sharing_sequence_with_train": 0.0,
+      "test_frames_sharing_camera_with_train": 0.0,
+      "lila_only": {
+        "acc": 0.732421875,
+        "macro_f1": 0.7373299841980602
+      },
+      "inat_plus_lila": {
+        "acc": 0.75,
+        "macro_f1": 0.767015263910759
+      },
+      "inat_only": {
+        "acc": 0.521484375,
+        "macro_f1": 0.6146528664135819
+      }
+    },
+    {
+      "split": "location",
+      "seed": 2,
+      "n_train": 1567,
+      "n_test": 505,
+      "test_frames_sharing_sequence_with_train": 0.0,
+      "test_frames_sharing_camera_with_train": 0.0,
+      "lila_only": {
+        "acc": 0.8178217821782178,
+        "macro_f1": 0.8248925839793456
+      },
+      "inat_plus_lila": {
+        "acc": 0.8435643564356435,
+        "macro_f1": 0.8595685554364687
+      },
+      "inat_only": {
+        "acc": 0.6336633663366337,
+        "macro_f1": 0.7235353931956523
+      }
+    },
+    {
+      "split": "location",
+      "seed": 3,
+      "n_train": 1566,
+      "n_test": 517,
+      "test_frames_sharing_sequence_with_train": 0.0,
+      "test_frames_sharing_camera_with_train": 0.0,
+      "lila_only": {
+        "acc": 0.9090909090909091,
+        "macro_f1": 0.9106639414179247
+      },
+      "inat_plus_lila": {
+        "acc": 0.9032882011605415,
+        "macro_f1": 0.9089034397011417
+      },
+      "inat_only": {
+        "acc": 0.7156673114119922,
+        "macro_f1": 0.7866316337549986
+      }
+    },
+    {
+      "split": "location",
+      "seed": 4,
+      "n_train": 1561,
+      "n_test": 517,
+      "test_frames_sharing_sequence_with_train": 0.0,
+      "test_frames_sharing_camera_with_train": 0.0,
+      "lila_only": {
+        "acc": 0.7988394584139265,
+        "macro_f1": 0.8004337507876862
+      },
+      "inat_plus_lila": {
+        "acc": 0.7891682785299806,
+        "macro_f1": 0.8037928111878525
+      },
+      "inat_only": {
+        "acc": 0.5899419729206963,
+        "macro_f1": 0.6813826366662974
+      }
+    }
+  ],
+  "summary": {
+    "random": {
+      "lila_only.acc": {
+        "mean": 0.9003127315844079,
+        "sd": 0.011359952572132084
+      },
+      "lila_only.macro_f1": {
+        "mean": 0.8999210541789313,
+        "sd": 0.011560384126080755
+      },
+      "inat_plus_lila.acc": {
+        "mean": 0.9006914184081815,
+        "sd": 0.008137629969303447
+      },
+      "inat_plus_lila.macro_f1": {
+        "mean": 0.9064472825775317,
+        "sd": 0.007127890058060525
+      },
+      "inat_only.acc": {
+        "mean": 0.6320268267378093,
+        "sd": 0.02128671369653605
+      },
+      "inat_only.macro_f1": {
+        "mean": 0.7203050121975021,
+        "sd": 0.018877637275322847
+      },
+      "test_frames_sharing_sequence_with_train": 0.6485667704164814,
+      "test_frames_sharing_camera_with_train": 0.9973069512375871
+    },
+    "sequence": {
+      "lila_only.acc": {
+        "mean": 0.8326226471024158,
+        "sd": 0.027543703309697583
+      },
+      "lila_only.macro_f1": {
+        "mean": 0.8335419662217634,
+        "sd": 0.028661451700830964
+      },
+      "inat_plus_lila.acc": {
+        "mean": 0.8218474877723434,
+        "sd": 0.015048175149717676
+      },
+      "inat_plus_lila.macro_f1": {
+        "mean": 0.833581190635005,
+        "sd": 0.020961194184401146
+      },
+      "inat_only.acc": {
+        "mean": 0.6198436342077961,
+        "sd": 0.03235441612515444
+      },
+      "inat_only.macro_f1": {
+        "mean": 0.7089766513703083,
+        "sd": 0.02969620064843103
+      },
+      "test_frames_sharing_sequence_with_train": 0.0,
+      "test_frames_sharing_camera_with_train": 0.8506877130576553
+    },
+    "location": {
+      "lila_only.acc": {
+        "mean": 0.826732081201202,
+        "sd": 0.06876002679623178
+      },
+      "lila_only.macro_f1": {
+        "mean": 0.829448941686031,
+        "sd": 0.06693745378078267
+      },
+      "inat_plus_lila.acc": {
+        "mean": 0.8272430777310698,
+        "sd": 0.05914431190515224
+      },
+      "inat_plus_lila.macro_f1": {
+        "mean": 0.8428130126574646,
+        "sd": 0.0568743684112701
+      },
+      "inat_only.acc": {
+        "mean": 0.626781755328417,
+        "sd": 0.07507143767486898
+      },
+      "inat_only.macro_f1": {
+        "mean": 0.7149714454390702,
+        "sd": 0.0694306140671555
+      },
+      "test_frames_sharing_sequence_with_train": 0.0,
+      "test_frames_sharing_camera_with_train": 0.0
+    }
+  },
+  "script_08": {
+    "random": {
+      "split": "stratified-random",
+      "test_accuracy": 0.9128205128205128,
+      "test_macro_f1": 0.9132500185446497,
+      "n_test": 390
+    },
+    "sequence": {
+      "split": "location-disjoint",
+      "test_accuracy": 0.8467336683417085,
+      "test_macro_f1": 0.8453696552536616,
+      "n_test": 398
+    }
+  }
+}

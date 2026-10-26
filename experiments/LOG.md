@@ -56,3 +56,17 @@ Clean recipe (no extra data) -> **92.76 % / 0.9276**.
 * `lila_real` is also in that recipe's training set => that model must never be scored on LILA; **all later experiments use `experiments/baseline/clean_mlp`**.
 Summary: (1) reference reproduced at 93.9 % (+1.5 pt); (2) the recipe leaks ~1.8 pt via IR twins of test crops;
 (3) honest in-domain baseline is 92.8 % acc / 0.928 macro-F1.
+
+---
+## exp01 -- real accuracy on LILA camera-trap frames (SWG + WCS Camera Traps)
+Commands: `02_run_megadetector.py --in ../data/lila_eval_w{0..3} --out ../data/lila_eval/crops --save-detections ...` (MDv5a, native 1280 px,
+4 workers, ~4 h wall because it shared the CPU with the 08 feature extraction; 3,325 crops, 330 blanks=9%)
+then `python experiments/exp01_lila_external.py` (runs the unmodified `pipeline/05_eval_on_dataset.py --model experiments/baseline/clean_mlp/probe_dinov2_vits14.joblib --data data/lila_eval/crops --min-support 20`, ~75 min contended).
+Note: crops made once by 02 (same box rule as 05 --detect) and 05 pointed at them; `pipeline/models/eval_external/eval.json` ignored (stale).
+Problems: none; 05's numbers matched my cached-feature recomputation (assertion in script).
+**Result (clean iNat-only probe, 3,325 crops, 1,340 cameras, 18 species, 14 with >=20 crops):**
+* accuracy **72.6 %** (95 % CI by camera 70.6-74.7) vs 92.8 % in-domain (-20.2 pt)
+* macro-F1 (>=20 crops) **0.730** (CI 0.696-0.749) vs 0.928 in-domain (-0.198); naive macro-F1 over all 18 present classes 0.617
+* the old "88.5 % macro-F1" was an accuracy figure; worst classes: small_indian_civet F1 0.36 (P 0.23: absorbs palm/large civets and leopard cats),
+  wild_boar R 0.45, asian_palm_civet R 0.50; best: tiger 0.95, leopard 0.90. Caveats: labels are sequence-level (noise), WCS wild_boar/leopard include non-Indian sites; gaur/jungle_cat/rhesus have 3 crops each.
+Figure/JSON: `experiments/exp01_lila_external.png`, `experiments/exp01_lila_external/results.json` (+05 stdout).

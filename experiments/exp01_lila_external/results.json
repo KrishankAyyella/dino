@@ -1,0 +1,458 @@
+{
+  "setup": {
+    "probe": "experiments/baseline/clean_mlp/probe_dinov2_vits14.joblib",
+    "head": "mlp(256)",
+    "trained_on": "iNaturalist crops only (+2 augmented views, no night twins, no LILA)",
+    "lila_datasets": "SWG Camera Traps + WCS Camera Traps",
+    "n_images": 3325,
+    "n_locations": 1340,
+    "n_sequences": 2663,
+    "n_classes_present": 18,
+    "min_support": 20,
+    "seed": 42
+  },
+  "in_domain_test": {
+    "accuracy": 0.9275990099009901,
+    "macro_f1": 0.9276192536168151
+  },
+  "lila_external": {
+    "accuracy": 0.7257142857142858,
+    "accuracy_ci95_by_location": [
+      0.7058957261561667,
+      0.7472283157342746
+    ],
+    "macro_f1_support>=min": 0.7295821900248988,
+    "macro_f1_ci95_by_location": [
+      0.6964444350109944,
+      0.7493689283694027
+    ],
+    "macro_f1_all_present_classes": 0.6171103879309074,
+    "n_classes_support>=min": 14,
+    "domain_gap_macro_f1": -0.1980370635919163,
+    "domain_gap_accuracy": -0.20188472418670433
+  },
+  "script_05_eval_json": {
+    "dataset": "crops",
+    "detect": false,
+    "n_images": 3325,
+    "accuracy": 0.7257142857142858,
+    "weighted_f1": 0.7633898443094144,
+    "macro_f1_present": 0.6171103879309074,
+    "macro_f1_min_support": 0.7295821900248988,
+    "min_support": 20,
+    "macro_f1_naive_incl_absent_classes": 0.3471245932111355,
+    "n_classes_present": 18,
+    "classes_absent": [
+      "capped_langur",
+      "chinese_pangolin",
+      "fishing_cat",
+      "golden_jackal",
+      "hog_deer",
+      "indian_gray_mongoose",
+      "indian_hare",
+      "indian_porcupine",
+      "rhino",
+      "sloth_bear",
+      "small_indian_mongoose",
+      "smooth_coated_otter",
+      "swamp_deer",
+      "wild_water_buffalo"
+    ],
+    "reference_f1": 0.9276192536168151,
+    "domain_gap": -0.1980370635919163,
+    "per_class_support": {
+      "asian_palm_civet": 254,
+      "asiatic_black_bear": 168,
+      "assamese_macaque": 18,
+      "barking_deer": 296,
+      "binturong": 64,
+      "elephant": 261,
+      "gaur": 3,
+      "hog_badger": 283,
+      "jungle_cat": 3,
+      "large_indian_civet": 267,
+      "leopard": 294,
+      "leopard_cat": 286,
+      "rhesus_macaque": 3,
+      "sambar": 270,
+      "small_indian_civet": 76,
+      "tiger": 273,
+      "wild_boar": 269,
+      "yellow_throated_marten": 237
+    },
+    "out_of_vocab": {},
+    "skipped_blank": 0
+  },
+  "per_class": {
+    "asian_palm_civet": {
+      "precision": 0.8466666666666667,
+      "recall": 0.5,
+      "f1": 0.6287128712871287,
+      "support": 254,
+      "n_locations": 254,
+      "n_sequences": 254,
+      "reliable(>=min_support)": true
+    },
+    "asiatic_black_bear": {
+      "precision": 0.5055350553505535,
+      "recall": 0.8154761904761905,
+      "f1": 0.6241457858769932,
+      "support": 168,
+      "n_locations": 52,
+      "n_sequences": 80,
+      "reliable(>=min_support)": true
+    },
+    "assamese_macaque": {
+      "precision": 0.3870967741935484,
+      "recall": 0.6666666666666666,
+      "f1": 0.4897959183673469,
+      "support": 18,
+      "n_locations": 5,
+      "n_sequences": 8,
+      "reliable(>=min_support)": false
+    },
+    "barking_deer": {
+      "precision": 0.7257142857142858,
+      "recall": 0.8581081081081081,
+      "f1": 0.7863777089783281,
+      "support": 296,
+      "n_locations": 296,
+      "n_sequences": 296,
+      "reliable(>=min_support)": true
+    },
+    "binturong": {
+      "precision": 0.4942528735632184,
+      "recall": 0.671875,
+      "f1": 0.5695364238410596,
+      "support": 64,
+      "n_locations": 21,
+      "n_sequences": 37,
+      "reliable(>=min_support)": true
+    },
+    "elephant": {
+      "precision": 0.9712643678160919,
+      "recall": 0.6475095785440613,
+      "f1": 0.7770114942528735,
+      "support": 261,
+      "n_locations": 77,
+      "n_sequences": 164,
+      "reliable(>=min_support)": true
+    },
+    "gaur": {
+      "precision": 0.125,
+      "recall": 0.3333333333333333,
+      "f1": 0.18181818181818182,
+      "support": 3,
+      "n_locations": 3,
+      "n_sequences": 3,
+      "reliable(>=min_support)": false
+    },
+    "hog_badger": {
+      "precision": 0.8421052631578947,
+      "recall": 0.8480565371024735,
+      "f1": 0.8450704225352113,
+      "support": 283,
+      "n_locations": 89,
+      "n_sequences": 195,
+      "reliable(>=min_support)": true
+    },
+    "jungle_cat": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 3,
+      "n_locations": 1,
+      "n_sequences": 1,
+      "reliable(>=min_support)": false
+    },
+    "large_indian_civet": {
+      "precision": 0.9540816326530612,
+      "recall": 0.700374531835206,
+      "f1": 0.8077753779697624,
+      "support": 267,
+      "n_locations": 143,
+      "n_sequences": 209,
+      "reliable(>=min_support)": true
+    },
+    "leopard": {
+      "precision": 0.976,
+      "recall": 0.8299319727891157,
+      "f1": 0.8970588235294118,
+      "support": 294,
+      "n_locations": 134,
+      "n_sequences": 180,
+      "reliable(>=min_support)": true
+    },
+    "leopard_cat": {
+      "precision": 0.927038626609442,
+      "recall": 0.7552447552447552,
+      "f1": 0.8323699421965318,
+      "support": 286,
+      "n_locations": 124,
+      "n_sequences": 221,
+      "reliable(>=min_support)": true
+    },
+    "rhesus_macaque": {
+      "precision": 0.16666666666666666,
+      "recall": 0.3333333333333333,
+      "f1": 0.2222222222222222,
+      "support": 3,
+      "n_locations": 2,
+      "n_sequences": 2,
+      "reliable(>=min_support)": false
+    },
+    "sambar": {
+      "precision": 0.8284313725490197,
+      "recall": 0.6259259259259259,
+      "f1": 0.7130801687763713,
+      "support": 270,
+      "n_locations": 270,
+      "n_sequences": 270,
+      "reliable(>=min_support)": true
+    },
+    "small_indian_civet": {
+      "precision": 0.22570532915360503,
+      "recall": 0.9473684210526315,
+      "f1": 0.36455696202531646,
+      "support": 76,
+      "n_locations": 17,
+      "n_sequences": 61,
+      "reliable(>=min_support)": true
+    },
+    "tiger": {
+      "precision": 0.98046875,
+      "recall": 0.9194139194139194,
+      "f1": 0.9489603024574669,
+      "support": 273,
+      "n_locations": 109,
+      "n_sequences": 179,
+      "reliable(>=min_support)": true
+    },
+    "wild_boar": {
+      "precision": 0.9037037037037037,
+      "recall": 0.45353159851301117,
+      "f1": 0.6039603960396039,
+      "support": 269,
+      "n_locations": 269,
+      "n_sequences": 269,
+      "reliable(>=min_support)": true
+    },
+    "yellow_throated_marten": {
+      "precision": 0.96,
+      "recall": 0.7088607594936709,
+      "f1": 0.8155339805825242,
+      "support": 237,
+      "n_locations": 237,
+      "n_sequences": 237,
+      "reliable(>=min_support)": true
+    }
+  },
+  "per_class_in_domain_f1": {
+    "asian_palm_civet": 0.8775510204081632,
+    "asiatic_black_bear": 0.8817204301075269,
+    "assamese_macaque": 0.9122807017543859,
+    "barking_deer": 0.9047619047619048,
+    "binturong": 0.8823529411764706,
+    "capped_langur": 0.9565217391304348,
+    "chinese_pangolin": 0.935064935064935,
+    "elephant": 0.9565217391304348,
+    "fishing_cat": 0.9387755102040817,
+    "gaur": 0.9401709401709402,
+    "golden_jackal": 0.9333333333333333,
+    "hog_badger": 1.0,
+    "hog_deer": 0.9333333333333333,
+    "indian_gray_mongoose": 0.8623853211009175,
+    "indian_hare": 0.9906542056074766,
+    "indian_porcupine": 0.8787878787878788,
+    "jungle_cat": 0.9572649572649573,
+    "large_indian_civet": 0.9361702127659575,
+    "leopard": 0.9259259259259259,
+    "leopard_cat": 0.9642857142857143,
+    "rhesus_macaque": 0.896,
+    "rhino": 0.957983193277311,
+    "sambar": 0.8947368421052632,
+    "sloth_bear": 0.9310344827586207,
+    "small_indian_civet": 0.8846153846153846,
+    "small_indian_mongoose": 0.8598130841121495,
+    "smooth_coated_otter": 0.9320388349514563,
+    "swamp_deer": 0.9243697478991597,
+    "tiger": 0.9824561403508771,
+    "wild_boar": 0.9043478260869565,
+    "wild_water_buffalo": 0.9661016949152542,
+    "yellow_throated_marten": 0.9824561403508771
+  },
+  "blank_rate_by_class": {
+    "asian_palm_civet": {
+      "frames": 300,
+      "with_animal_box": 254,
+      "blank_rate": 0.15333333333333332
+    },
+    "asiatic_black_bear": {
+      "frames": 212,
+      "with_animal_box": 168,
+      "blank_rate": 0.2075471698113207
+    },
+    "assamese_macaque": {
+      "frames": 18,
+      "with_animal_box": 18,
+      "blank_rate": 0.0
+    },
+    "barking_deer": {
+      "frames": 300,
+      "with_animal_box": 296,
+      "blank_rate": 0.013333333333333308
+    },
+    "binturong": {
+      "frames": 71,
+      "with_animal_box": 64,
+      "blank_rate": 0.09859154929577463
+    },
+    "elephant": {
+      "frames": 284,
+      "with_animal_box": 261,
+      "blank_rate": 0.08098591549295775
+    },
+    "gaur": {
+      "frames": 3,
+      "with_animal_box": 3,
+      "blank_rate": 0.0
+    },
+    "hog_badger": {
+      "frames": 300,
+      "with_animal_box": 283,
+      "blank_rate": 0.05666666666666664
+    },
+    "jungle_cat": {
+      "frames": 3,
+      "with_animal_box": 3,
+      "blank_rate": 0.0
+    },
+    "large_indian_civet": {
+      "frames": 300,
+      "with_animal_box": 267,
+      "blank_rate": 0.10999999999999999
+    },
+    "leopard": {
+      "frames": 300,
+      "with_animal_box": 294,
+      "blank_rate": 0.020000000000000018
+    },
+    "leopard_cat": {
+      "frames": 300,
+      "with_animal_box": 286,
+      "blank_rate": 0.046666666666666634
+    },
+    "rhesus_macaque": {
+      "frames": 3,
+      "with_animal_box": 3,
+      "blank_rate": 0.0
+    },
+    "sambar": {
+      "frames": 300,
+      "with_animal_box": 270,
+      "blank_rate": 0.09999999999999998
+    },
+    "small_indian_civet": {
+      "frames": 82,
+      "with_animal_box": 76,
+      "blank_rate": 0.07317073170731703
+    },
+    "tiger": {
+      "frames": 279,
+      "with_animal_box": 273,
+      "blank_rate": 0.021505376344086002
+    },
+    "wild_boar": {
+      "frames": 300,
+      "with_animal_box": 269,
+      "blank_rate": 0.10333333333333339
+    },
+    "yellow_throated_marten": {
+      "frames": 300,
+      "with_animal_box": 237,
+      "blank_rate": 0.20999999999999996
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "asian_palm_civet",
+      "pred": "small_indian_civet",
+      "n": 81
+    },
+    {
+      "true": "large_indian_civet",
+      "pred": "small_indian_civet",
+      "n": 49
+    },
+    {
+      "true": "sambar",
+      "pred": "barking_deer",
+      "n": 47
+    },
+    {
+      "true": "wild_boar",
+      "pred": "asiatic_black_bear",
+      "n": 35
+    },
+    {
+      "true": "elephant",
+      "pred": "asiatic_black_bear",
+      "n": 33
+    },
+    {
+      "true": "leopard_cat",
+      "pred": "small_indian_civet",
+      "n": 26
+    },
+    {
+      "true": "leopard_cat",
+      "pred": "fishing_cat",
+      "n": 25
+    },
+    {
+      "true": "wild_boar",
+      "pred": "barking_deer",
+      "n": 25
+    },
+    {
+      "true": "wild_boar",
+      "pred": "hog_badger",
+      "n": 23
+    },
+    {
+      "true": "elephant",
+      "pred": "chinese_pangolin",
+      "n": 17
+    },
+    {
+      "true": "elephant",
+      "pred": "sambar",
+      "n": 16
+    },
+    {
+      "true": "sambar",
+      "pred": "small_indian_civet",
+      "n": 15
+    },
+    {
+      "true": "leopard",
+      "pred": "small_indian_civet",
+      "n": 14
+    },
+    {
+      "true": "wild_boar",
+      "pred": "small_indian_civet",
+      "n": 14
+    },
+    {
+      "true": "yellow_throated_marten",
+      "pred": "asiatic_black_bear",
+      "n": 13
+    }
+  ],
+  "notes": [
+    "Labels in SWG/WCS are sequence-level: a frame inherits its sequence label, so a small share of 'errors' can be label noise (another species or no animal).",
+    "wild_boar and leopard in these datasets come partly from non-Indian sites (WCS global), so they mix site shift with sub-population shift.",
+    "Classes below min_support are listed but excluded from the headline macro-F1."
+  ]
+}

@@ -79,20 +79,29 @@ itr, ival, ite = inat_split(yc)
 K = lila_set("eval")
 Xd_lila = K["X"]
 yK = np.array([classes.index(n) for n in K["name"]])
-# CPU budget: BioCLIP 2 ViT-L is ~14x DINOv2-S. Use ALL iNat test crops but only <=120 train crops per class for BOTH
+# CPU budget: BioCLIP 2 ViT-L is ~14x DINOv2-S. Use ALL iNat test crops but only <=30 train crops per class and 400 random test crops for BOTH
 # backbones (identical subset), i.e. a smaller training set than exp00's 70 % split.
 rng_ = np.random.default_rng(SEED)
-itr = np.concatenate([rng_.choice(itr[yc[itr] == c], size=min(120, int((yc[itr] == c).sum())), replace=False)
+itr = np.concatenate([rng_.choice(itr[yc[itr] == c], size=min(30, int((yc[itr] == c).sum())), replace=False)
                       for c in range(len(classes))])
+ite = np.sort(rng_.choice(ite, size=400, replace=False))     # random 400 of the 1,616 test crops
 used = np.sort(np.r_[itr, ite])
 Xb_full = np.zeros((len(files_c), 768), np.float32)
-Xb_full[used] = bioclip_feats([files_c[i] for i in used], "inat_subset")
+Xb_full[used] = bioclip_feats([files_c[i] for i in used], "inat_subset30")
 Xb_inat = Xb_full
-Xb_lila = bioclip_feats(K["files"], "lila_eval")
+# LILA: <=50 crops per class (seeded), same subset for both backbones
+sub = np.sort(np.concatenate([rng_.choice(np.where(K["name"] == c)[0],
+                                          size=min(50, int((K["name"] == c).sum())), replace=False)
+                              for c in np.unique(K["name"])]))
+K = {"files": [K["files"][i] for i in sub], "name": K["name"][sub], "meta": K["meta"].iloc[sub].reset_index(drop=True),
+     "X": K["X"][sub]}
+Xd_lila = K["X"]
+yK = np.array([classes.index(n) for n in K["name"]])
+Xb_lila = bioclip_feats(K["files"], "lila_eval_sub50")
 
 res = {"caveats": ["BioCLIP 2 pre-training (TreeOfLife-200M) includes iNaturalist data: P1/P2 may be favourable.",
                    "ViT-L/14 (304M params, 768-d) vs ViT-S/14 (22M, 384-d).",
-                   "iNat training subset capped at 120 crops/class for both backbones (CPU budget); test split = full 08 test split."],
+                   "iNat training subset capped at 30 crops/class, 400 test crops for both backbones (CPU budget); test split = full 08 test split."],
        "model": "imageomics/bioclip-2 (open_clip)"}
 feat = {"dinov2_vits14": (Xd_inat, Xd_lila), "bioclip2": (Xb_inat, Xb_lila)}
 for name, (Xi, Xl) in feat.items():

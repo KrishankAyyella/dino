@@ -149,3 +149,18 @@ Practical takeaway: ~7-8 % of truly empty frames get an animal box either way, s
 Pytorch-Wildlife project states Ultralytics-based models are **AGPL-3.0** (MIT for the framework itself; MIT/Apache variants - YOLO-MIT and RT-DETR - were added in Pytorch-Wildlife 1.2.4). AGPL-3.0 obliges source disclosure for network-served derivatives (e.g. the Dino web app). MDv5a weights: MIT (MegaDetector repo).
 Sources: microsoft.github.io/Biodiversity/license, github.com/microsoft/CameraTraps releases, arXiv 2405.12930. Not legal advice; verify the model card of the exact checkpoint.
 Note: `ultralytics` (AGPL-3.0) was installed only in the separate `.venv_sn`, not in the project venv or requirements.
+
+---
+## exp06 -- data-scaling curve (macro-F1 vs images per class, 3 seeds)
+Data for curve B: `python experiments/00c_fetch_pool.py --per-class 3000 --workers 3` (stream download -> MDv5a @640 px -> crop; 16,170 frames queued, **12,985 crops**
+of 6 abundant species (palm civet, barking deer, large civet, sambar, wild boar, yellow-throated marten), 1,678 cameras; ~9 h wall, contended; one worker died once and was resumed;
+yellow_throated_marten / large_indian_civet have fewer crops than the cap because many frames are blank or the species is rare in LILA).
+Then `python experiments/exp06_data_scaling.py` (~1 h, mostly feature extraction of the pool).
+Curve A (iNat-trained, 32 classes, mean of 3 seeds): n/class 5 / 10 / 25 / 50 / 100 / 200 / max(=235 mean)
+  in-domain macro-F1 0.553 / 0.660 / 0.821 / 0.854 / 0.891 / 0.911 / **0.917**;  LILA field macro-F1 0.419 / 0.528 / 0.613 / 0.659 / 0.692 / 0.703 / **0.705**.
+Curve B (LILA field crops, 6 species, 30 % of cameras held out, same test for all; the 2,000/max points coincide: only ~770-2,140 training crops per class exist after the camera split):
+  field-only head 25 / 100 / 250 / 500 / 1000 / 2000 per class: 0.746 / 0.844 / 0.872 / 0.888 / 0.897 / 0.902 (max 0.904); + all iNat crops of those species: 0.819 / 0.850 / 0.869 / 0.878 / 0.896 / 0.902.
+  iNat-only head on the same 6-way test: 0.717.
+Summary: (1) iNat-trained models plateau at ~0.92 in-domain and ~0.70 on field frames from ~100 images/class: more web photos do not close the ~21 pt gap;
+(2) ~100 field images/class beats the zero-shot web head by +13 pt (6-way), 500/class gets within 1.5 pt of the 2,000/class level; (3) web photos help the field head only when <100 field images/class are available.
+Caveat: B is a 6-way problem (easier than 32-way) and uses 640-px detection, unlike exp01's 1280-px crops.

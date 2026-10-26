@@ -223,3 +223,20 @@ Validation against the plan's acceptance criteria:
 * 1.4 blank route (764 LILA empties through MDv5a + the tool's routing): 703 no animal box + 17 unidentifiable + 16 review + 12 unknown = **748/764 = 97.9 %** end without a species answer (target >= 90 %); 16 (2.1 %) still get ok/higher_taxon (naive: 8 % got an animal box).
   On 587 animal frames, the 'ok' answers are **80.9 % accurate** on 75 % of boxed crops (all boxed crops: ~70 %); the 13 crops flagged unidentifiable had 7.7 % baseline accuracy (precise but low recall: it catches only a small part of the errors -> thresholds to be tuned with the expert labels of PLAN 3.1). `validation_blank_route.json`.
 * 1.5 model card: every number points to an exp JSON. 1.6: batched 05, offline backbone, pinned versions, smoke tests (tests pass, 14/14).
+
+---
+## PLAN.md Phase 2 / 3 (partial, in progress)
+**2.2 field-like iNat images for species LILA lacks -- NEGATIVE result.** `python experiments/00f_fetch_inat_cameratrap.py` (iNaturalist text search "camera trap" / "trail camera" / "trail cam", all regions, quality research+needs_id):
+only **393 images for 22 species** exist (leopard 60, wild boar 60, golden jackal 60 [mostly not trap frames], porcupine 22, binturong 21, ...), and **none** for rhino, hog deer, swamp deer, wild water buffalo, sloth bear, hog badger, pangolin, small mongoose, capped/assamese langur. GBIF `MACHINE_OBSERVATION` still images: none for any of those species (tiger 305, sambar 64, wild boar 26k outside India).
+=> No public substitute exists for flagship-species field data; Balipara's images are the only route. (393 images kept as a small independent field-like check set, see exp10.)
+
+**2.7 / exp03b clean background control** (`python experiments/00h_fetch_camera_empties.py`, `python experiments/exp03b_clean_background.py`; 714 EMPTY frames from 133 single-species dense-set cameras, no mask, 10 species, 5 seeds):
+background-only accuracy **59.5 %** on random frames (cameras shared; chance 10 %, majority 13.6 %) but **16.9 %** camera-disjoint (majority 12.6 %).
+=> the scene signal is almost entirely camera memorisation; on unseen cameras it is ~4 pt above the majority baseline. This settles the exp03 ambiguity: the real habitat shortcut on new cameras is small, and exp03's 36.6 % was mostly the mask geometry.
+
+**2.8 / exp05b better abstention** (`python experiments/exp05b_better_abstention.py`, ~2 min; calibration on other LILA cameras, 40 camera splits, temperature re-fitted on the calibration cameras, alpha 0.10):
+flat threshold review 32.7 % / answered accuracy 90.4 % / worst class 0.67; LAC+LCA 38.3 % / 98.5 % / 0.79; APS+LCA 34.8 % / 97.3 % / 0.80; **Mondrian per predicted class 29.4 % / 96.2 % / 0.83 (56 % species-level answers)**; Mondrian day/night = LAC. A cost-sensitive rule (no conformal guarantee; expected cost w*(1-mass)+info, review cost 1) traces the best frontier:
+w=3: 27.7 % review / 95.9 %; w=4: 32.4 % / 97.3 %; w=6: 38.3 % / 98.6 % (worst class 0.86). Conclusion: calibrate per predicted class (fewer reviews at equal reliability, best worst-class result); the cost rule is a convenient single knob for Balipara but must be validated for coverage on Kaziranga.
+
+**3.1 expert re-label package** built: `python experiments/make_relabel_package.py --n 300` -> `data/relabel_package/` (235 crops, one per camera where possible, + 50 repeated images, offline `index.html`, `labels_template.csv`, `KEY_do_not_share.csv`) and `data/relabel_package_for_expert.zip` (40 MB, key excluded; not in git because it contains LILA images).
+Scoring code ready and self-tested on simulated labels: `python experiments/exp11_expert_eval.py --labels expert_labels.csv` -> true field accuracy vs expert species (cluster CI), LILA label-noise rate, kappa on repeats, identifiability AUROC of rule flags / confidence / kNN, decomposition of errors.

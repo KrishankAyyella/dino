@@ -1,0 +1,176 @@
+{
+  "n_frames": 714,
+  "n_cameras": 133,
+  "classes": [
+    "asian_palm_civet",
+    "asiatic_black_bear",
+    "barking_deer",
+    "hog_badger",
+    "large_indian_civet",
+    "leopard_cat",
+    "sambar",
+    "tiger",
+    "wild_boar",
+    "yellow_throated_marten"
+  ],
+  "frames_per_class": {
+    "asian_palm_civet": 84,
+    "asiatic_black_bear": 96,
+    "barking_deer": 53,
+    "hog_badger": 41,
+    "large_indian_civet": 90,
+    "leopard_cat": 53,
+    "sambar": 82,
+    "tiger": 37,
+    "wild_boar": 80,
+    "yellow_throated_marten": 98
+  },
+  "runs": [
+    {
+      "split": "random",
+      "seed": 0,
+      "n_test": 143,
+      "acc": 0.6083916083916084,
+      "macro_f1": 0.6132831679814438,
+      "uniform": 0.1,
+      "majority": 0.13986013986013987,
+      "test_cameras_seen_in_train": 0.965034965034965
+    },
+    {
+      "split": "random",
+      "seed": 1,
+      "n_test": 143,
+      "acc": 0.6223776223776224,
+      "macro_f1": 0.6261006742967694,
+      "uniform": 0.1,
+      "majority": 0.13286713286713286,
+      "test_cameras_seen_in_train": 0.972027972027972
+    },
+    {
+      "split": "random",
+      "seed": 2,
+      "n_test": 143,
+      "acc": 0.5734265734265734,
+      "macro_f1": 0.5597527469130896,
+      "uniform": 0.1,
+      "majority": 0.13286713286713286,
+      "test_cameras_seen_in_train": 0.951048951048951
+    },
+    {
+      "split": "random",
+      "seed": 3,
+      "n_test": 143,
+      "acc": 0.5874125874125874,
+      "macro_f1": 0.5574045474045474,
+      "uniform": 0.1,
+      "majority": 0.13286713286713286,
+      "test_cameras_seen_in_train": 0.9790209790209791
+    },
+    {
+      "split": "random",
+      "seed": 4,
+      "n_test": 142,
+      "acc": 0.5845070422535211,
+      "macro_f1": 0.5943777147202542,
+      "uniform": 0.1,
+      "majority": 0.14084507042253522,
+      "test_cameras_seen_in_train": 0.971830985915493
+    },
+    {
+      "split": "camera",
+      "seed": 0,
+      "n_test": 147,
+      "acc": 0.20408163265306123,
+      "macro_f1": 0.1990257142521951,
+      "uniform": 0.1,
+      "majority": 0.12244897959183673,
+      "test_cameras_seen_in_train": 0.0
+    },
+    {
+      "split": "camera",
+      "seed": 1,
+      "n_test": 143,
+      "acc": 0.13286713286713286,
+      "macro_f1": 0.14960153256704983,
+      "uniform": 0.1,
+      "majority": 0.1258741258741259,
+      "test_cameras_seen_in_train": 0.0
+    },
+    {
+      "split": "camera",
+      "seed": 2,
+      "n_test": 142,
+      "acc": 0.1267605633802817,
+      "macro_f1": 0.14929278945917318,
+      "uniform": 0.1,
+      "majority": 0.1267605633802817,
+      "test_cameras_seen_in_train": 0.0
+    },
+    {
+      "split": "camera",
+      "seed": 3,
+      "n_test": 143,
+      "acc": 0.20279720279720279,
+      "macro_f1": 0.1677735996413577,
+      "uniform": 0.1,
+      "majority": 0.1258741258741259,
+      "test_cameras_seen_in_train": 0.0
+    },
+    {
+      "split": "camera",
+      "seed": 4,
+      "n_test": 142,
+      "acc": 0.176056338028169,
+      "macro_f1": 0.14998633892250915,
+      "uniform": 0.1,
+      "majority": 0.1267605633802817,
+      "test_cameras_seen_in_train": 0.0
+    }
+  ],
+  "summary": {
+    "random": {
+      "acc": {
+        "mean": 0.5952230867723826,
+        "sd": 0.01975920209665533
+      },
+      "macro_f1": {
+        "mean": 0.5901837702632209,
+        "sd": 0.030990804982136532
+      },
+      "uniform": {
+        "mean": 0.1,
+        "sd": 0.0
+      },
+      "majority": {
+        "mean": 0.13586132177681473,
+        "sd": 0.004114723511605445
+      },
+      "test_cameras_seen_in_train": {
+        "mean": 0.9677927706096721,
+        "sd": 0.010586285504219015
+      }
+    },
+    "camera": {
+      "acc": {
+        "mean": 0.16851257394516952,
+        "sd": 0.037119166024054746
+      },
+      "macro_f1": {
+        "mean": 0.163135994968457,
+        "sd": 0.02154825278741722
+      },
+      "uniform": {
+        "mean": 0.1,
+        "sd": 0.0
+      },
+      "majority": {
+        "mean": 0.12554367162013041,
+        "sd": 0.0017858590292769473
+      },
+      "test_cameras_seen_in_train": {
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    }
+  }
+}

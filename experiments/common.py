@@ -92,6 +92,34 @@ def _device():
     return "cuda" if torch.cuda.is_available() else "cpu"
 
 
+def tf_partial(size=224):
+    """Partial-view / degraded-crop augmentation (PLAN 2.5): field crops often show only a tail, leg or head, are blurred,
+    dark or heavily compressed; iNaturalist photos are full-body and sharp."""
+    import io
+    import random as _r
+    from PIL import Image
+    from torchvision import transforms as T
+
+    class DegradeJPEG:
+        def __call__(self, img):
+            if _r.random() < 0.5:
+                b = io.BytesIO()
+                img.save(b, "JPEG", quality=_r.randint(15, 60))
+                b.seek(0)
+                img = Image.open(b).convert("RGB")
+            return img
+
+    return T.Compose([
+        T.RandomResizedCrop(size, scale=(0.15, 0.6), ratio=(0.5, 2.0)),      # sub-crop: part of the animal
+        T.RandomHorizontalFlip(),
+        T.RandomApply([T.ColorJitter(brightness=(0.25, 1.0), contrast=(0.4, 1.0), saturation=(0.0, 1.0))], p=0.7),  # dark / flat / grey
+        T.RandomApply([T.GaussianBlur(7, sigma=(0.5, 3.0))], p=0.4),
+        DegradeJPEG(),
+        T.ToTensor(),
+        T.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
+    ])
+
+
 _model_cache = {}
 
 
@@ -122,7 +150,7 @@ def extract_features(files, tag, backbone=BACKBONE, kind="eval", pre=None,
             return d["X"]
     a = adv()
     tf = {"eval": a.tf_eval(), "flip": a.tf_eval(flip=True),
-          "aug": a.tf_train_aug()}[kind]
+          "aug": a.tf_train_aug(), "partial": tf_partial()}[kind]
     model = get_backbone(backbone)
     dev = _device()
     torch.manual_seed(seed)

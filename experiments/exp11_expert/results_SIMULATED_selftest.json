@@ -1,0 +1,35 @@
+{
+  "n_labelled": 285,
+  "n_identifiable_species": 263,
+  "duplicates": {
+    "n_pairs": 50,
+    "species_agreement": 0.76,
+    "identifiable_agreement": 0.82,
+    "kappa_species": 0.7402597402597403
+  },
+  "share_unidentifiable": 0.07719298245614035,
+  "share_family_only": 0.0,
+  "lila_label_noise_among_identifiable": 0.08365019011406843,
+  "probe_vs_original_label_acc": 0.6736842105263158,
+  "probe_vs_expert_acc_identifiable": 0.6349809885931559,
+  "probe_vs_expert_acc_identifiable_ci95_by_camera": [
+    0.5719182839632277,
+    0.7015048035637612
+  ],
+  "of_probe_errors_vs_original": {
+    "n_errors": 93,
+    "unidentifiable_crop": 0.07526881720430108,
+    "expert_agrees_with_probe_so_label_wrong": 0.021505376344086023,
+    "genuine_model_error": 0.9032258064516129
+  },
+  "identifiability_auroc": {
+    "rule_flags": 0.49049429657794674,
+    "max_softmax": 0.5222087798133426,
+    "knn_similarity": 0.4720877981334255
+  },
+  "rule_flag": {
+    "flagged": 5,
+    "precision_unidentifiable": 0.0,
+    "recall_unidentifiable": 0.0
+  }
+}

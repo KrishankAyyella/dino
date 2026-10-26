@@ -66,7 +66,8 @@ def photo_url(photo: dict, size: str = "medium") -> str | None:
     return url
 
 
-def download_species(key, taxon_id, out_dir: Path, per_class: int):
+def download_species(key, taxon_id, out_dir: Path, per_class: int, place_ids=None,
+                     order_by="votes", exclude_obs=frozenset(), extra_params=None):
     out_dir.mkdir(parents=True, exist_ok=True)
     seen_photo_ids, saved = set(), 0
     page, per_page = 1, 200
@@ -81,8 +82,10 @@ def download_species(key, taxon_id, out_dir: Path, per_class: int):
                 "quality_grade": "research",
                 "per_page": per_page,
                 "page": page,
-                "order_by": "votes",   # best-voted first
+                "order_by": order_by,  # "votes" (default, best-voted first) or "random"
                 "order": "desc",
+                **({"place_id": place_ids} if place_ids else {}),
+                **(extra_params or {}),
             },
             headers=HEADERS,
             timeout=60,
@@ -95,6 +98,8 @@ def download_species(key, taxon_id, out_dir: Path, per_class: int):
         for obs in results:
             if saved >= per_class:
                 break
+            if obs["id"] in exclude_obs:
+                continue
             for ph in obs.get("photos", []):
                 if saved >= per_class:
                     break
@@ -128,6 +133,12 @@ def main():
     ap.add_argument("--phase", default="all", choices=["day", "night", "all"])
     ap.add_argument("--tier", default="1,2",
                     help='tiers to download: "1", "1,2" (default) or "all"')
+    ap.add_argument("--place-ids", default=None,
+                    help="comma-separated iNaturalist place ids (e.g. 6681 = India); restricts observations geographically")
+    ap.add_argument("--order-by", default="votes", choices=["votes", "random"],
+                    help="'random' avoids the 'most attractive photo' bias of vote ordering")
+    ap.add_argument("--exclude-obs-file", default=None,
+                    help="text file of iNaturalist observation ids to skip (e.g. a held-out evaluation set)")
     ap.add_argument("--skip-existing", action="store_true",
                     help="skip classes that already have >= --per-class images")
     args = ap.parse_args()
@@ -142,6 +153,8 @@ def main():
 
     out_root = Path(args.out)
     out_root.mkdir(parents=True, exist_ok=True)
+    exclude_obs = frozenset(int(x) for x in Path(args.exclude_obs_file).read_text().split()) \
+        if args.exclude_obs_file else frozenset()
 
     # Merge with any previous manifest so re-runs are additive.
     man_fp = out_root / "download_manifest.json"
@@ -169,7 +182,8 @@ def main():
             continue
 
         try:
-            n = download_species(key, tid, out_root / key, args.per_class)
+            n = download_species(key, tid, out_root / key, args.per_class, args.place_ids,
+                                 args.order_by, exclude_obs)
         except Exception as e:
             print(f"  !! download failed for {key}: {e}")
             continue

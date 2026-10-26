@@ -170,6 +170,28 @@ def extract(model, data_dirs, transform, device, batch_size, cache_dir,
     return X, Y, all_classes
 
 
+IMG_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff"}
+
+
+def _samples(root, classes):
+    """(class, source stem) pairs in exactly the order extract() returns rows."""
+    ds = datasets.ImageFolder(root, is_valid_file=lambda p: Path(p).suffix.lower()
+                              in IMG_SUFFIXES, allow_empty=True)
+    # derived copies keep the stem with a known prefix (07 writes night_<stem>.jpg)
+    def key(p):
+        stem = Path(p).stem
+        return stem[len("night_"):] if stem.startswith("night_") else stem
+    return [(ds.classes[t], key(p)) for p, t in ds.samples if ds.classes[t] in classes]
+
+
+def _not_heldout_twin(extra_dir, primary_dir, classes, heldout_idx):
+    """Boolean mask over extra_dir rows: False where the row has the same
+    class and source stem as a held-out (val/test) image of the primary dataset."""
+    prim = _samples(primary_dir, classes)
+    held = {prim[i] for i in heldout_idx}
+    return np.array([r not in held for r in _samples(extra_dir, classes)], dtype=bool)
+
+
 # ----------------------------------------------------------------------
 # heads
 # ----------------------------------------------------------------------
@@ -299,6 +321,13 @@ def main():
                             args.cache, args.backbone,
                             f"extra_{Path(extra).name}", classes)
         if len(ye):
+            # Leak guard: a derived copy of a val/test image (e.g. the IR twin made by
+            # 07_augment_night.py, which keeps class and the source stem) must never be trained on.
+            keep = _not_heldout_twin(extra, args.data, classes, np.r_[ival, ite])
+            if (~keep).any():
+                print(f"  ! {Path(extra).name}: dropped {int((~keep).sum())} copies of "
+                      f"val/test images (same class/source image) to prevent leakage")
+            Xe, ye = Xe[keep], ye[keep]
             Xtr = np.concatenate([Xtr, Xe])
             ytr = np.concatenate([ytr, ye])
             print(f"+ {len(ye)} images from {Path(extra).name} -> train={len(ytr)}")
@@ -361,10 +390,11 @@ def main():
     acc = float((ypred == yte).mean())
     macro = float(f1_score(yte, ypred, average="macro"))
     print(f"\n=== TEST ===  accuracy={acc:.4f}   macro-F1={macro:.4f}")
-    print(classification_report(yte, ypred, target_names=classes, digits=3,
+    print(classification_report(yte, ypred, labels=range(len(classes)),
+                                target_names=classes, digits=3,
                                 zero_division=0))
 
-    cm = confusion_matrix(yte, ypred)
+    cm = confusion_matrix(yte, ypred, labels=range(len(classes)))
     fig, ax = plt.subplots(figsize=(max(9, len(classes) * .6),
                                     max(8, len(classes) * .55)))
     ConfusionMatrixDisplay(cm, display_labels=classes).plot(
@@ -413,7 +443,8 @@ def main():
         "extra_data": args.extra_data,
         "split": "location-disjoint" if args.groups_csv else "stratified-random",
         "head_search": {k: v[0] for k, v in results.items()},
-        "report": classification_report(yte, ypred, target_names=classes,
+        "report": classification_report(yte, ypred, labels=range(len(classes)),
+                                        target_names=classes,
                                         output_dict=True, zero_division=0),
     }, indent=2))
 

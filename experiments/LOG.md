@@ -191,3 +191,22 @@ species-correct share among its species-level answers 91 %. On the 534 frames th
 Per-class SpeciesNet weak spots: asiatic black bear 23 %, binturong 40 %, macaques 0-33 % (tiny n). iNat crops (n=200, all 32 roster species): species-correct only 20.5 %, 37 % wrong
 (e.g. sloth bear -> american black bear, golden jackal -> coyote), because the roster is Indian and SpeciesNet's global label space/priors differ -- not comparable to a 32-way closed-set head on its own classes.
 Take-away: a 2,500-class global model with built-in taxonomic roll-up beats the iNat-only 32-way head on SE-Asian field frames by ~6 pt at species level and abstains upward 12 % of the time with 8 % errors -- the behaviour exp05 builds on top of Dino.
+
+---
+## exp09 -- label-free pilots on cached features (no new data, CPU minutes)
+`python experiments/exp09_pilots.py` (~6 min), `python experiments/exp09b_followups.py` (~2 min), `python experiments/exp09c_figure.py`; label audit by eye (48 crops).
+* **Sequence averaging** (mean log-prob over a sequence's frames), camera-dense set: frame accuracy 64.7 % -> **72.4 %** (macro-F1 0.731 -> 0.793). Free, the largest single gain.
+* **Target re-standardisation alone** hurts accuracy (eval 72.6 -> 68.0 %; dense 64.7 -> 53.8 %); **EM prior alone** hurts (72.6 -> 69.4 %). **Together** they help: eval 74.4 % / F1 0.753; with statistics + prior estimated on *other* cameras only: 72.6 -> **74.6 %**, F1 0.720 -> 0.745. Dense stack (seq + re-std + EM): **76.7 %**; + oracle species list **80.6 %**.
+* **Site species list (oracle)**: eval +2.0 pt, dense +9.3 pt (64.7 -> 74.1 %); a list with 6 wrong extra species keeps about half the gain on dense (69.9 %).
+* **Activity prior** from species.yaml `phase`: +0.1 pt. Diagnostic: the yaml phases disagree with LILA timestamps (leopard 'day' but 63 % night frames; asiatic black bear 'night' 32 %; hog badger 'night' 43 %).
+* **Simulated IR (07) on real night frames**: night accuracy 67.3 -> 67.9 % (+0.6, 2 seeds) -- not useful.
+* **Crop size**: inverted U -- smallest quintile (<340 px side) 67.4 %, largest (>1,058 px, close-ups) 68.6 %, middle 75-76 %. iNat crops have a median side of 190 px vs 590 px on LILA: resolution is not the gap; partial close-ups are.
+* **Ecological false records** (dense set, 161 cameras, 184 true camera-species pairs): argmax on every frame creates **427 false species-at-camera records vs 170 true (72 % of records false)**; conf >= 0.9: 52 false / 152 true; sequence avg + conf >= 0.9: 26 / 128; + require >= 2 sequences: **5 false / 90 true** (but misses 94).
+* **Active learning** (6-species pool, held-out cameras, logistic head, 3 seeds): random > k-center > entropy at 48-192 labels (e.g. 96 labels: 0.792 / 0.766 / 0.720); uncertainty sampling suffers a cold start.
+* **Self-training** on confident (>= 0.9) pseudo-labels from other cameras: +0.7 pt (pseudo-label precision 0.96). **DINOv2 + BioCLIP 2 concat**: 0.861 vs 0.860 BioCLIP alone (subset).
+* **Label audit** (48 random errors, non-expert): 11 not identifiable from the crop (empty / eye-shine / over-exposed), 6 partial close-ups, 12 fine-grained near-relatives, 12 clear model errors, 6 doubtful labels => roughly a quarter of the 27 % error rate is not the model's fault.
+
+## Pipeline fixes (from findings, backward compatible)
+`pipeline/08_train_advanced.py`:
+1. **Leak guard**: `--extra-data` rows whose class + source stem (with 07's `night_` prefix stripped) match a val/test image of `--data` are dropped. Check run `08 --data crops --extra-data crops_night --aug-views 2 --tta --head mlp`: dropped 3,232 copies; test accuracy **94.12 % -> 92.08 %** (macro-F1 0.941 -> 0.919), confirming the exp00 audit inside the pipeline.
+2. **--groups-csv crash**: `classification_report` / `confusion_matrix` now get `labels=range(len(classes))`. The camera-disjoint run on the dense set that crashed now completes: 79.8 % / macro-F1 0.776 (9 of 10 classes in test).

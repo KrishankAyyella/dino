@@ -1,0 +1,264 @@
+{
+  "backbone": "dinov2_vits14",
+  "head": "mlp(256)",
+  "temperature": 1.8,
+  "test_accuracy": 0.9207920792079208,
+  "test_macro_f1": 0.9193537008626932,
+  "ece_before": 0.04313471893051472,
+  "ece_after": 0.015644523979044745,
+  "openset_threshold": 30.008218999061096,
+  "openset_test_flag_rate": 0.012995049504950494,
+  "n_classes": 32,
+  "classes": [
+    "asian_palm_civet",
+    "asiatic_black_bear",
+    "assamese_macaque",
+    "barking_deer",
+    "binturong",
+    "capped_langur",
+    "chinese_pangolin",
+    "elephant",
+    "fishing_cat",
+    "gaur",
+    "golden_jackal",
+    "hog_badger",
+    "hog_deer",
+    "indian_gray_mongoose",
+    "indian_hare",
+    "indian_porcupine",
+    "jungle_cat",
+    "large_indian_civet",
+    "leopard",
+    "leopard_cat",
+    "rhesus_macaque",
+    "rhino",
+    "sambar",
+    "sloth_bear",
+    "small_indian_civet",
+    "small_indian_mongoose",
+    "smooth_coated_otter",
+    "swamp_deer",
+    "tiger",
+    "wild_boar",
+    "wild_water_buffalo",
+    "yellow_throated_marten"
+  ],
+  "n_train": 30160,
+  "n_test": 1616,
+  "tta": true,
+  "aug_views": 2,
+  "extra_data": [
+    "../data/crops_night"
+  ],
+  "split": "stratified-random",
+  "head_search": {
+    "mlp(256)": 0.9291679207677899
+  },
+  "report": {
+    "asian_palm_civet": {
+      "precision": 0.9130434782608695,
+      "recall": 0.8936170212765957,
+      "f1-score": 0.9032258064516129,
+      "support": 47.0
+    },
+    "asiatic_black_bear": {
+      "precision": 0.8636363636363636,
+      "recall": 0.8260869565217391,
+      "f1-score": 0.8444444444444444,
+      "support": 46.0
+    },
+    "assamese_macaque": {
+      "precision": 0.8666666666666667,
+      "recall": 0.896551724137931,
+      "f1-score": 0.8813559322033898,
+      "support": 58.0
+    },
+    "barking_deer": {
+      "precision": 0.9473684210526315,
+      "recall": 0.9,
+      "f1-score": 0.9230769230769231,
+      "support": 40.0
+    },
+    "binturong": {
+      "precision": 0.8157894736842105,
+      "recall": 0.9117647058823529,
+      "f1-score": 0.8611111111111112,
+      "support": 34.0
+    },
+    "capped_langur": {
+      "precision": 0.9824561403508771,
+      "recall": 0.9491525423728814,
+      "f1-score": 0.9655172413793104,
+      "support": 59.0
+    },
+    "chinese_pangolin": {
+      "precision": 0.9459459459459459,
+      "recall": 0.8974358974358975,
+      "f1-score": 0.9210526315789473,
+      "support": 39.0
+    },
+    "elephant": {
+      "precision": 0.9824561403508771,
+      "recall": 0.9491525423728814,
+      "f1-score": 0.9655172413793104,
+      "support": 59.0
+    },
+    "fishing_cat": {
+      "precision": 0.88,
+      "recall": 0.88,
+      "f1-score": 0.88,
+      "support": 25.0
+    },
+    "gaur": {
+      "precision": 0.9482758620689655,
+      "recall": 0.9482758620689655,
+      "f1-score": 0.9482758620689655,
+      "support": 58.0
+    },
+    "golden_jackal": {
+      "precision": 0.875,
+      "recall": 0.9491525423728814,
+      "f1-score": 0.9105691056910569,
+      "support": 59.0
+    },
+    "hog_badger": {
+      "precision": 0.9333333333333333,
+      "recall": 1.0,
+      "f1-score": 0.9655172413793104,
+      "support": 14.0
+    },
+    "hog_deer": {
+      "precision": 0.9333333333333333,
+      "recall": 0.9333333333333333,
+      "f1-score": 0.9333333333333333,
+      "support": 60.0
+    },
+    "indian_gray_mongoose": {
+      "precision": 0.8846153846153846,
+      "recall": 0.8214285714285714,
+      "f1-score": 0.8518518518518519,
+      "support": 56.0
+    },
+    "indian_hare": {
+      "precision": 0.9454545454545454,
+      "recall": 0.9811320754716981,
+      "f1-score": 0.9629629629629629,
+      "support": 53.0
+    },
+    "indian_porcupine": {
+      "precision": 0.8787878787878788,
+      "recall": 0.9354838709677419,
+      "f1-score": 0.90625,
+      "support": 31.0
+    },
+    "jungle_cat": {
+      "precision": 0.9649122807017544,
+      "recall": 0.9482758620689655,
+      "f1-score": 0.9565217391304348,
+      "support": 58.0
+    },
+    "large_indian_civet": {
+      "precision": 0.9545454545454546,
+      "recall": 0.875,
+      "f1-score": 0.9130434782608695,
+      "support": 24.0
+    },
+    "leopard": {
+      "precision": 0.9607843137254902,
+      "recall": 0.8596491228070176,
+      "f1-score": 0.9074074074074074,
+      "support": 57.0
+    },
+    "leopard_cat": {
+      "precision": 0.8983050847457628,
+      "recall": 0.9464285714285714,
+      "f1-score": 0.9217391304347826,
+      "support": 56.0
+    },
+    "rhesus_macaque": {
+      "precision": 0.859375,
+      "recall": 0.9322033898305084,
+      "f1-score": 0.8943089430894309,
+      "support": 59.0
+    },
+    "rhino": {
+      "precision": 0.9672131147540983,
+      "recall": 0.9833333333333333,
+      "f1-score": 0.9752066115702479,
+      "support": 60.0
+    },
+    "sambar": {
+      "precision": 0.8928571428571429,
+      "recall": 0.8620689655172413,
+      "f1-score": 0.8771929824561403,
+      "support": 58.0
+    },
+    "sloth_bear": {
+      "precision": 0.9,
+      "recall": 0.9310344827586207,
+      "f1-score": 0.9152542372881356,
+      "support": 58.0
+    },
+    "small_indian_civet": {
+      "precision": 0.9411764705882353,
+      "recall": 0.9056603773584906,
+      "f1-score": 0.9230769230769231,
+      "support": 53.0
+    },
+    "small_indian_mongoose": {
+      "precision": 0.8269230769230769,
+      "recall": 0.7962962962962963,
+      "f1-score": 0.8113207547169812,
+      "support": 54.0
+    },
+    "smooth_coated_otter": {
+      "precision": 0.9607843137254902,
+      "recall": 0.98,
+      "f1-score": 0.9702970297029703,
+      "support": 50.0
+    },
+    "swamp_deer": {
+      "precision": 0.9016393442622951,
+      "recall": 0.9322033898305084,
+      "f1-score": 0.9166666666666666,
+      "support": 59.0
+    },
+    "tiger": {
+      "precision": 1.0,
+      "recall": 0.9655172413793104,
+      "f1-score": 0.9824561403508771,
+      "support": 58.0
+    },
+    "wild_boar": {
+      "precision": 0.8524590163934426,
+      "recall": 0.896551724137931,
+      "f1-score": 0.8739495798319328,
+      "support": 58.0
+    },
+    "wild_water_buffalo": {
+      "precision": 0.9827586206896551,
+      "recall": 0.9661016949152542,
+      "f1-score": 0.9743589743589743,
+      "support": 59.0
+    },
+    "yellow_throated_marten": {
+      "precision": 0.9824561403508771,
+      "recall": 0.9824561403508771,
+      "f1-score": 0.9824561403508771,
+      "support": 57.0
+    },
+    "accuracy": 0.9207920792079208,
+    "macro avg": {
+      "precision": 0.9200735106813955,
+      "recall": 0.9198546324267625,
+      "f1-score": 0.9193537008626932,
+      "support": 1616.0
+    },
+    "weighted avg": {
+      "precision": 0.9219089475759021,
+      "recall": 0.9207920792079208,
+      "f1-score": 0.9207943857033392,
+      "support": 1616.0
+    }
+  }
+}

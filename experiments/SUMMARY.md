@@ -39,6 +39,10 @@ Data, crops, features and weights are in git-ignored `data/` (the two small trai
 
 **8 — Detector.** MDv6 YOLOv9-c is not better for this use: slightly fewer false positives at 0.2 (6.9 % vs 8.0 %) but it misses about 11 points more animal frames and gives lower recall at every matched false-positive rate, so MDv5a stays the default. About 7–8 % of genuinely empty frames still receive an animal box with either detector, which argues for an explicit blank/abstain path. Licence: MDv6 YOLOv9/10 weights are AGPL-3.0 (Ultralytics-trained), which matters if Dino's web app is served to others; MDv5a is MIT. The licence statement comes from a web search of project documentation and is flagged in the log as not independently verified.
 
+## Follow-up (exp09, after the brief)
+
+Label-free pilots on cached features (`exp09_pilots.png`; details in `LOG.md`): sequence averaging is the biggest free gain (+7.7 pt on the camera-dense set); target re-standardisation + EM prior helps only when combined (+2.0 pt using other cameras' images); a site species list adds +2 to +9 pt; simulated IR and the yaml activity prior do not help. Per-frame argmax output would make **72 % of species-at-camera records false**. A non-expert audit suggests ~23 % of field "errors" are unidentifiable crops. The pipeline now drops augmentation twins of val/test images (94.1 → 92.1 %) and no longer crashes on grouped splits. Critique and plan: `ROADMAP.md`; pre-registered data request: `DATA_PROTOCOL.md`.
+
 ## Deviations from the brief (all logged)
 
 * No GPU: everything ran on 4 CPU cores. MegaDetector ran at 640 px on iNaturalist photos (≤500 px sources) and at the native 1280 px on LILA.

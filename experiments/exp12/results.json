@@ -1,0 +1,276 @@
+{
+  "teacher_zero_shot_acc_all_dense": 0.6381832178598922,
+  "n": 2598,
+  "runs": [
+    {
+      "rep": 0,
+      "n_site": 1293,
+      "n_test": 1305,
+      "teacher_acc": 0.6413793103448275,
+      "student_base": 0.6298850574712643,
+      "self_training": 0.6349936143039591,
+      "self_training_pl_precision": 0.825904479027785,
+      "distilled": 0.6674329501915709,
+      "distill_pl_precision": 0.7302504816955683,
+      "distill_pl_n": 1038.0
+    },
+    {
+      "rep": 1,
+      "n_site": 1270,
+      "n_test": 1328,
+      "teacher_acc": 0.677710843373494,
+      "student_base": 0.6558734939759036,
+      "self_training": 0.6819779116465864,
+      "self_training_pl_precision": 0.804039545113142,
+      "distilled": 0.6982931726907631,
+      "distill_pl_precision": 0.6994974874371861,
+      "distill_pl_n": 995.0
+    },
+    {
+      "rep": 2,
+      "n_site": 1304,
+      "n_test": 1294,
+      "teacher_acc": 0.6530139103554868,
+      "student_base": 0.6306027820710974,
+      "self_training": 0.6442555383822772,
+      "self_training_pl_precision": 0.8178944579202613,
+      "distilled": 0.6795466254507986,
+      "distill_pl_precision": 0.7194312796208532,
+      "distill_pl_n": 1055.0
+    },
+    {
+      "rep": 3,
+      "n_site": 1342,
+      "n_test": 1256,
+      "teacher_acc": 0.6536624203821656,
+      "student_base": 0.6159766454352442,
+      "self_training": 0.6324309978768577,
+      "self_training_pl_precision": 0.844374004339017,
+      "distilled": 0.656316348195329,
+      "distill_pl_precision": 0.7217553688141923,
+      "distill_pl_n": 1071.0
+    },
+    {
+      "rep": 4,
+      "n_site": 1209,
+      "n_test": 1389,
+      "teacher_acc": 0.6162706983441325,
+      "student_base": 0.6083513318934486,
+      "self_training": 0.6261099112071035,
+      "self_training_pl_precision": 0.839755118198874,
+      "distilled": 0.6429085673146148,
+      "distill_pl_precision": 0.7609805924412666,
+      "distill_pl_n": 979.0
+    },
+    {
+      "rep": 5,
+      "n_site": 1149,
+      "n_test": 1449,
+      "teacher_acc": 0.6224982746721878,
+      "student_base": 0.5948930296756384,
+      "self_training": 0.6224982746721878,
+      "self_training_pl_precision": 0.8554712397014647,
+      "distilled": 0.6349206349206349,
+      "distill_pl_precision": 0.7441860465116279,
+      "distill_pl_n": 946.0
+    },
+    {
+      "rep": 6,
+      "n_site": 1234,
+      "n_test": 1364,
+      "teacher_acc": 0.6297653958944281,
+      "student_base": 0.6121700879765396,
+      "self_training": 0.6385630498533724,
+      "self_training_pl_precision": 0.8183764267966597,
+      "distilled": 0.6273216031280547,
+      "distill_pl_precision": 0.733862959285005,
+      "distill_pl_n": 1007.0
+    },
+    {
+      "rep": 7,
+      "n_site": 1247,
+      "n_test": 1351,
+      "teacher_acc": 0.6802368615840119,
+      "student_base": 0.6313841598815692,
+      "self_training": 0.6528497409326425,
+      "self_training_pl_precision": 0.8298445328340739,
+      "distilled": 0.6669133974833455,
+      "distill_pl_precision": 0.6948118006103764,
+      "distill_pl_n": 983.0
+    },
+    {
+      "rep": 8,
+      "n_site": 1365,
+      "n_test": 1233,
+      "teacher_acc": 0.6561232765612328,
+      "student_base": 0.6374695863746959,
+      "self_training": 0.6609894566098945,
+      "self_training_pl_precision": 0.8241269952677704,
+      "distilled": 0.6545012165450123,
+      "distill_pl_precision": 0.7247451343836886,
+      "distill_pl_n": 1079.0
+    },
+    {
+      "rep": 9,
+      "n_site": 1206,
+      "n_test": 1392,
+      "teacher_acc": 0.6494252873563219,
+      "student_base": 0.6467911877394635,
+      "self_training": 0.6623563218390806,
+      "self_training_pl_precision": 0.8012883493481926,
+      "distilled": 0.678639846743295,
+      "distill_pl_precision": 0.717816683831102,
+      "distill_pl_n": 971.0
+    },
+    {
+      "rep": 10,
+      "n_site": 1438,
+      "n_test": 1160,
+      "teacher_acc": 0.6206896551724138,
+      "student_base": 0.6347701149425288,
+      "self_training": 0.6502873563218391,
+      "self_training_pl_precision": 0.8262027313696919,
+      "distilled": 0.6436781609195402,
+      "distill_pl_precision": 0.7463581833761782,
+      "distill_pl_n": 1167.0
+    },
+    {
+      "rep": 11,
+      "n_site": 1233,
+      "n_test": 1365,
+      "teacher_acc": 0.6205128205128205,
+      "student_base": 0.6346764346764346,
+      "self_training": 0.6451770451770451,
+      "self_training_pl_precision": 0.8056565268450596,
+      "distilled": 0.6644688644688644,
+      "distill_pl_precision": 0.742409402546523,
+      "distill_pl_n": 1021.0
+    },
+    {
+      "rep": 12,
+      "n_site": 1405,
+      "n_test": 1193,
+      "teacher_acc": 0.6144174350377201,
+      "student_base": 0.6448728695166247,
+      "self_training": 0.6647108130762783,
+      "self_training_pl_precision": 0.796424565089653,
+      "distilled": 0.6719754121262923,
+      "distill_pl_precision": 0.7534843205574914,
+      "distill_pl_n": 1148.0
+    },
+    {
+      "rep": 13,
+      "n_site": 1326,
+      "n_test": 1272,
+      "teacher_acc": 0.6446540880503144,
+      "student_base": 0.6291928721174004,
+      "self_training": 0.6590670859538784,
+      "self_training_pl_precision": 0.8130261340434358,
+      "distilled": 0.6763626834381551,
+      "distill_pl_precision": 0.7303370786516853,
+      "distill_pl_n": 1068.0
+    },
+    {
+      "rep": 14,
+      "n_site": 1295,
+      "n_test": 1303,
+      "teacher_acc": 0.6331542594013815,
+      "student_base": 0.5929905346635969,
+      "self_training": 0.6244563827065746,
+      "self_training_pl_precision": 0.8462835313694143,
+      "distilled": 0.6369915579432079,
+      "distill_pl_precision": 0.7408829174664108,
+      "distill_pl_n": 1042.0
+    },
+    {
+      "rep": 15,
+      "n_site": 1247,
+      "n_test": 1351,
+      "teacher_acc": 0.6395262768319763,
+      "student_base": 0.6276831976313841,
+      "self_training": 0.6523562792992844,
+      "self_training_pl_precision": 0.8132010438340179,
+      "distilled": 0.6807303232173698,
+      "distill_pl_precision": 0.7221135029354208,
+      "distill_pl_n": 1022.0
+    },
+    {
+      "rep": 16,
+      "n_site": 1348,
+      "n_test": 1250,
+      "teacher_acc": 0.6648,
+      "student_base": 0.6682666666666668,
+      "self_training": 0.6896,
+      "self_training_pl_precision": 0.7940630616430848,
+      "distilled": 0.7162666666666667,
+      "distill_pl_precision": 0.7016574585635359,
+      "distill_pl_n": 1086.0
+    },
+    {
+      "rep": 17,
+      "n_site": 1277,
+      "n_test": 1321,
+      "teacher_acc": 0.6646479939439819,
+      "student_base": 0.6257885440322988,
+      "self_training": 0.6444612667171334,
+      "self_training_pl_precision": 0.8108868874491474,
+      "distilled": 0.6555639666919001,
+      "distill_pl_precision": 0.6946050096339113,
+      "distill_pl_n": 1038.0
+    },
+    {
+      "rep": 18,
+      "n_site": 1226,
+      "n_test": 1372,
+      "teacher_acc": 0.6384839650145773,
+      "student_base": 0.6044703595724005,
+      "self_training": 0.6243926141885326,
+      "self_training_pl_precision": 0.8533148224001573,
+      "distilled": 0.6574344023323615,
+      "distill_pl_precision": 0.7261785356068206,
+      "distill_pl_n": 997.0
+    },
+    {
+      "rep": 19,
+      "n_site": 1205,
+      "n_test": 1393,
+      "teacher_acc": 0.6396267049533381,
+      "student_base": 0.6011007418042594,
+      "self_training": 0.6216798277099785,
+      "self_training_pl_precision": 0.8599161803664083,
+      "distilled": 0.6602057908590572,
+      "distill_pl_precision": 0.7315842583249244,
+      "distill_pl_n": 991.0
+    }
+  ],
+  "summary": {
+    "teacher_acc": {
+      "mean": 0.6430299738893407,
+      "sd": 0.019519511145395168
+    },
+    "student_base": {
+      "mean": 0.6263604849059231,
+      "sd": 0.019961569031220348
+    },
+    "self_training": {
+      "mean": 0.6466606744237253,
+      "sd": 0.01938865383861702
+    },
+    "distilled": {
+      "mean": 0.6635236095663417,
+      "sd": 0.021682251549097
+    },
+    "self_training_pl_precision": {
+      "mean": 0.8240025316478656,
+      "sd": 0.020167129083985894
+    },
+    "distill_pl_precision": {
+      "mean": 0.7268474251146884,
+      "sd": 0.018818588877495927
+    },
+    "distill_pl_n": {
+      "mean": 1035.2,
+      "sd": 56.92432649903221
+    }
+  }
+}

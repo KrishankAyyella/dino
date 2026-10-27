@@ -27,7 +27,7 @@ Every task has a *Done when* (acceptance criterion) and a *Validate by* (how we 
 | 2.9 BioCLIP distillation | **done** | 62.6 → 66.4 % held-out-camera accuracy, beats the teacher (exp12) |
 | 3.1 expert re-label | **package + scorer ready; the labelling itself needs a human expert** | `data/relabel_package_for_expert.zip` (285 images incl. 50 repeats), `exp11_expert_eval.py` self-tested |
 | 3.2 species metadata | **proposal drafted; sign-off needs an ecologist** | `species_phase_check.md`, `species_phase_proposed.yaml` (not applied) |
-| 3.3 pre-registration | **frozen: git tag `prereg-balipara-v1`** | `DATA_PROTOCOL.md` + `phase4_run.py` at that commit |
+| 3.3 pre-registration | **frozen: commit hash + sha256 in `PREREGISTRATION.md`** (tag push refused by host) | `DATA_PROTOCOL.md` + `phase4_run.py` |
 | 3.4 data agreement / 3.5 compute | **drafts ready; sending/signing/obtaining needs you** | `BALIPARA_DATA_REQUEST.md` (letter, terms, checklist), `GPU_KIT.md` (accounts + exact commands) |
 | Phase 4 (Kaziranga data) | **code done and dry-run validated; the real run needs the data** | `phase4_run.py` on LILA stand-in: S1 68.1 %, S2 72.7 %, S4(500 labels) 83.2 % (`experiments/phase4_dryrun/`) |
 | Phase 5 (GPU) | **code done and smoke-tested; the GPU runs need compute** | `finetune_gpu.py` (CPU smoke OK, test stations never loaded), sequence model on CPU (exp14: learned aggregation gain is mostly field-label learning), `GPU_KIT.md` |

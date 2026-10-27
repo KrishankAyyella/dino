@@ -1,6 +1,6 @@
 # Data request and pre-registered evaluation plan — Balipara / Kaziranga camera traps
 
-Status: **FROZEN as git tag `prereg-balipara-v1`** (analysis plan, outcomes, split rule and code `phase4_run.py` at the tagged commit). Any later change must be a new tag plus a documented deviation. (Also upload the tag's tarball to OSF if a public timestamp is wanted.)
+Status: **FROZEN — see `PREREGISTRATION.md` (commit hash + checksums; the git tag could not be pushed)** (analysis plan, outcomes, split rule and code `phase4_run.py` at the tagged commit). Any later change must be a new tag plus a documented deviation. (Also upload the tag's tarball to OSF if a public timestamp is wanted.)
 Every choice below is motivated by a measured failure in `experiments/` (cited in brackets).
 
 ## 1. What to ask Balipara for

@@ -1,0 +1,57 @@
+{
+  "n": 3325,
+  "error_rate": 0.2517293233082707,
+  "cv": "5-fold camera-disjoint",
+  "auroc_predict_error": {
+    "learned_estimator": 0.9159521257591997,
+    "max_softmax_alone": 0.9090938776137405,
+    "knn_sim_alone": 0.8402098291632571,
+    "rule_flags": 0.535592108548752
+  },
+  "cluster_ci95_learned": [
+    0.9051707357164037,
+    0.9259368738735347
+  ],
+  "selective_accuracy": [
+    {
+      "answered_share": 1.0,
+      "acc_learned": 0.7482706766917293,
+      "acc_msp": 0.7482706766917293
+    },
+    {
+      "answered_share": 0.9,
+      "acc_learned": 0.8165106951871658,
+      "acc_msp": 0.8148395721925134
+    },
+    {
+      "answered_share": 0.8,
+      "acc_learned": 0.8721804511278195,
+      "acc_msp": 0.8710526315789473
+    },
+    {
+      "answered_share": 0.7,
+      "acc_learned": 0.9260850880962612,
+      "acc_msp": 0.9174903308981521
+    },
+    {
+      "answered_share": 0.6,
+      "acc_learned": 0.9639097744360903,
+      "acc_msp": 0.9558897243107769
+    },
+    {
+      "answered_share": 0.5,
+      "acc_learned": 0.9807460890493381,
+      "acc_msp": 0.9819494584837545
+    }
+  ],
+  "permutation_importance": {
+    "entropy": 0.040864088685026966,
+    "maha": 0.030094113232964553,
+    "margin": 0.021324019971290225,
+    "det_conf": 0.014273851004134771,
+    "max_softmax": 0.009350977883806344,
+    "box_area": 0.008841323258050352,
+    "min_side_px": 0.007450177418714454,
+    "mean_lum": 0.006667927997838293
+  }
+}

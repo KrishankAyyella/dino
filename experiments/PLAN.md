@@ -19,18 +19,18 @@ Every task has a *Done when* (acceptance criterion) and a *Validate by* (how we 
 | 2.1 region-aware iNat data | **done, accepted** | base+asia: +1.9 pt LILA macro-F1 (CI +1.0..+2.9), no in-domain loss (exp10) |
 | 2.2 field-like iNat for missing species | **done — negative** | 393 images / 22 species; none for rhino, hog deer, swamp deer, buffalo, sloth bear...; GBIF none -> partner data required |
 | 2.3 outlier exposure / 'other animal' | **done — rejected** | -4 pt closed-set accuracy, unknown AUROC 0.80 (< kNN 0.82) (exp10) |
-| 2.4 identifiability estimator | **partly done** | rule-based flags shipped; learned estimator + validation need the expert labels (3.1) |
+| 2.4 identifiability estimator | **done (proxy-trained)** | learned estimator AUROC 0.916 vs 0.909 max-softmax (exp13); rule flags ≈ chance (0.54); true identifiability validation still needs expert labels (3.1) |
 | 2.5 partial-view augmentation | **done, accepted with base+asia** | +1.4 pt accuracy alone, in-domain +0.7 pt (exp10) |
 | 2.6 label-free adaptation options | **done + validated** | `--adapt-unlabelled`, `--species-list`; +2.0 pt (exp09b) |
 | 2.7 clean background control | **done** | 59.5 % random vs 16.9 % camera-disjoint (exp03b) |
 | 2.8 better abstention | **done** | Mondrian 29.4 % review / 96.2 % (exp05b) |
 | 2.9 BioCLIP distillation | **done** | 62.6 → 66.4 % held-out-camera accuracy, beats the teacher (exp12) |
-| 3.1 expert re-label | **package + scoring ready — needs an expert** | `data/relabel_package_for_expert.zip`, `exp11_expert_eval.py` |
-| 3.2 species metadata | **diagnostic ready — needs an ecologist** | `experiments/species_phase_check.md` |
-| 3.3 pre-registration | **drafted — needs you to freeze it** | `DATA_PROTOCOL.md` (tag it before opening any Kaziranga image) |
-| 3.4 data agreement / 3.5 compute | **needs you / Balipara** | |
-| Phase 4 (Kaziranga data) | **blocked on data** | protocol, splits and scripts are ready |
-| Phase 5 (GPU) | **blocked on compute** | |
+| 3.1 expert re-label | **package + scorer ready; the labelling itself needs a human expert** | `data/relabel_package_for_expert.zip` (285 images incl. 50 repeats), `exp11_expert_eval.py` self-tested |
+| 3.2 species metadata | **proposal drafted; sign-off needs an ecologist** | `species_phase_check.md`, `species_phase_proposed.yaml` (not applied) |
+| 3.3 pre-registration | **frozen: git tag `prereg-balipara-v1`** | `DATA_PROTOCOL.md` + `phase4_run.py` at that commit |
+| 3.4 data agreement / 3.5 compute | **drafts ready; sending/signing/obtaining needs you** | `BALIPARA_DATA_REQUEST.md` (letter, terms, checklist), `GPU_KIT.md` (accounts + exact commands) |
+| Phase 4 (Kaziranga data) | **code done and dry-run validated; the real run needs the data** | `phase4_run.py` on LILA stand-in: S1 68.1 %, S2 72.7 %, S4(500 labels) 83.2 % (`experiments/phase4_dryrun/`) |
+| Phase 5 (GPU) | **code done and smoke-tested; the GPU runs need compute** | `finetune_gpu.py` (CPU smoke OK, test stations never loaded), sequence model on CPU (exp14: learned aggregation gain is mostly field-label learning), `GPU_KIT.md` |
 | 6.1 / 6.2 paper v2, references | **done** | `paper/paper.md` (+ docx/html), 16 references verified |
 | 6.3 / 6.4 posts and Kaziranga paper | **later** | |
 

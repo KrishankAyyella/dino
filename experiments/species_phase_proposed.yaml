@@ -1,0 +1,132 @@
+# PROPOSED activity phases (data-driven draft; NOT applied to species.yaml; needs ecologist sign-off — PLAN 3.2)
+# 'observed_night_share' = share of LILA SWG/WCS frames at 18:00-05:59 (Indochina/WCS, not Kaziranga). Only species with >= 20 timestamped frames are listed.
+# Replace by three shares (diurnal / crepuscular / nocturnal) from Balipara timestamps once available.
+species:
+  - key: tiger
+    current_phase: day
+    observed_night_share: 0.24
+    proposed_phase: day
+  - key: rhino
+    current_phase: day
+    observed_night_share: null   # no data
+    proposed_phase: day   # unchanged, needs ecologist
+  - key: elephant
+    current_phase: day
+    observed_night_share: 0.46
+    proposed_phase: cathemeral   # CHANGED
+  - key: leopard
+    current_phase: day
+    observed_night_share: 0.63
+    proposed_phase: night   # CHANGED
+  - key: wild_water_buffalo
+    current_phase: day
+    observed_night_share: null   # no data
+    proposed_phase: day   # unchanged, needs ecologist
+  - key: gaur
+    current_phase: day
+    observed_night_share: null   # no data
+    proposed_phase: day   # unchanged, needs ecologist
+  - key: sambar
+    current_phase: day
+    observed_night_share: 0.55
+    proposed_phase: cathemeral   # CHANGED
+  - key: swamp_deer
+    current_phase: day
+    observed_night_share: null   # no data
+    proposed_phase: day   # unchanged, needs ecologist
+  - key: hog_deer
+    current_phase: day
+    observed_night_share: null   # no data
+    proposed_phase: day   # unchanged, needs ecologist
+  - key: wild_boar
+    current_phase: day
+    observed_night_share: 0.11
+    proposed_phase: day
+  - key: barking_deer
+    current_phase: day
+    observed_night_share: 0.30
+    proposed_phase: day
+  - key: rhesus_macaque
+    current_phase: day
+    observed_night_share: null   # no data
+    proposed_phase: day   # unchanged, needs ecologist
+  - key: sloth_bear
+    current_phase: night
+    observed_night_share: null   # no data
+    proposed_phase: night   # unchanged, needs ecologist
+  - key: golden_jackal
+    current_phase: day
+    observed_night_share: null   # no data
+    proposed_phase: day   # unchanged, needs ecologist
+  - key: fishing_cat
+    current_phase: night
+    observed_night_share: null   # no data
+    proposed_phase: night   # unchanged, needs ecologist
+  - key: jungle_cat
+    current_phase: night
+    observed_night_share: null   # no data
+    proposed_phase: night   # unchanged, needs ecologist
+  - key: leopard_cat
+    current_phase: night
+    observed_night_share: 0.84
+    proposed_phase: night
+  - key: large_indian_civet
+    current_phase: night
+    observed_night_share: 0.96
+    proposed_phase: night
+  - key: small_indian_civet
+    current_phase: night
+    observed_night_share: 0.97
+    proposed_phase: night
+  - key: asian_palm_civet
+    current_phase: night
+    observed_night_share: 0.97
+    proposed_phase: night
+  - key: indian_porcupine
+    current_phase: night
+    observed_night_share: null   # no data
+    proposed_phase: night   # unchanged, needs ecologist
+  - key: small_indian_mongoose
+    current_phase: day
+    observed_night_share: null   # no data
+    proposed_phase: day   # unchanged, needs ecologist
+  - key: indian_gray_mongoose
+    current_phase: day
+    observed_night_share: null   # no data
+    proposed_phase: day   # unchanged, needs ecologist
+  - key: hog_badger
+    current_phase: night
+    observed_night_share: 0.43
+    proposed_phase: cathemeral   # CHANGED
+  - key: smooth_coated_otter
+    current_phase: day
+    observed_night_share: null   # no data
+    proposed_phase: day   # unchanged, needs ecologist
+  - key: capped_langur
+    current_phase: day
+    observed_night_share: null   # no data
+    proposed_phase: day   # unchanged, needs ecologist
+  - key: assamese_macaque
+    current_phase: day
+    observed_night_share: null   # no data
+    proposed_phase: day   # unchanged, needs ecologist
+  - key: asiatic_black_bear
+    current_phase: night
+    observed_night_share: 0.32
+    proposed_phase: day   # CHANGED
+  - key: indian_hare
+    current_phase: night
+    observed_night_share: null   # no data
+    proposed_phase: night   # unchanged, needs ecologist
+  - key: yellow_throated_marten
+    current_phase: day
+    observed_night_share: 0.14
+    proposed_phase: day
+  - key: binturong
+    current_phase: night
+    observed_night_share: 0.53
+    proposed_phase: cathemeral   # CHANGED
+  - key: chinese_pangolin
+    current_phase: night
+    observed_night_share: null   # no data
+    proposed_phase: night   # unchanged, needs ecologist

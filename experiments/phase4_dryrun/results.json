@@ -1,0 +1,85 @@
+{
+  "split_sha": "4e710ab9d035",
+  "n_stations": 161,
+  "n_test_stations": 48,
+  "n_test_images": 652,
+  "n_test_known": 652,
+  "systems": {
+    "S1_zero_shot": {
+      "acc": 0.6809815950920245,
+      "macro_f1": 0.7411668241359923,
+      "acc_ci95_by_station": [
+        0.6200497549416101,
+        0.7464605734767025
+      ],
+      "records": {
+        "false": 2,
+        "true": 34,
+        "missed": 19
+      }
+    },
+    "S2_label_free": {
+      "acc": 0.7269938650306749,
+      "macro_f1": 0.7454943728080179,
+      "acc_ci95_by_station": [
+        0.6203413077435215,
+        0.8212230975694617
+      ],
+      "records": {
+        "false": 2,
+        "true": 27,
+        "missed": 26
+      }
+    }
+  },
+  "ladder": {
+    "10": {
+      "S3_calibrated": {
+        "acc_mean": 0.6809815950920245,
+        "macro_f1_mean": 0.7411668241359923,
+        "coverage_mean": 0.901840490797546,
+        "set_size_mean": 5.652760736196318
+      },
+      "S4_retrained": {
+        "acc_mean": 0.638036809815951,
+        "macro_f1_mean": 0.7103510054532125
+      }
+    },
+    "50": {
+      "S3_calibrated": {
+        "acc_mean": 0.6809815950920245,
+        "macro_f1_mean": 0.7411668241359923,
+        "coverage_mean": 0.9266871165644173,
+        "set_size_mean": 4.250306748466258
+      },
+      "S4_retrained": {
+        "acc_mean": 0.702760736196319,
+        "macro_f1_mean": 0.7655408602756413
+      }
+    },
+    "100": {
+      "S3_calibrated": {
+        "acc_mean": 0.6809815950920245,
+        "macro_f1_mean": 0.7411668241359923,
+        "coverage_mean": 0.9211656441717793,
+        "set_size_mean": 4.095398773006135
+      },
+      "S4_retrained": {
+        "acc_mean": 0.7266871165644171,
+        "macro_f1_mean": 0.776313605427932
+      }
+    },
+    "500": {
+      "S3_calibrated": {
+        "acc_mean": 0.6809815950920245,
+        "macro_f1_mean": 0.7411668241359923,
+        "coverage_mean": 0.9297546012269938,
+        "set_size_mean": 4.1423312883435575
+      },
+      "S4_retrained": {
+        "acc_mean": 0.8319018404907975,
+        "macro_f1_mean": 0.8505840185198454
+      }
+    }
+  }
+}

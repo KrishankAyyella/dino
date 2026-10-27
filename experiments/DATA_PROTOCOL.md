@@ -1,6 +1,6 @@
 # Data request and pre-registered evaluation plan — Balipara / Kaziranga camera traps
 
-Status: **draft for pre-registration.** Freeze it (dated git tag, or upload to OSF) *before* opening any Kaziranga image.
+Status: **FROZEN as git tag `prereg-balipara-v1`** (analysis plan, outcomes, split rule and code `phase4_run.py` at the tagged commit). Any later change must be a new tag plus a documented deviation. (Also upload the tag's tarball to OSF if a public timestamp is wanted.)
 Every choice below is motivated by a measured failure in `experiments/` (cited in brackets).
 
 ## 1. What to ask Balipara for
@@ -57,6 +57,11 @@ Per-species F1 (species with ≥ 20 test images), day vs night, open-set AUROC/F
 * Unidentifiable images: excluded from P1 and reported separately; the system's "unidentifiable/blank" outputs are scored as abstentions.
 * No threshold, temperature or hyper-parameter may be tuned on the test stations.
 * Any deviation from this plan is reported as a deviation, with the reason.
+
+### 2.6 Executable form of this plan
+`experiments/phase4_run.py` implements §2.1–2.5 (frozen station split with sha256, systems S1–S4, outcomes P1–P3). It was dry-run validated on a LILA stand-in
+(`experiments/phase4_dryrun/`, 161 cameras, 48 test cameras: zero-shot 68.1 %, label-free 72.7 %, retrain on 500 labels 83.2 %). `finetune_gpu.py` never loads test stations.
+Request letter draft: `BALIPARA_DATA_REQUEST.md`. GPU instructions: `GPU_KIT.md`.
 
 ## 3. Data handling
 * Raw data stay on Balipara-controlled storage; working copies have GPS removed and coarsened (≥ 5 km grid).

@@ -6,6 +6,36 @@ Every task has a *Done when* (acceptance criterion) and a *Validate by* (how we 
 
 ---
 
+## STATUS (updated after the "do all" pass) — what is done, what waits for a person / data / GPU
+
+| ID | Status | Result / evidence |
+|---|---|---|
+| 1.1 clean shipped model | **done** | `pipeline/models_clean_v2` (74.8 % / 0.746 on LILA); web app default; old leaky model untouched |
+| 1.2 burst aggregation | **done + validated** | `09 --sequence-gap`; 64.7 → 72.4 % on the dense set (`exp09_pilots/validation_tool_policy.json`) |
+| 1.3 species-record policy | **done + validated** | 427 false / 170 true → 5 / 90 (`--records`) |
+| 1.4 blank / unidentifiable route | **done + validated** | 97.9 % of 764 empties end without a species answer (`validation_blank_route.json`); rule thresholds await expert labels |
+| 1.5 model card | **done** | every number linked to a results file |
+| 1.6 engineering debts | **done** | batched 05, vendored DINOv2, pinned versions, 14 tests |
+| 2.1 region-aware iNat data | **done, accepted** | base+asia: +1.9 pt LILA macro-F1 (CI +1.0..+2.9), no in-domain loss (exp10) |
+| 2.2 field-like iNat for missing species | **done — negative** | 393 images / 22 species; none for rhino, hog deer, swamp deer, buffalo, sloth bear...; GBIF none -> partner data required |
+| 2.3 outlier exposure / 'other animal' | **done — rejected** | -4 pt closed-set accuracy, unknown AUROC 0.80 (< kNN 0.82) (exp10) |
+| 2.4 identifiability estimator | **partly done** | rule-based flags shipped; learned estimator + validation need the expert labels (3.1) |
+| 2.5 partial-view augmentation | **done, accepted with base+asia** | +1.4 pt accuracy alone, in-domain +0.7 pt (exp10) |
+| 2.6 label-free adaptation options | **done + validated** | `--adapt-unlabelled`, `--species-list`; +2.0 pt (exp09b) |
+| 2.7 clean background control | **done** | 59.5 % random vs 16.9 % camera-disjoint (exp03b) |
+| 2.8 better abstention | **done** | Mondrian 29.4 % review / 96.2 % (exp05b) |
+| 2.9 BioCLIP distillation | **done** | 62.6 → 66.4 % held-out-camera accuracy, beats the teacher (exp12) |
+| 3.1 expert re-label | **package + scoring ready — needs an expert** | `data/relabel_package_for_expert.zip`, `exp11_expert_eval.py` |
+| 3.2 species metadata | **diagnostic ready — needs an ecologist** | `experiments/species_phase_check.md` |
+| 3.3 pre-registration | **drafted — needs you to freeze it** | `DATA_PROTOCOL.md` (tag it before opening any Kaziranga image) |
+| 3.4 data agreement / 3.5 compute | **needs you / Balipara** | |
+| Phase 4 (Kaziranga data) | **blocked on data** | protocol, splits and scripts are ready |
+| Phase 5 (GPU) | **blocked on compute** | |
+| 6.1 / 6.2 paper v2, references | **done** | `paper/paper.md` (+ docx/html), 16 references verified |
+| 6.3 / 6.4 posts and Kaziranga paper | **later** | |
+
+---
+
 ## 0. Ground rules for every task (apply always)
 
 1. **Never tune on the test set.** Thresholds, temperatures, heads and hyper-parameters are chosen on validation or calibration data only.

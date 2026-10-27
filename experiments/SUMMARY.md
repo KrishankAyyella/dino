@@ -60,3 +60,11 @@ Label-free pilots on cached features (`exp09_pilots.png`; details in `LOG.md`): 
 * Human, vehicle, livestock and empty classes are not in the closed-set head (livestock/dog/goat tier 3 was not trained); the blank-frame false-positive rate (7–8 %) is measured only for the detector.
 * More seeds and larger subsets for experiment 7, other MDv6 variants (YOLOv9-e, RT-DETR) and a SpeciesNet run with a country prior.
 * A GPU run would allow DINOv2 ViT-B/L, full-size BioCLIP 2 comparisons and fine-tuning, none of which were attempted.
+
+
+## Update after the "do all" pass (details in LOG.md, PLAN.md STATUS table)
+
+* **Shipped model improved**: `pipeline/models_clean_v2` — LILA accuracy 74.8 % (CI 72.9–76.9), macro-F1 0.746 (0.709–0.765), in-domain 93.4 %, ECE 0.052 — from region-matched random-order iNaturalist photos (+1.9 pt, CI +1.0..+2.9) and partial-view augmentation. Outlier exposure ("other animal" class) was rejected (−4 pt).
+* **Pipeline is now field-ready**: `09_batch_predict.py` has burst averaging (+7.7 pt), species-at-camera records (427 false → 5), `unidentifiable` / higher-taxon routes (97.9 % of empty frames end without a species), label-free site adaptation and checklist prior; offline DINOv2; batched `05`; leak guard and `--groups-csv` fix in `08`; 14 tests.
+* **New findings**: mask-free background control on empty frames — 59.5 % (shared cameras) vs 16.9 % (unseen cameras); Mondrian per-class conformal calibration cuts review from 38 % to 29 % at ≈ 96–98 % answered accuracy; distilling BioCLIP 2 into the small head gives +3.7 pt on held-out cameras and beats its teacher; no public source has field-style images for rhino / hog deer / swamp deer / buffalo.
+* **Ready but waiting for people / data**: expert re-label package and scorer, species-phase check, pre-registered data protocol.

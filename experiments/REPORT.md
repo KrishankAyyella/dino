@@ -76,3 +76,8 @@ python experiments/exp03_background_only.py ; python experiments/exp04_open_set.
 python experiments/exp06_data_scaling.py ; python experiments/exp07_bioclip2.py ; python experiments/exp07b_speciesnet.py ; python experiments/exp08b_compare.py
 ```
 Wall-clock on 4 CPU cores was ≈ 30 h end to end (dominated by MegaDetector on CPU and feature extraction).
+
+
+## 7. Addendum — Phase 1–2 work (shipped model, field options, ablations)
+
+See `PLAN.md` (STATUS table), `LOG.md` and `ROADMAP.md`. Headline: the shipped probe is now `pipeline/models_clean_v2` (LILA 74.8 % / 0.746; +2.2 pt accuracy over the clean baseline), the batch tool supports burst averaging, species-at-camera records, unidentifiable / higher-taxon routing and label-free site adaptation (all validated against exp09 numbers, 14 unit/smoke tests), and the research additions are: mask-free background control (exp03b), Mondrian / cost-sensitive abstention (exp05b), region-data / partial-view / outlier-exposure ablations (exp10), BioCLIP-2 distillation (exp12). Open items are human- or data-dependent: expert re-labelling, species metadata review, pre-registration, partner data, GPUs.

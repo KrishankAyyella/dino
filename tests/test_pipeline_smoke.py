@@ -10,7 +10,7 @@ import pytest
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL = ROOT / "pipeline/models_clean/probe_dinov2_vits14.joblib"
+MODEL = next((p for p in (ROOT / "pipeline/models_clean_v2/probe_dinov2_vits14.joblib", ROOT / "pipeline/models_clean/probe_dinov2_vits14.joblib") if p.exists()), ROOT / "pipeline/models_clean/probe_dinov2_vits14.joblib")
 pytestmark = pytest.mark.skipif(not MODEL.exists(), reason="clean probe weights not present")
 
 

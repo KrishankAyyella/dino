@@ -1,0 +1,27 @@
+{
+  "recipe": "base + asia(random-order, matched) + 2 partial-view views; exp10 'base+asia+partial'",
+  "n_train_rows": 59063,
+  "temperature": 2.2,
+  "inat_test": {
+    "accuracy": 0.9344059405940595,
+    "macro_f1": 0.932750302150188
+  },
+  "lila": {
+    "accuracy": 0.7482706766917293,
+    "accuracy_ci95_by_camera": [
+      0.7288778918457249,
+      0.7688769637053088
+    ],
+    "macro_f1_support>=20": 0.7460895090648397,
+    "macro_f1_ci95_by_camera": [
+      0.7091695410233645,
+      0.7646360587421311
+    ],
+    "ece_T_from_inat_val": 0.05212150752096245
+  },
+  "baseline_clean_v1_for_reference": {
+    "lila_accuracy": 0.7257,
+    "lila_macro_f1": 0.7296,
+    "inat_test_accuracy": 0.9276
+  }
+}

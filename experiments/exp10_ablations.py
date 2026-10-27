@@ -7,6 +7,7 @@ Same frozen DINOv2 ViT-S/14 + MLP(256) head, 3 seeds, all heads trained on cache
   base+asia    union
   base+partial base + 2 partial-view / degraded views (tf_partial)
   base+OE      base + 'other_animal' class from non-roster Asian mammals (data/crops_other)
+  base+asia+partial  the two accepted-or-marginal changes together
   all          base + asia + partial + OE
 Test sets (never trained on): LILA field crops (3,325; macro-F1 over classes with >=20), old iNat test split (1,616), iNat camera-trap-tagged crops
 (data/crops_ct), and open-set: LILA known vs 975 LILA unknown crops (MSP over known classes; 'other' probability for OE; kNN k=10).
@@ -95,6 +96,8 @@ if asia is not None:
 VARIANTS["base+partial"] = [base_set, partial_set]
 if other is not None:
     VARIANTS["base+OE"] = [base_set, oe_set]
+if asia is not None:
+    VARIANTS["base+asia+partial"] = [base_set, asia_set, partial_set]
 if asia is not None and other is not None:
     VARIANTS["all"] = [base_set, asia_set, partial_set, oe_set]
 

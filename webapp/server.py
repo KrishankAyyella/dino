@@ -43,6 +43,7 @@ sys.path.insert(0, str(ROOT / "pipeline"))   # for md_compat.py
 # prefer the crops-trained model (best: 0.9507 macro-F1)
 MODEL_CANDIDATES = [
     # best first: the clean probe (no augmentation-twin leak, no LILA in training) -- honest field accuracy ~73 %
+    ROOT / "pipeline" / "models_clean_v2" / "probe_dinov2_vits14.joblib",   # + Asia-only data + partial-view augmentation (exp10)
     ROOT / "pipeline" / "models_clean" / "probe_dinov2_vits14.joblib",
     # legacy advanced model: calibration + open-set, but trained with infrared twins of test crops (inflated 92 %)
     ROOT / "pipeline" / "models_advanced" / "probe_dinov2_vits14.joblib",

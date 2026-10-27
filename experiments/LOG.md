@@ -240,3 +240,19 @@ w=3: 27.7 % review / 95.9 %; w=4: 32.4 % / 97.3 %; w=6: 38.3 % / 98.6 % (worst c
 
 **3.1 expert re-label package** built: `python experiments/make_relabel_package.py --n 300` -> `data/relabel_package/` (235 crops, one per camera where possible, + 50 repeated images, offline `index.html`, `labels_template.csv`, `KEY_do_not_share.csv`) and `data/relabel_package_for_expert.zip` (40 MB, key excluded; not in git because it contains LILA images).
 Scoring code ready and self-tested on simulated labels: `python experiments/exp11_expert_eval.py --labels expert_labels.csv` -> true field accuracy vs expert species (cluster CI), LILA label-noise rate, kappa on repeats, identifiability AUROC of rule flags / confidence / kNN, decomposition of errors.
+
+---
+## Phase 2 ablations (exp10) and the new shipped model
+Data: `python experiments/00f_fetch_inat_cameratrap.py` (393 camera-trap-tagged iNat images, 22 species), `01_download_inaturalist.py --place-ids <India, Nepal, Bhutan, Bangladesh, Myanmar, Thailand, Laos, Vietnam, Cambodia, Malaysia, Sri Lanka> --order-by random --exclude-obs-file ...` (10,942 images; pangolin only 2 in-region, hog badger 106), `00g_fetch_other_animals.py` (2,515 images of 45 non-roster Asian mammals), all cropped with `02_run_megadetector.py --image-size 640` (9,821 / 2,241 / 363 crops; ~5 h wall because everything shared 4 CPU cores).
+`python experiments/exp10_ablations.py` (3 seeds, same frozen DINOv2-S + MLP(256); camera-cluster paired bootstrap vs base; G2 rule from PLAN.md). Problem: the container restarted mid-run; cached features let it resume.
+| variant | LILA macro-F1 | diff vs base (95 % CI) | LILA acc | iNat test acc | camera-trap-tagged acc | MSP unknown AUROC | G2 |
+|---|---|---|---|---|---|---|---|
+| base (clean recipe) | 0.718 | - | 70.9 | 92.3 | 75.0 | 0.749 | - |
+| asia-only (size matched) | 0.730 | +0.011 (-0.002..+0.022) | 72.7 | 85.8 | 69.9 | 0.768 | no (in-domain test is the old vote-sorted photos) |
+| **base + asia** | **0.738** | **+0.019 (+0.010..+0.029)** | 73.5 | 92.5 | 75.7 | 0.764 | **keep** |
+| base + partial-view | 0.726 | +0.007 (-0.002..+0.015) | 72.3 | 93.0 | 75.7 | 0.761 | marginal (accuracy gain significant: +1.4 pt, F1 not) |
+| **base + asia + partial** | **0.736** | **+0.017 (+0.004..+0.026)** | 73.5 | 93.0 | 76.4 | 0.781 | **keep (shipped)** |
+| base + OE ('other animal' class) | 0.705 | -0.009 (-0.021..+0.007) | 66.9 | 89.3 | 70.9 | 0.758 ('other' prob 0.795) | **reject** |
+| all (+OE) | 0.731 | +0.011 (0.000..+0.021) | 70.8 | 90.7 | 75.2 | 0.774 ('other' 0.801) | no |
+Findings: (1) Asia-only, random-order training data helps field transfer by ~2 pt (small but significant) without hurting in-domain accuracy; (2) partial-view augmentation helps accuracy a little; (3) **outlier exposure fails** on this head: unknown-mammal AUROC via the 'other' probability 0.795-0.801 < kNN 0.816 and it costs 4 pt closed-set accuracy and puts 6-11 % of known animals into 'other' (target in PLAN 2.3 was AUROC >= 0.80 with <= 1 pt loss) -> not adopted; (4) the 393 camera-trap-tagged iNat photos are easier than LILA (75 % vs 71 %).
+**Shipped: `pipeline/models_clean_v2`** (`python experiments/build_models_clean_v2.py`): LILA accuracy **74.8 %** (CI 72.9-76.9), macro-F1 **0.746** (0.709-0.765), iNat test 93.4 % / 0.933, ECE on LILA 0.052 (T=2.2 from iNat val; was 0.067); the web app prefers it over models_clean. tests: 14 pass.

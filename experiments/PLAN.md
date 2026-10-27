@@ -30,7 +30,7 @@ Every task has a *Done when* (acceptance criterion) and a *Validate by* (how we 
 | 3.3 pre-registration | **frozen: commit hash + sha256 in `PREREGISTRATION.md`** (tag push refused by host) | `DATA_PROTOCOL.md` + `phase4_run.py` |
 | 3.4 data agreement / 3.5 compute | **drafts ready; sending/signing/obtaining needs you** | `BALIPARA_DATA_REQUEST.md` (letter, terms, checklist), `GPU_KIT.md` (accounts + exact commands) |
 | Phase 4 (Kaziranga data) | **code done and dry-run validated; the real run needs the data** | `phase4_run.py` on LILA stand-in: S1 68.1 %, S2 72.7 %, S4(500 labels) 83.2 % (`experiments/phase4_dryrun/`) |
-| Phase 5 (GPU) | **code done and smoke-tested; the GPU runs need compute** | `finetune_gpu.py` (CPU smoke OK, test stations never loaded), sequence model on CPU (exp14: learned aggregation gain is mostly field-label learning), `GPU_KIT.md` |
+| Phase 5 (GPU) | **5.1 run at CPU scale (negative: fine-tuning on web photos 71.7 % vs frozen 74.8 %, exp15); larger backbones / field-data fine-tuning / full SpeciesNet need GPU + Balipara data** | `finetune_gpu.py` (CPU smoke OK, test stations never loaded), sequence model on CPU (exp14: learned aggregation gain is mostly field-label learning), `GPU_KIT.md` |
 | 6.1 / 6.2 paper v2, references | **done** | `paper/paper.md` (+ docx/html), 16 references verified |
 | 6.3 / 6.4 posts and Kaziranga paper | **later** | |
 

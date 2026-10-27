@@ -1,0 +1,30 @@
+{
+  "finetuned": {
+    "lila_acc": 0.7166917293233083,
+    "lila_acc_ci95": [
+      0.6962413548884782,
+      0.7367249063179484
+    ],
+    "lila_macro_f1": 0.7268457960930425,
+    "lila_macro_f1_ci95": [
+      0.691477804041526,
+      0.7477683253827281
+    ],
+    "inat_test_acc": 0.9158415841584159,
+    "dense_frame_acc": 0.6497305619707467,
+    "dense_burst_avg_acc": 0.7409545804464973
+  },
+  "frozen_v2_reference": {
+    "lila_acc": 0.7483,
+    "lila_macro_f1": 0.7461,
+    "inat_test_acc": 0.9344,
+    "dense_frame_acc": 0.6812933025404158,
+    "dense_burst_avg_acc": 0.7586605080831409
+  },
+  "frozen_v1_reference": {
+    "lila_acc": 0.7257,
+    "lila_macro_f1": 0.7296,
+    "inat_test_acc": 0.9276
+  },
+  "setup": "last 2 blocks + norm + linear head, AdamW lr 1e-5/1e-3, 2 epochs, bs 32, CPU, 28.8 min; train = old iNat train rows + Asia crops (16.6k), val = 15 % random holdout"
+}

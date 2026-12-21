@@ -1,0 +1,20 @@
+{
+  "elephant": {
+    "total": 486,
+    "train": 340,
+    "val": 97,
+    "test": 49
+  },
+  "rhino": {
+    "total": 405,
+    "train": 283,
+    "val": 81,
+    "test": 41
+  },
+  "tiger": {
+    "total": 333,
+    "train": 233,
+    "val": 66,
+    "test": 34
+  }
+}

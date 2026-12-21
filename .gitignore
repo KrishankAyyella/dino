@@ -1,58 +1,28 @@
-# Data & model artifacts (large / regenerable — keep out of git)
-data/inat_raw/
-data/crops/
-data/balipara_raw/
-data/feature_cache/
-data/splits/
-pipeline/models/*.joblib
-pipeline/models/*.npz
-outputs/runs/
-runs/
-
-# Keep small text results in git (comment out to ignore):
-# pipeline/models/*.json
-# pipeline/models/*.png
-
 # Python
 __pycache__/
-*.pyc
-.venv/
-.ipynb_checkpoints/
+*.py[cod]
+*.egg-info/
+venv/
+.env
 
 # OS
 .DS_Store
-data/
-datasets/
-*.jpg
-*.jpeg
-*.png
-*.npy
-*.npz
-*.pt
-*.pth
-*.ckpt
-*.zip
-.venv/
-__pycache__/
-.DS_Store
-.~lock*
-data/
-datasets/
-*.jpg
-*.jpeg
-*.png
-*.npy
-*.npz
-*.pt
-*.pth
-*.ckpt
-*.zip
-.venv/
-__pycache__/
-.DS_Store
-.~lock*
 
-# Experiment figures are small and tracked (the *.png rule above targets dataset images)
+# Data and large files
+*.joblib
+*.tmp
+*.JPG
+
+# Archives and outputs
+outputs/
+Archive/
+
+# Experiment figures
 !experiments/*.png
 !experiments/**/*.png
-*.joblib
+
+# Report figures
+!report_figures/*.png
+
+# Exclude accidental nested Git backup
+dinov2/.git_backup_disabled/

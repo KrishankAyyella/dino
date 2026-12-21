@@ -1,0 +1,10 @@
+              precision    recall  f1-score   support
+
+    Elephant       0.58      0.47      0.52        15
+       Rhino       0.56      0.67      0.61        15
+
+    accuracy                           0.57        30
+   macro avg       0.57      0.57      0.56        30
+weighted avg       0.57      0.57      0.56        30
+
+Evaluated 30 images in 15.58s (~1.9 img/s). max_per_class=15

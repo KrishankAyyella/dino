@@ -1,0 +1,200 @@
+{
+  "tiger": {
+    "scientific": "Panthera tigris",
+    "taxon_id": 41967,
+    "downloaded": 400
+  },
+  "rhino": {
+    "scientific": "Rhinoceros unicornis",
+    "taxon_id": 43345,
+    "downloaded": 400
+  },
+  "elephant": {
+    "scientific": "Elephas maximus",
+    "taxon_id": 43697,
+    "downloaded": 400
+  },
+  "leopard": {
+    "scientific": "Panthera pardus",
+    "taxon_id": 41963,
+    "downloaded": 400
+  },
+  "wild_water_buffalo": {
+    "scientific": "Bubalus arnee",
+    "taxon_id": 74125,
+    "downloaded": 400
+  },
+  "gaur": {
+    "scientific": "Bos gaurus",
+    "taxon_id": 74111,
+    "downloaded": 400
+  },
+  "sambar": {
+    "scientific": "Rusa unicolor",
+    "taxon_id": 75053,
+    "downloaded": 400
+  },
+  "swamp_deer": {
+    "scientific": "Rucervus duvaucelii",
+    "taxon_id": 75046,
+    "downloaded": 400
+  },
+  "hog_deer": {
+    "scientific": "Axis porcinus",
+    "taxon_id": 42165,
+    "downloaded": 400
+  },
+  "wild_boar": {
+    "scientific": "Sus scrofa",
+    "taxon_id": 42134,
+    "downloaded": 400
+  },
+  "barking_deer": {
+    "scientific": "Muntiacus muntjak",
+    "taxon_id": 42186,
+    "downloaded": 263,
+    "tier": 1,
+    "phase": "day"
+  },
+  "rhesus_macaque": {
+    "scientific": "Macaca mulatta",
+    "taxon_id": 43460,
+    "downloaded": 400
+  },
+  "sloth_bear": {
+    "scientific": "Melursus ursinus",
+    "taxon_id": 41651,
+    "downloaded": 400
+  },
+  "golden_jackal": {
+    "scientific": "Canis aureus",
+    "taxon_id": 851014,
+    "downloaded": 400
+  },
+  "fishing_cat": {
+    "scientific": "Prionailurus viverrinus",
+    "taxon_id": 41946,
+    "downloaded": 179,
+    "tier": 2,
+    "phase": "night"
+  },
+  "jungle_cat": {
+    "scientific": "Felis chaus",
+    "taxon_id": 41961,
+    "downloaded": 400,
+    "tier": 2,
+    "phase": "night"
+  },
+  "leopard_cat": {
+    "scientific": "Prionailurus bengalensis",
+    "taxon_id": 922738,
+    "downloaded": 400,
+    "tier": 2,
+    "phase": "night"
+  },
+  "large_indian_civet": {
+    "scientific": "Viverra zibetha",
+    "taxon_id": 41613,
+    "downloaded": 159,
+    "tier": 2,
+    "phase": "night"
+  },
+  "small_indian_civet": {
+    "scientific": "Viverricula indica",
+    "taxon_id": 41618,
+    "downloaded": 400,
+    "tier": 2,
+    "phase": "night"
+  },
+  "asian_palm_civet": {
+    "scientific": "Paradoxurus hermaphroditus",
+    "taxon_id": 925714,
+    "downloaded": 400,
+    "tier": 2,
+    "phase": "night"
+  },
+  "indian_porcupine": {
+    "scientific": "Hystrix indica",
+    "taxon_id": 44175,
+    "downloaded": 400,
+    "tier": 2,
+    "phase": "night"
+  },
+  "small_indian_mongoose": {
+    "scientific": "Urva auropunctata",
+    "taxon_id": 925979,
+    "downloaded": 400,
+    "tier": 2,
+    "phase": "day"
+  },
+  "indian_gray_mongoose": {
+    "scientific": "Urva edwardsii",
+    "taxon_id": 925977,
+    "downloaded": 400,
+    "tier": 2,
+    "phase": "day"
+  },
+  "hog_badger": {
+    "scientific": "Arctonyx collaris",
+    "taxon_id": 569409,
+    "downloaded": 106,
+    "tier": 2,
+    "phase": "night"
+  },
+  "smooth_coated_otter": {
+    "scientific": "Lutrogale perspicillata",
+    "taxon_id": 1638842,
+    "downloaded": 400,
+    "tier": 2,
+    "phase": "day"
+  },
+  "capped_langur": {
+    "scientific": "Trachypithecus pileatus",
+    "taxon_id": 43493,
+    "downloaded": 400,
+    "tier": 2,
+    "phase": "day"
+  },
+  "assamese_macaque": {
+    "scientific": "Macaca assamensis",
+    "taxon_id": 43454,
+    "downloaded": 400,
+    "tier": 2,
+    "phase": "day"
+  },
+  "asiatic_black_bear": {
+    "scientific": "Ursus thibetanus",
+    "taxon_id": 41647,
+    "downloaded": 400,
+    "tier": 2,
+    "phase": "night"
+  },
+  "indian_hare": {
+    "scientific": "Lepus nigricollis",
+    "taxon_id": 43122,
+    "downloaded": 400,
+    "tier": 2,
+    "phase": "night"
+  },
+  "yellow_throated_marten": {
+    "scientific": "Martes flavigula",
+    "taxon_id": 41791,
+    "downloaded": 400,
+    "tier": 2,
+    "phase": "day"
+  },
+  "binturong": {
+    "scientific": "Arctictis binturong",
+    "taxon_id": 41631,
+    "downloaded": 241,
+    "tier": 2,
+    "phase": "night"
+  },
+  "chinese_pangolin": {
+    "scientific": "Manis pentadactyla",
+    "taxon_id": 43366,
+    "downloaded": 400,
+    "tier": 2,
+    "phase": "night"
+  }
+}
